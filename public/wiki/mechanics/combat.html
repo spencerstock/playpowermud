@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Hit words and short dragon combat notes." />
+    <meta name="description" content="Powermud combat: fight commands, death penalties, monster grudges, weapons, armor slots, combat skills, alignment, hit words and dragon notes." />
     <title>Combat — Play Powermud wiki</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/wiki/wiki.css" />
@@ -22,8 +22,114 @@
 
     <main class="wiki-main" id="wiki-main">
       <h2>Combat</h2>
-      <p class="wiki-lede">How hit messages were matched to damage, plus a few dragon notes. Treat the numbers as player observations and check them in game.</p>
-      <h3>Hit words</h3>
+      <p class="wiki-lede">The basics of fighting from in-game help (<code>help fighting</code> and the topics under it, pulled 2026-11-27), plus hit-word damage and dragon notes from players. Treat the player numbers as observations and check them in game.</p>
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#commands">Fight commands</a></li>
+        <li><a href="#death">Death and its cost</a></li>
+        <li><a href="#grudges">Monsters hold grudges</a></li>
+        <li><a href="#weapons">Weapons</a></li>
+        <li><a href="#armor">Armor slots</a></li>
+        <li><a href="#skills">Combat skills explained</a></li>
+        <li><a href="#exp">Two kinds of exp</a></li>
+        <li><a href="#alignment">Alignment</a></li>
+        <li><a href="#proficiency">Proficiency words</a></li>
+        <li><a href="#hit-words">Hit words</a></li>
+        <li><a href="#dragons">Dragon notes</a></li>
+      </ul>
+
+      <h3 id="commands">Fight commands</h3>
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>consider &lt;target&gt;</code></td><td>Rough check of whether you out-fight the target. The 'can kill you in N rounds' part only counts its special attacks. Treat it as a guide, not a promise.</td></tr>
+          <tr><td><code>wimpy &lt;percent&gt;</code></td><td>Flee on your own when HP drops below that percent. The most you can set is 40. <code>wimpy 0</code> is 'brave mode' (never flee).</td></tr>
+          <tr><td><code>health_status</code></td><td>Health of everything fighting you. <code>health_status all</code> covers the whole room, you included; <code>health_status orc, rat</code> checks named targets. Things you're fighting are marked with <code>*</code>.</td></tr>
+          <tr><td><code>cast &lt;spell&gt;</code></td><td>Offensive spells go to whatever you're fighting; defensive spells default to you. Use <code>cast &lt;spell&gt; at &lt;target&gt;</code> to choose. See <a href="/wiki/mechanics/magic">magic</a>.</td></tr>
+          <tr><td><code>skills</code> / <code>schools</code></td><td>Your skills or magic schools, with proficiency and skill exp. Add <code>-p</code> to sort by proficiency or <code>-e</code> by exp.</td></tr>
+          <tr><td><code>train &lt;skill|all&gt;</code></td><td>At your guild trainer (or whoever taught the skill), spend skill exp to raise it. <code>list</code> shows what you can still learn, <code>learn &lt;skill&gt;</code> adds it, and <code>cost</code> shows prices.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="death">Death and its cost</h3>
+      <ul>
+        <li>A ghost can <code>pray</code> at a temple or church to be raised, or be raised by a player's Raise Dead. Ghosts can use <code>homeland</code> at any exp.</li>
+        <li>Dying normally wipes <strong>all unspent skill and school exp</strong> and takes about 1/10 of a Constitution point. Every ten deaths cost a whole point of Con. That doesn't lower your current HP, but you gain less HP from then on.</li>
+        <li>You keep your unspent skill exp if a <strong>player raises you</strong>, or if a clerical guild member is raised at their own guild's temple.</li>
+        <li>Being PKed doesn't add to your death count (<a href="/wiki/mechanics/pk">player killing</a>).</li>
+      </ul>
+
+      <h3 id="grudges">Monsters hold grudges</h3>
+      <p>Flee from a monster and it remembers you. It attacks on sight until it dies, kills you, or the game reboots. Logging off doesn't clear it. Dying to something else doesn't either. Dying in a room clears the grudge of every monster there. The repop of a killed monster starts fresh. Monsters that always attack on sight will attack anyway, unless you're invisible or hidden (<code>help aggressive</code>).</p>
+
+      <h3 id="weapons">Weapons</h3>
+      <table>
+        <thead><tr><th>Type</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Slash</td><td>Long sword, battle-axe, halberd, broadsword</td></tr>
+          <tr><td>Pierce</td><td>Dagger, pike, knife, lance, dirk, shortsword</td></tr>
+          <tr><td>Blunt</td><td>Mace, flail, club, quarterstaff, war hammer</td></tr>
+          <tr><td>Ranged</td><td>Bows and crossbows. <code>stock &lt;weapon&gt;</code> loads all your arrows; <code>insert &lt;arrow&gt; into &lt;weapon&gt;</code> loads one.</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>A second weapon only does half damage unless you have Offhand (or a guild like Rangers that fights two-handed with no penalty).</li>
+        <li>Pricier weapons are usually, but not always, better. Have a fighter <code>judge</code> two weapons to compare them.</li>
+        <li>Sizes: small (knife, dagger), medium (sword, mace, staff), large (lance, two-handed sword). Your race's size is on the <a href="/wiki/guilds/races#sizes">races page</a>.</li>
+      </ul>
+
+      <h3 id="armor">Armor slots</h3>
+      <p><code>equip</code> shows what you wear; <code>wear &lt;item&gt;</code> puts something on. There are 15 slots, since you get two rings and two wrists.</p>
+      <table>
+        <thead><tr><th>Slot</th><th>Where</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>armor</td><td>Torso</td><td>Platemail, chainmail</td></tr>
+          <tr><td>shield</td><td>Hand</td><td>Kite shield, buckler</td></tr>
+          <tr><td>helmet</td><td>Head</td><td>Hat, helmet</td></tr>
+          <tr><td>arms</td><td>Arms</td><td>Sleeves, greaves</td></tr>
+          <tr><td>legs</td><td>Legs</td><td>Pants, leggings</td></tr>
+          <tr><td>boots</td><td>Feet</td><td>Sandals, boots</td></tr>
+          <tr><td>gloves</td><td>Hands</td><td>Gauntlets, gloves</td></tr>
+          <tr><td>cloak</td><td>Body</td><td>Robe, cloak</td></tr>
+          <tr><td>wrist (×2)</td><td>Wrist</td><td>Bracelet</td></tr>
+          <tr><td>ring (×2)</td><td>Finger</td><td>Ring</td></tr>
+          <tr><td>amulet</td><td>Neck</td><td>Necklace</td></tr>
+          <tr><td>eyes</td><td>Eyes</td><td>Glasses, loupe, sunglasses</td></tr>
+          <tr><td>misc</td><td>Various</td><td>Earring, nose ring, knee pad, lapel pin</td></tr>
+        </tbody>
+      </table>
+      <p>Armor that's too big still goes on but protects less; too small needs a <a href="/wiki/mechanics/armor-resize">resize</a>. Price is a rough guide to protection, but jewels can inflate it.</p>
+
+      <h3 id="skills">Combat skills explained</h3>
+      <table>
+        <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Dual</td><td>A chance to hit twice per round with a single one-handed weapon and no second weapon. Needs your weapon skill at Ok or better. For monks it's unarmed. Only Melee-Magthere can Dual while wielding two weapons. Northmen (and Elite with some weapons) can Dual with two-handers.</td></tr>
+          <tr><td>Triple / Quadruple</td><td>More attacks per round, in the same way. Unarmed Dual/Triple/Quadruple are the bare-handed versions.</td></tr>
+          <tr><td>Offhand</td><td>Lets your second weapon do full damage instead of half, checked each round.</td></tr>
+          <tr><td>Dodging</td><td>Lets you partly or fully avoid a hit.</td></tr>
+          <tr><td>Evasion</td><td>A better form of Dodging that makes the attack miss completely. It's tried first, and uses Dexterity.</td></tr>
+          <tr><td>Aversion (Slash, Blunt, Pierce, Ranged, Unarmed, Claws, Biting)</td><td>Against that attack type, the attacker gets a to-hit penalty, and hits that land do less damage (a flat amount, not a percent). There's no message; it works like a partial dodge.</td></tr>
+          <tr><td>Natural Defense</td><td>Improves your armor class.</td></tr>
+          <tr><td>Advanced Melee</td><td>Powers guild special attacks; see that guild's command help.</td></tr>
+          <tr><td>Epic Slash / Blunt / Pierce / Ranged / Unarmed</td><td>A damage bonus on hits that land, with no to-hit bonus.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="exp">Two kinds of exp</h3>
+      <ul>
+        <li><strong>Regular exp</strong> is on your <code>score</code>. It comes mostly from kills, plus some guild activities, and sets your HP and title.</li>
+        <li><strong>Skill/school exp</strong> is the right-hand column of <code>skills</code> and <code>schools</code>. You earn it by using that skill or school, and spend it with <code>train</code> at your trainer.</li>
+        <li>Registered PKers and players with lots of <a href="/wiki/quests">quest points</a> get extra exp per kill.</li>
+      </ul>
+
+      <h3 id="alignment">Alignment</h3>
+      <p>Good, Neutral or Evil, with degrees in between. It moves with what you kill. Killing your own alignment pushes you toward the opposite: a good character who kills a good town guard drifts evil. A neutral drifts good by killing evil and evil by killing good. Check it with <code>score</code> or <code>sscore</code>. Some guildhouse healing statues only serve one alignment.</p>
+
+      <h3 id="proficiency">Proficiency words</h3>
+      <p>Skills, schools and languages show a word instead of a number. From worst to best: Almost Nonexistent, Extremely Poor, Very Poor, Poor, Ok, Fair, Good, Very Good, Extremely Good, Excellent, Perfect.</p>
+
+      <h3 id="hit-words">Hit words</h3>
       <table>
         <thead><tr><th>Word</th><th>Damage</th></tr></thead>
         <tbody>
@@ -38,7 +144,7 @@
           <tr><td>CRUNCH</td><td>62–68</td></tr>
         </tbody>
       </table>
-      <h3>A few dragon notes</h3>
+      <h3 id="dragons">A few dragon notes</h3>
       <p>DKR titles, huge kills, and the full dragon color list: <a href="/wiki/mechanics/dkr-levels.html">DKR levels</a>.</p>
       <ul>
         <li>Brass entangles.</li>

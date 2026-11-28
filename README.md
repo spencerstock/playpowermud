@@ -88,7 +88,7 @@ Judge, sell, and drop columns on the normal and magic equipment pages come from 
 ```bash
 cp ~/src/mudwithme/data/stats/world-knowledge.json data/stats/
 cp ~/src/mudwithme/data/stats/item-values.json data/stats/
-cp data/stats/*.json public/data/stats/   # optional static download mirror
+cp data/stats/*.json public/data/stats/   # includes item-partial-results.json (cast-identify fields)
 yarn build:wiki
 ```
 

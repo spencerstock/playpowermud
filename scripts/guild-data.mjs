@@ -23,7 +23,7 @@ export const GUILD_SECTIONS = [
         stats: "Str 16, Con 15",
         where: "Castle Brightsword, Plains of Nereka",
         description:
-          "Mounted knights with riding, lancing, shield bash, triple attack and advanced defense. Three orders (Circle, Blade, Kingfisher); the top order gets clerical spells from Kertaine. The knighthood distrusts non-clerical magic.",
+          "Protectors of the Plains of Nereka: mounted knights with riding, lancing, shield bash, triple attack and advanced defense. The knighthood distrusts magic that isn't clerical.",
       },
       {
         slug: "elinost-elite",
@@ -265,9 +265,9 @@ export const GUILD_SECTIONS = [
         help: "merchant",
         races: "All",
         stats: "Cha 11, Int 10",
-        where: "Kalinport, Deepwater, Kal-Thax, Nal Shaddar, Dunkrist, Granei",
+        where: "Kalinport, Deepwater, Kal-Thax, Nal Shaddar, Dunkrist, Granei, Dunagin, Kelton",
         description:
-          "Haggling, appraising, brewing potions, alchemy and concoctions; sells at much better rates. The only guild you can join before 500 exp.",
+          "Haggling, appraising, brewing potions, alchemy and concoctions; sells at much better rates. The only guild you can join before 500 exp: you must have between 1 and 700 exp to join. Help advises maxing Int and Cha.",
         experienced: true,
       },
     ],
@@ -317,3 +317,266 @@ export function guildPageHref(guild) {
   const slug = guild.page?.replace(/\.html$/i, "") ?? guild.slug;
   return `/wiki/guilds/${slug}`;
 }
+
+/**
+ * Per-guild detail from each guild's in-game help file (pulled 2026-11-27),
+ * plus profession points from `help professions` and patrons from `help mythos`.
+ * @typedef {{ skills: string; schools: string; patron?: string; points: number; lowerOnly?: boolean; bonuses?: string; notes?: string[] }} GuildDetail
+ */
+/** @type {Record<string, GuildDetail>} */
+export const GUILD_DETAILS = {
+  "threshold-militia": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Blunt, Disarm, Charging, Ranged, Offhand, Pierce, Slash, Dual, Dodging, Unarmed Dual, Unarmed Triple, Slash/Blunt/Unarmed Aversion, Epic Slash/Blunt",
+    schools: "None",
+    points: 6,
+    notes: [
+      "Members get most Threshold services at a lower rate.",
+      "Charging is the guild's special attack (<code>help charge</code>).",
+      "Six profession points, the most of any fighter guild except Highlanders.",
+    ],
+  },
+  "knights-of-nereka": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Blunt, Riding, Disarm, Faith, Pierce, Slash, Advanced Melee, Offhand, Dual, Triple, Shield Bashing, Advanced Defense, Lancing, Unarmed Dual, Unarmed Triple, Epic Slash, Valor, Unarmed Quadruple, Slash/Blunt/Pierce/Ranged/Unarmed Aversion",
+    schools: "Abjuration, Divination, Necromancy (only at high levels)",
+    patron: "Kertaine",
+    points: 4,
+    notes: [
+      "Three orders: the Circle (new knights fresh from squire), the Blade (proven in battle) and the Kingfisher (faith in Kertaine; gets basic clerical spells).",
+      "<strong>Valor</strong>: experienced knights hit more often and harder with any melee attack. It gains exp through the <code>knight-salute</code> combat action.",
+      "The Horseman profession gives a bonus to the <code>lance</code> command.",
+      "Can't buy the neutral healing statue or the 4-location teleporter for a guildhouse.",
+    ],
+  },
+  "elinost-elite": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Discipline, Blunt, Ranged, Advanced Melee, Pierce, Slash, Disarm, Dual, Offhand, Hide, Sneak, Dodging, Unarmed Dual, Slash/Ranged Aversion, Epic Slash",
+    schools: "None",
+    points: 5,
+    notes: [
+      "<strong>Feanaro</strong> (Spirit of the Lunar Flame): in battle the Elite wraps itself in moon-fire that boosts its attacks. It lasts while you can sustain it and ends with the fight, but it burns you more the longer it runs. Power comes from Wis, Dex, Con and the Discipline skill.",
+      "Dual works with certain two-handed weapons.",
+      "The Merevia branch is listed as 'no join'.",
+    ],
+  },
+  "stronghold-honor-guard": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Blunt, Disarm, Pierce, Advanced Melee, Slash, Ranged, Dodging, Dual, Triple, Offhand, Unarmed Dual, Unarmed Triple, Slash/Unarmed Aversion, Epic Slash/Blunt/Unarmed",
+    schools: "None",
+    points: 5,
+    notes: [
+      "Founded by Breuner Battleclaw to defend the Stronghold. The guard also keeps order in Kelton, so young dwarves can join in either place.",
+    ],
+  },
+  "dunkrist-homeguard": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Blunt, Disarm, Backstab, Advanced Melee, Pierce, Slash, Dual, Ranged, Dodging, Offhand, Unarmed Dual, Unarmed Triple, Slash/Unarmed Aversion, Epic Slash/Blunt/Unarmed",
+    schools: "None",
+    points: 5,
+    notes: ["Defenders of Dunkrist, known for vanishing and setting ambushes."],
+  },
+  "melee-magthere": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Dual, Disarm, Riding, Ranged, Advanced Melee, Advanced Unarmed, Slash, Dodging, Blunt, Hide, Pierce, Sneak, Backstab, Unarmed Dual, Slash/Pierce Aversion, Epic Slash/Pierce",
+    schools: "None",
+    points: 4,
+    notes: [
+      "The only guild that can use Dual while wielding more than one weapon.",
+      "Some professions (Doctor, Troubadour, Aristocrat, Bard, Outdoorsman) are open only to Drow Renegades.",
+    ],
+  },
+  northmen: {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Blunt, Disarm, Pierce, Slash, Ranged, Advanced Melee, Natural Defense, Unarmed Dual, Unarmed Triple, Unarmed Quadruple, Slash/Unarmed Aversion, Epic Slash/Unarmed",
+    schools: "None",
+    patron: "Bhalt",
+    points: 5,
+    notes: [
+      "Big men from the frozen tundra who live for combat and never back down from a fight.",
+      "Can use Dual with two-handed weapons.",
+    ],
+  },
+  mariner: {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Blunt, Sailing, Fishing, Ranged, Advanced Unarmed, Bellicose, Disarm, Pierce, Slash, Dodging, Dual, Offhand, Unarmed Dual, Unarmed Triple, Unarmed Quadruple, Pierce/Unarmed Aversion, Epic Pierce/Unarmed",
+    schools: "None",
+    patron: "Sargonas",
+    points: 4,
+    bonuses: "Sailing bonus; resistance to water damage",
+    notes: ["Bellicose powers the <code>gore</code> attack (<code>help gore</code>)."],
+  },
+  "monks-of-aber": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Faith, Dual, Evasion, Sneak, Mental Calmness, Dodging, Hide, Triple, Natural Defense, Quadruple, Disarm, Slash/Blunt/Pierce/Ranged/Unarmed Aversion, Epic Unarmed",
+    schools: "None",
+    patron: "Aber",
+    points: 2,
+    lowerOnly: true,
+    notes: [
+      "Dual, Triple and Quadruple are unarmed attacks for monks.",
+      "<strong>Mental Calmness</strong> raises the success of the Quivering Palm attack.",
+      "<strong>Evasion</strong> makes an attack miss outright, and is tried before Dodging.",
+      "Resistant to most psionics. Monks give nearly all their treasure to the monastery.",
+      "Can't buy guildhouse items (statues, teleporters, scrying).",
+    ],
+  },
+  "highlander-clan": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Disarm, Advanced Melee, Dual, Slash, Triple, Dodging, Advanced Defense",
+    schools: "None",
+    points: 10,
+    notes: [
+      "Born immortal: they only die for good if beheaded.",
+      "Ten profession points, tied with Merchants for the most.",
+    ],
+  },
+  "thieves-guild": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Slash, Disarm, Spying, Larceny, Extortion, Pierce, Blunt, Dodging, Dirty Fighting, Ranged, Offhand, Dual, Backstab, Sneak, Hide, Unarmed Dual, Pierce/Blunt Aversion",
+    schools: "None",
+    points: 5,
+    notes: [
+      "Help lists the guild in Deepwater (rumoured headquarters), Jaarmin Keep and Kalinport. The guild charges Deepwater merchants a 'protection' fee.",
+      "Open to every profession on both tables.",
+      "PK rule: if a thief PKer steals from you, you may take all of it back when you kill that thief.",
+    ],
+  },
+  "assassins-guild": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Blunt, Disarm, Pierce, Slash, Assassination, Hide, Sneak, Dodging, Ranged, Offhand, Tracking, Unarmed Dual, Pierce/Ranged Aversion",
+    schools: "None",
+    patron: "Je T'nai",
+    points: 5,
+    notes: [
+      "<strong>Every assassin is automatically a PKer</strong> (see <a href=\"/wiki/mechanics/pk\">player killing</a>).",
+      "The guild's own help says 'All' races; <code>help guilds</code> leaves out Dwarf and Elf.",
+      "On a contract kill for another player, an assassin may take any item, not just ones it can use.",
+    ],
+  },
+  "celtian-battlemages": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Blunt, Pierce, Slash, Dodging, Ranged, Slash/Pierce/Blunt Aversion",
+    schools: "Alteration, Conjuration, Divination, Evocation",
+    points: 3,
+    lowerOnly: true,
+    notes: [
+      "Help gives the location as Celtia, north of Dunagin.",
+      "One of the four guilds that benefit from <a href=\"/wiki/mechanics/magic#boost\">magical boost</a> gear.",
+    ],
+  },
+  rangers: {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Blunt, Skinning, Ranged, Fishing, Pierce, Slash, Disarm, Hide, Sneak, Dodging, Cooking, Fire Starting, Riding, Lumberjacking, Woodworking, Advanced Melee, Tracking, Unarmed Dual, Epic Slash/Ranged, Slash/Ranged/Claws/Biting Aversion",
+    schools: "None",
+    patron: "Felli'",
+    points: 4,
+    notes: [
+      "Fight with two weapons with no penalty.",
+      "Can't buy guildhouse items (statues, teleporters, scrying).",
+    ],
+  },
+  bastion: {
+    skills: "Unarmed, Perception, Swim, Climb, Blunt, Pierce, Scribing",
+    schools: "Alteration, Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion",
+    points: 2,
+    lowerOnly: true,
+    notes: [
+      "The only guild that can learn the Inditar profession (better scribing).",
+      "Benefits from <a href=\"/wiki/mechanics/magic#boost\">magical boost</a> gear.",
+    ],
+  },
+  sorcere: {
+    skills: "Unarmed, Perception, Swim, Climb, Blunt, Pierce",
+    schools: "Alteration, Abjuration, Divination, Evocation, Enchantment, Conjuration, Illusion",
+    points: 2,
+    lowerOnly: true,
+    notes: [
+      "The Drow centre of magical study: hard and sometimes deadly training for great power.",
+      "Benefits from <a href=\"/wiki/mechanics/magic#boost\">magical boost</a> gear.",
+      "Aristocrat, Bard and Tactician are open only to Drow Renegades.",
+    ],
+  },
+  illusionists: {
+    skills: "Unarmed, Perception, Swim, Climb, Blunt, Pierce, Dodging",
+    schools: "Illusion, Enchantment, Conjuration, Divination, Alteration",
+    points: 2,
+    lowerOnly: true,
+    notes: [
+      "Benefits from <a href=\"/wiki/mechanics/magic#boost\">magical boost</a> gear.",
+      "Only Svirfneblin Illusionists can take the Miner profession.",
+    ],
+  },
+  "church-of-kertaine": {
+    skills: "Unarmed, Perception, Swim, Climb, Blunt, Ranged, Faith, Blunt Aversion",
+    schools: "Necromancy, Abjuration, Conjuration, Divination",
+    patron: "Kertaine",
+    points: 3,
+    lowerOnly: true,
+    notes: [
+      "Founded about 300 years ago by fifteen of Kertaine's faithful. Smaller churches stand in most towns.",
+      "Can learn <a href=\"/wiki/mechanics/magic#epic-faith\">Epic Faith</a>.",
+    ],
+  },
+  "cult-of-bejuak": {
+    skills: "Unarmed, Perception, Swim, Climb, Blunt, Faith, Pierce, Ranged, Pierce Aversion",
+    schools: "Abjuration, Alteration, Divination, Necromancy",
+    patron: "Be'juak",
+    points: 3,
+    lowerOnly: true,
+    notes: ["Can learn <a href=\"/wiki/mechanics/magic#epic-faith\">Epic Faith</a>."],
+  },
+  "priests-of-eli": {
+    skills: "Unarmed, Perception, Swim, Climb, Blunt, Ranged, Faith, Hide, Pierce, Slash, Pierce Aversion",
+    schools: "Necromancy, Abjuration, Divination, Conjuration",
+    patron: "Eli",
+    points: 3,
+    lowerOnly: true,
+    notes: [
+      "Join at the Life Tree south of Elinost.",
+      "Can learn <a href=\"/wiki/mechanics/magic#epic-faith\">Epic Faith</a>.",
+    ],
+  },
+  "arach-tillith": {
+    skills: "Unarmed, Perception, Swim, Climb, Blunt, Pierce, Faith, Dual, Blunt Aversion",
+    schools: "Necromancy, Divination, Conjuration, Abjuration",
+    patron: "Loth",
+    points: 2,
+    lowerOnly: true,
+    notes: [
+      "Males aren't allowed: drow females are the ruling sex.",
+      "Can learn <a href=\"/wiki/mechanics/magic#epic-faith\">Epic Faith</a>.",
+    ],
+  },
+  "dark-trinity": {
+    skills: "Unarmed, Perception, Swim, Climb, Blunt, Faith, Slash, Unarmed Dual, Slash/Blunt Aversion",
+    schools: "Necromancy, Abjuration, Divination, Conjuration",
+    patron: "Remoah",
+    points: 3,
+    lowerOnly: true,
+    notes: ["Can learn <a href=\"/wiki/mechanics/magic#epic-faith\">Epic Faith</a>."],
+  },
+  "disciples-of-xenei": {
+    skills: "Unarmed, Perception, Swim, Climb, Blunt, Ranged, Faith, Blunt Aversion",
+    schools: "Necromancy, Abjuration, Conjuration, Divination",
+    patron: "Xenei",
+    points: 3,
+    lowerOnly: true,
+    notes: [
+      "Long secret, now open: the Disciples run Jaarmin Keep through the Jaarmintrium and care most about power and politics.",
+      "Can learn <a href=\"/wiki/mechanics/magic#epic-faith\">Epic Faith</a>.",
+    ],
+  },
+  "merchants-guild": {
+    skills:
+      "Unarmed, Perception, Swim, Climb, Cavalcade, Trading, Retailer, Blunt, Ranged, Pierce, Slash, Mercantile",
+    schools: "None",
+    points: 10,
+    notes: [
+      "<strong>Mercantile</strong> rises as you sell and gets you more drakaan per sale. <strong>Cavalcade</strong> and <strong>Trading</strong> run caravans; <strong>Retailer</strong> runs a player shop.",
+      "Ten profession points, and each new profession needs 30% less exp than for other guilds.",
+      "The only guild that can learn Salesman. Alchemist adds extra potion doses and an alchemist cart.",
+      "Help also calls it a guild for 'very experienced' players.",
+    ],
+  },
+};

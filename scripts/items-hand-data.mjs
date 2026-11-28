@@ -2022,9 +2022,9 @@ export const MAGIC_SECTIONS = [
         "effects": "+20 Fire Res, +50 hp, +10 Prot from Good"
       },
       {
-        "item": "Scimitar of Illyna",
+        "item": "Scimitar of Illyana",
         "plus": "5",
-        "effects": "+20 hp, +to_hit vs Orcs &amp; Drow"
+        "effects": "+20 hp, combat bonus dmg very poor, TH vs Orcs &amp; Drow, dam vs Orcs &amp; Drow"
       },
       {
         "item": "Sword of the Hallows",

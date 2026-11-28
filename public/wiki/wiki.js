@@ -26,6 +26,7 @@ const WIKI_NAV_SECTIONS = [
   {
     title: "World",
     links: [
+      ["Areas & towns", "/wiki/world/areas.html"],
       ["Walking directions", "/wiki/world/directions.html"],
       ["Underdark directions", "/wiki/world/underdark.html"],
     ],
@@ -65,6 +66,8 @@ const WIKI_NAV_SECTIONS = [
     title: "Mechanics",
     links: [
       ["Combat", "/wiki/mechanics/combat.html"],
+      ["Magic", "/wiki/mechanics/magic.html"],
+      ["Player killing", "/wiki/mechanics/pk.html"],
       ["DKR levels", "/wiki/mechanics/dkr-levels.html"],
       ["Professions", "/wiki/mechanics/professions.html"],
       ["Profession trainers", "/wiki/mechanics/profession-trainers.html"],

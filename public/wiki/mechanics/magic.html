@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="wiki-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Powermud magic: the eight schools, which guilds cast which, casting tips, magical boost gear, Epic Faith and psionics." />
+    <title>Magic — Play Powermud wiki</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/wiki/wiki.css" />
+  </head>
+  <body class="wiki-page">
+    <a class="wiki-skip" href="#wiki-main">Skip to content</a>
+    <header class="wiki-top">
+      <h1><a href="/wiki/">playpowermud wiki</a></h1>
+      <div class="wiki-top-actions">
+        <button type="button" id="wiki-skin">Skin: Dark</button>
+        <a href="/" class="primary">Play</a>
+      </div>
+    </header>
+
+    <div id="wiki-nav-root"></div>
+
+    <main class="wiki-main" id="wiki-main">
+      <h2>Magic</h2>
+      <p class="wiki-lede">How spells, schools and psionics work, from in-game <code>help magic</code>, <code>help schools</code>, <code>help magical boost</code>, <code>help epic faith</code> and <code>help psionic</code> (pulled 2026-11-27). Which guilds teach which schools comes from each guild's help.</p>
+
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#schools">The eight schools</a></li>
+        <li><a href="#guild-schools">Schools by guild</a></li>
+        <li><a href="#casting">Casting</a></li>
+        <li><a href="#boost">Magical boost gear</a></li>
+        <li><a href="#epic-faith">Epic Faith</a></li>
+        <li><a href="#psionics">Psionics</a></li>
+      </ul>
+
+      <h3 id="schools">The eight schools</h3>
+      <table>
+        <thead><tr><th>School</th><th>Typical spells</th></tr></thead>
+        <tbody>
+          <tr><td>Abjuration</td><td>Magical protection</td></tr>
+          <tr><td>Alteration</td><td>Stat boosts, some attacks, protection (Infravision is here)</td></tr>
+          <tr><td>Conjuration</td><td>Summoning, protection</td></tr>
+          <tr><td>Divination</td><td>Information</td></tr>
+          <tr><td>Enchantment</td><td>Charms, and weapon and armor enhancements</td></tr>
+          <tr><td>Evocation</td><td>Fire and other damage spells</td></tr>
+          <tr><td>Illusion</td><td>Illusions that change what people see</td></tr>
+          <tr><td>Necromancy</td><td>Health: curse, heal, raise dead</td></tr>
+        </tbody>
+      </table>
+      <p><code>schools</code> lists your schools with proficiency and exp (<code>-p</code> sorts by proficiency, <code>-e</code> by exp). <code>spells</code> lists the spells you know; <code>spells evocation</code> shows one school. Each school has its own help file.</p>
+
+      <h3 id="guild-schools">Schools by guild</h3>
+      <table class="wiki-matrix">
+        <thead><tr><th>Guild</th><th>Abjuration</th><th>Alteration</th><th>Conjuration</th><th>Divination</th><th>Enchantment</th><th>Evocation</th><th>Illusion</th><th>Necromancy</th></tr></thead>
+        <tbody>
+          <tr><th colspan="9" scope="rowgroup">Mages</th></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/bastion">Bastion</a></th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/sorcere">Sorcere</a></th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/illusionists">Illusionists</a></th><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>–</td></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/celtian-battlemages">Battlemages</a></th><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>–</td><td>–</td></tr>
+          <tr><th colspan="9" scope="rowgroup">Clerics</th></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/church-of-kertaine">Church of Kertaine</a></th><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>✓</td></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/priests-of-eli">Priests of Eli</a></th><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>✓</td></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/arach-tillith">Arach-Tillith</a></th><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>✓</td></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/dark-trinity">Dark Trinity</a></th><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>✓</td></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/disciples-of-xenei">Disciples of Xenei</a></th><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>✓</td></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/cult-of-bejuak">Cult of Be'juak</a></th><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>✓</td></tr>
+          <tr><th colspan="9" scope="rowgroup">Fighters</th></tr>
+          <tr><th scope="row"><a href="/wiki/guilds/knights-of-nereka">Knights of Nereka</a></th><td>✓*</td><td>–</td><td>–</td><td>✓*</td><td>–</td><td>–</td><td>–</td><td>✓*</td></tr>
+        </tbody>
+      </table>
+      <p>* Knights get these only at high levels (the Order of the Kingfisher). Every other guild has no magic schools. Clerical guilds also have the <strong>Faith</strong> skill.</p>
+
+      <h3 id="casting">Casting</h3>
+      <ul>
+        <li><code>cast &lt;spell&gt;</code> aims an offensive spell at whatever you're fighting, and a defensive one at yourself. <code>cast &lt;spell&gt; at &lt;target&gt;</code> picks the target.</li>
+        <li>You can cast in combat if you're wielding nothing or only a primary weapon.</li>
+        <li><strong>Before a hard fight</strong>, put up protection that fits the enemy: fire resistance before a red dragon, for example. Don't throw Fireball at something that resists fire.</li>
+        <li><strong>Travelling</strong>: keep defences such as Stoneskin, Mirror Images and Protection from Good/Evil up. Casting on yourself also earns school exp.</li>
+        <li><strong>Casting for others</strong> makes friends, and you can charge for it.</li>
+        <li>Carry a backup weapon to wield when your SP runs out.</li>
+        <li>Spells may use components, which can be destroyed on a cast: <a href="/wiki/items/components">crafting components</a>.</li>
+      </ul>
+
+      <h3 id="boost">Magical boost gear</h3>
+      <p>Some gear gives a '<em>&lt;school&gt;</em> plus' (for example 'evocation plus' when identified). An Epic School gives the same kind of boost. Each boost can mean any of:</p>
+      <ul>
+        <li>Lower SP cost on a successful cast. It doesn't lower the minimum SP needed to try, or the cost of a failed cast.</li>
+        <li>More damage</li>
+        <li>Better chance of success</li>
+        <li>Longer duration</li>
+        <li>Less chance of a component being destroyed</li>
+      </ul>
+      <div class="wiki-callout"><strong>Only four guilds benefit:</strong> Sorcere, Bastion of High Sorcery, Illusionists and Celtian Battlemages. Anyone else gets nothing from the plus. Boosts exist for every school except Necromancy.</div>
+
+      <h3 id="epic-faith">Epic Faith</h3>
+      <p>The clerics' late-game skill. Get <strong>Faith to Perfect</strong>, then learn Epic Faith from the guild trainer who teaches it. Not every guildhouse has that trainer. Once learned:</p>
+      <ul>
+        <li>Meditating restores more SP, and faster.</li>
+        <li>Necromancy spells cost less SP.</li>
+        <li>Your SP maximum rises as the skill rises.</li>
+        <li>Leftover Faith exp moves into Epic Faith, and all new Faith exp goes there.</li>
+      </ul>
+      <p>Guilds that can learn it: Arach-Tillith, Church of Kertaine, Cult of Be'juak, Disciples of Xenei, Priests of Eli and Dark Trinity.</p>
+
+      <h3 id="psionics">Psionics</h3>
+      <p>Mental attacks and defences, used with <code>psi &lt;skill&gt;</code> or <code>psi &lt;skill&gt; at &lt;target&gt;</code>. You're born with it or you aren't.</p>
+      <ul>
+        <li>To have any chance you need Wis, Int or Cha of 17+, <em>and</em> at least 10 in two of those three. These are the stats you were created with, not ones raised by gear or spells. Wisdom gained from the Teaching skill does count.</li>
+        <li>Meeting the stats only gives you a chance, normally <strong>under 5%</strong>.</li>
+        <li>If you have it, find a trainer who spots your potential. Any race can have it unless its guild or race forbids it. Monks resist most psionics.</li>
+        <li>Psionic-only professions (Aegis, Afrontist, Lucidor, Mentalist, Phrenic) are on the <a href="/wiki/mechanics/professions#psionic">professions page</a>.</li>
+      </ul>
+
+      <div class="wiki-see-also">
+        <h2>See also</h2>
+        <ul>
+          <li><a href="/wiki/guilds">Guilds</a></li>
+          <li><a href="/wiki/mechanics/combat">Combat</a></li>
+          <li><a href="/wiki/items/components">Crafting components</a></li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="wiki-foot">
+      <p><a href="/wiki/">Wiki home</a> · <a href="/">Play Powermud</a></p>
+    </footer>
+    <script src="/wiki/wiki.js"></script>
+  </body>
+</html>

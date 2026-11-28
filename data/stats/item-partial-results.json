@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T00:00:00.000Z",
+  "items": {
+    "scimitar of illyana": {
+      "name": "Scimitar of Illyana",
+      "hp": 20,
+      "combatBonusDmg": "very poor",
+      "thVs": "Orcs & Drow",
+      "damVs": "Orcs & Drow"
+    },
+    "scimitar of illyna": {
+      "aliasOf": "scimitar of illyana"
+    }
+  }
+}

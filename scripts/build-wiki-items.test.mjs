@@ -6,8 +6,11 @@ import {
   escapeHtml,
   displayNormalJudge,
   displayMagicJudge,
+  displayItemEffects,
   formatJudge,
+  formatPartialEffects,
   itemKey,
+  resolvePartialItem,
   formatDropNpcLabel,
   mergeDroppedByColumns,
   parseMagicalDropsHtml,
@@ -65,6 +68,27 @@ const HAND_MAGIC = [
 
 test("itemKey normalizes names", () => {
   assert.equal(itemKey("  Dark-Katana  "), "dark katana");
+});
+
+test("formatPartialEffects and Illyana alias", () => {
+  const doc = {
+    items: {
+      "scimitar of illyana": {
+        hp: 20,
+        combatBonusDmg: "very poor",
+        thVs: "Orcs & Drow",
+        damVs: "Orcs & Drow",
+      },
+      "scimitar of illyna": { aliasOf: "scimitar of illyana" },
+    },
+  };
+  const partial = resolvePartialItem(doc, "scimitar of illyna");
+  assert.equal(
+    formatPartialEffects(partial),
+    "+20 hp, combat bonus dmg very poor, TH vs Orcs & Drow, dam vs Orcs & Drow",
+  );
+  assert.equal(displayItemEffects("", partial), formatPartialEffects(partial));
+  assert.equal(displayItemEffects("+20 hp", partial), "+20 hp");
 });
 
 test("escapeHtml escapes angle brackets", () => {

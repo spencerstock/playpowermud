@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Powermud professions: lower and upper tiers, and the doctor path." />
+    <meta name="description" content="Powermud professions: every lower, upper and psionic profession with stat needs, bonuses, drawbacks, guild points and removal costs." />
     <title>Professions — Play Powermud wiki</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/wiki/wiki.css" />
@@ -22,25 +22,195 @@
 
     <main class="wiki-main" id="wiki-main">
       <h2>Professions</h2>
-      <p class="wiki-lede">Specialisations you can learn after a guild. They add or boost skills, sometimes at a cost to others. Lower professions are easier. Each upper profession needs a related lower one first. Every profession has its own <code>help</code> topic.</p>
+      <p class="wiki-lede">Specialisations you add once you're settled in a guild. A profession can add skills, raise skill maxes, give a stat point or a special ability, and sometimes costs you something in return. From in-game <code>help professions</code> and each profession's own help file (pulled 2026-11-27).</p>
 
-<table>
-<thead><tr><th>Tier</th><th>Professions</th></tr></thead>
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#rules">How professions work</a></li>
+        <li><a href="#points">Points per guild</a></li>
+        <li><a href="#exp">Exp needed</a></li>
+        <li><a href="#lower">Lower professions</a></li>
+        <li><a href="#upper">Upper professions</a></li>
+        <li><a href="#psionic">Psionic professions</a></li>
+        <li><a href="#guilds">Which guild can learn which</a></li>
+        <li><a href="#removal">Removing a profession</a></li>
+      </ul>
+
+      <h3 id="rules">How professions work</h3>
+      <ul>
+        <li><strong>Lower</strong> professions are easier to get and give less. <strong>Upper</strong> professions need one related lower profession first. Any one from its list will do.</li>
+        <li>A lower profession costs 1 point and an upper costs 2. Your guild sets how many points you have.</li>
+        <li>Dragon Hunter and Dragon Slayer are free: they don't count against your points, and any guild can take them.</li>
+        <li>Learning costs drakaan. At a trainer, type <code>list</code> to see the price. Trainers are spread around the surface world: <a href="/wiki/mechanics/profession-trainers">profession trainers</a>.</li>
+        <li>Most professions have minimum stats, listed below.</li>
+      </ul>
+
+      <h3 id="points">Points per guild</h3>
+      <table>
+        <thead><tr><th>Points</th><th>Guilds</th><th>What that buys</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>Highlander, Merchant</td><td>Any mix, such as 4 upper and 2 lower</td></tr>
+          <tr><td>6</td><td>Militia</td><td>Such as 2 upper and 2 lower</td></tr>
+          <tr><td>5</td><td>Assassin, Elinost Elite, Homeguard, Honor Guard, Northmen, Thief</td><td>5 lower, or 3 lower and 1 upper, or 1 lower and 2 upper</td></tr>
+          <tr><td>4</td><td>Knights, Mariner, Melee-Magthere, Rangers</td><td>Such as 2 lower and 1 upper</td></tr>
+          <tr><td>3 (lower only)</td><td>Battlemages, Church, Cult, Dark Trinity, Disciples, Priests of Eli</td><td>3 lower</td></tr>
+          <tr><td>2 (lower only)</td><td>Arach-Tillith, Bastion, Illusionists, Monks, Sorcere</td><td>2 lower</td></tr>
+        </tbody>
+      </table>
+      <p>'Lower only' guilds can't learn any upper profession, except Dragon Slayer.</p>
+
+      <h3 id="exp">Exp needed</h3>
+      <table>
+        <thead><tr><th>Profession #</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th><th>10th</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Exp</th><td>10k</td><td>25k</td><td>45k</td><td>75k</td><td>100k</td><td>150k</td><td>200k</td><td>250k</td><td>300k</td><td>350k</td></tr>
+        </tbody>
+      </table>
+      <p>Merchants need 30% less exp at each step.</p>
+
+      <h3 id="lower">Lower professions</h3>
+      <table>
+        <thead><tr><th>Profession</th><th>Needs</th><th>Gives</th><th>Drawbacks</th><th>Leads to</th></tr></thead>
+        <tbody>
+          <tr><td>Alchemist</td><td>Dex 12</td><td>Brewing, Concocting, Alchemy, with raised maxes. Potions get 1–2 extra doses; concoctions hit harder. Can buy an alchemist cart (<code>help cart</code>).</td><td>–</td><td>–</td></tr>
+          <tr><td>Animal Trainer</td><td>Dex 12, Int 11</td><td>Claws and Biting Aversion; better Riding and Cavalcade. Pets fight better.</td><td>–</td><td>Horseman</td></tr>
+          <tr><td>Aristocrat</td><td>Int 11, Cha 10</td><td>+1 Cha. Some Illusion resistance and Mental Barrier.</td><td>–</td><td>Bladesman, Duelist, Politician</td></tr>
+          <tr><td>Artificer</td><td>Dex 12</td><td>Better and higher-max Woodworking, Forging, Tailoring, Cigar Rolling, Glass Making and Glass Blowing.</td><td>–</td><td>Blacksmith, Carpenter</td></tr>
+          <tr><td>Auger</td><td>None</td><td>Higher magic school maxes. Bastion: Enchantment, Illusion. Illusionist: Divination. Sorcere: Divination, Illusion.</td><td>Can't have Scholar too</td><td>–</td></tr>
+          <tr><td>Bard</td><td>Dex 12, Cha 10</td><td>Hide, Sneak, Larceny. Can play songs (<code>help song_list</code>).</td><td>Lose the songs if removed</td><td>Troubadour</td></tr>
+          <tr><td>Brawler</td><td>Str 14, Dex 12</td><td>+1 Str. Unarmed Dual/Triple/Quadruple and Unarmed Aversion. Better unarmed hits and damage; some stun resistance.</td><td>−1 Int; penalty when not fighting unarmed</td><td>Blind-Fighter, Gladiator, Sapper, Spy</td></tr>
+          <tr><td>Chef</td><td>Dex 10, Int 10</td><td>+1 Dex. Much better Cooking, Skinning and Fire Starting. Food heals more and fills you less; extra dishes; more meat when carving.</td><td>–</td><td>Bladesman, Spy</td></tr>
+          <tr><td>Dragon Hunter</td><td>None</td><td>Claws and Biting Aversion. Better hits and damage vs dragons, guild special attacks included. Free.</td><td>Flee and wimpy work only 50% of the time vs dragons</td><td>Dragon Slayer</td></tr>
+          <tr><td>Herbalist</td><td>Int 10, Wis 10</td><td>Intensification; better Succor and natural regeneration. Shorter Succor wait, stronger medical components, harvest several at once.</td><td>–</td><td>Doctor</td></tr>
+          <tr><td>Inditar</td><td>None (Bastion only)</td><td>Better scribing: higher success, more charges per scroll, lower cost, and scrolls nobody else can make.</td><td>–</td><td>–</td></tr>
+          <tr><td>Lumberjack</td><td>Str 12</td><td>Much better Lumberjacking; better Fire Starting and Woodworking. Fights better with an axe; more wood per <code>chop</code>.</td><td>–</td><td>Carpenter, Duelist</td></tr>
+          <tr><td>Miner</td><td>Str 14</td><td>Much better Mining and more per swing. Fights better with a mining tool.</td><td>–</td><td>Blacksmith, Blind-Fighter</td></tr>
+          <tr><td>Muse</td><td>Wis 11</td><td>Much better resting; some natural regeneration.</td><td>–</td><td>–</td></tr>
+          <tr><td>Outdoorsman</td><td>Dex 10</td><td>Better Fishing, Skinning, Fire Starting, Gold Panning and Swimming. Better hits outdoors; more meat when carving.</td><td>–</td><td>Archer, Bladesman, Blind-Fighter, Duelist, Gladiator, Horseman, Spy</td></tr>
+          <tr><td>Sailor</td><td>Dex 12, Str 12</td><td>Much better Sailing, Swimming and Fishing. Fights better on a ship; holds drink better.</td><td>–</td><td>Bladesman, Duelist, Gladiator, Spy</td></tr>
+          <tr><td>Salesman</td><td>Int 12 (Merchants only)</td><td>Better Mercantile, Trading and Retailer.</td><td>–</td><td>–</td></tr>
+          <tr><td>Scholar</td><td>None</td><td>Higher magic school maxes. Bastion: Conjuration, Divination. Illusionist: Alteration. Sorcere: Conjuration, Enchantment.</td><td>Can't have Auger too</td><td>–</td></tr>
+          <tr><td>Tactician</td><td>Int 11, Str 11</td><td>Slash, Pierce, Blunt and Ranged Aversion. Small hit and damage bonus with all weapons.</td><td>−1 Wis</td><td>Archer, Bladesman, Blind-Fighter, Duelist, Gladiator, Horseman, Sapper, Shikari, Spy</td></tr>
+          <tr><td>Tumbler</td><td>Dex 13</td><td>Hide, Sneak, Dodging, Evasion, Unarmed Aversion; higher Climb and Rappelling maxes.</td><td>AC penalty for metal armor in most slots</td><td>Acrobat, Spy</td></tr>
+          <tr><td>Undead Hunter</td><td>None</td><td>Better hits and damage vs undead, guild special attacks included.</td><td>Flee and wimpy work only 50% of the time vs undead</td><td>Undead Slayer</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="upper">Upper professions</h3>
+      <table>
+        <thead><tr><th>Profession</th><th>Needs</th><th>Lower first (any one)</th><th>Gives</th><th>Drawbacks</th></tr></thead>
+        <tbody>
+          <tr><td>Acrobat</td><td>Dex 15, Con 13</td><td>Tumbler</td><td>+1 Dex. Very good Hide, Sneak, Dodging and Climb; decent Evasion and unarmed fighting.</td><td>AC penalty for metal armor in most slots</td></tr>
+          <tr><td>Archer</td><td>Dex 15</td><td>Outdoorsman, Tactician</td><td>Ranged Aversion; much better ranged hits. Good chance of an extra attack each round with a bow.</td><td>Penalty when not using ranged</td></tr>
+          <tr><td>Blacksmith</td><td>Str 14</td><td>Artificer, Miner</td><td>+1 Str. Exceptional Forging; forged armor protects better. Better AC.</td><td>–</td></tr>
+          <tr><td>Bladesman</td><td>Dex 14</td><td>Aristocrat, Chef, Outdoorsman, Sailor, Tactician</td><td>Pierce Aversion. Much better pierce hits; better Dual/Triple; higher Epic Pierce max.</td><td>Penalty when not using pierce</td></tr>
+          <tr><td>Blind-Fighter</td><td>Dex 14</td><td>Brawler, Miner, Outdoorsman, Tactician</td><td>Sneak and Hide. Fights well in low light and sees in darker places than normal.</td><td>–</td></tr>
+          <tr><td>Carpenter</td><td>Dex 13</td><td>Artificer, Lumberjack</td><td>+1 Dex. Top Woodworking, very good Lumberjacking.</td><td>–</td></tr>
+          <tr><td>Doctor</td><td>Int 12, Dex 12</td><td>Herbalist</td><td>Top Succor, very good regeneration. Shorter Succor wait; strongest medical components. See <a href="/wiki/mechanics/doctor">Doctor and herbs</a>.</td><td>Hit and damage penalty</td></tr>
+          <tr><td>Dragon Slayer</td><td>None</td><td>Dragon Hunter</td><td>Big hit and damage bonus vs dragons. Free, and any guild can take it.</td><td>Flee and wimpy work only 10% of the time vs dragons</td></tr>
+          <tr><td>Duelist</td><td>Dex 12, Str 12</td><td>Aristocrat, Lumberjack, Outdoorsman, Sailor, Tactician</td><td>Slash Aversion. Much better slash hits; better Dual/Triple; higher Epic Slash max.</td><td>Penalty when not using slash</td></tr>
+          <tr><td>Gladiator</td><td>Dex 14, Cha 12</td><td>Brawler, Outdoorsman, Sailor, Tactician</td><td>+1 Dex, +1 Cha. Every Aversion. Big bonus in the Killing Fields and a smaller one when PKing.</td><td>−1 Wis; no ranged weapons, no Succor, no heavy armor</td></tr>
+          <tr><td>Horseman</td><td>Dex 14</td><td>Animal Trainer, Outdoorsman, Tactician</td><td>Exceptional Riding; much better fighting and AC when mounted; mount fights better. Knights get a <code>lance</code> bonus.</td><td>–</td></tr>
+          <tr><td>Politician</td><td>Cha 12, Int 12</td><td>Aristocrat</td><td>+1 Cha. Very good Illusion resistance and Mental Barrier. Can become a Governor; natural Comprehend Languages.</td><td>–</td></tr>
+          <tr><td>Sapper</td><td>Str 13, Dex 11</td><td>Brawler, Tactician</td><td>Blunt Aversion. Much better blunt hits; better Dual/Triple; higher Epic Blunt max.</td><td>Penalty when not using blunt</td></tr>
+          <tr><td>Shikari</td><td>Int 12, Wis 12</td><td>Tactician</td><td>Spell Repulsion; very good Illusion resistance. Hits through Mirror Images and Blur more often.</td><td>–</td></tr>
+          <tr><td>Spy</td><td>Int 13, Dex 10</td><td>Brawler, Chef, Outdoorsman, Sailor, Tactician, Tumbler</td><td>+1 Dex. Hide, Sneak, Tracking, Spying and natural Comprehend Languages. Very good steal, backstab and assassinate.</td><td>–</td></tr>
+          <tr><td>Troubadour</td><td>Dex 13, Cha 12</td><td>Bard</td><td>+1 Cha. Troubadour-only songs.</td><td>Lose the songs if removed</td></tr>
+          <tr><td>Undead Slayer</td><td>None</td><td>Undead Hunter</td><td>Big hit and damage bonus vs undead. Any guild that isn't lower-only.</td><td>Flee and wimpy work only 10% of the time vs undead</td></tr>
+        </tbody>
+      </table>
+      <p>Acrobat, Archer, Bladesman, Duelist, Sapper and Tumbler also get the <code>prof</code> command (<code>help prof</code>).</p>
+
+      <h3 id="psionic">Psionic professions</h3>
+      <p>Only for characters who have psionics (see <a href="/wiki/mechanics/magic#psionics">psionics</a>). None of these can be removed once learned.</p>
+      <table>
+        <thead><tr><th>Profession</th><th>Gives</th></tr></thead>
+        <tbody>
+          <tr><td>Aegis</td><td>Higher Mental Defense max and bonuses; use Mental Defense while holding a weapon or shield</td></tr>
+          <tr><td>Afrontist</td><td>Same, for Mental Attack</td></tr>
+          <tr><td>Lucidor</td><td>Same, for Mental Being</td></tr>
+          <tr><td>Mentalist</td><td>Same, for Mental Willpower</td></tr>
+          <tr><td>Phrenic</td><td>Psi point max of 1000 instead of 500, and faster psi regeneration</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="guilds">Which guild can learn which</h3>
+      <p>Any guild can learn Artificer, Dragon Hunter, Dragon Slayer and Undead Hunter. Muse is open to every guild except Northmen, Mariner, Assassin, Homeguard, Arach-Tillith, Dark Trinity, Melee-Magthere and Cult. Auger and Scholar are only for Bastion, Illusionists and Sorcere. Inditar is Bastion only, Salesman is Merchant only.</p>
+      <p><strong>Upper professions</strong> (lower-only guilds can't take these):</p>
+<table class="wiki-matrix">
+<thead><tr><th>Guild</th><th>Acrobat</th><th>Archer</th><th>Blacksmith</th><th>Bladesman</th><th>Blind-Fighter</th><th>Carpenter</th><th>Doctor</th><th>Duelist</th><th>Gladiator</th><th>Horseman</th><th>Politician</th><th>Sapper</th><th>Shikari</th><th>Spy</th><th>Troubadour</th></tr></thead>
 <tbody>
-<tr><td>Lower</td><td>Alchemist, Animal Trainer, Aristocrat, Artificer, Auger, Bard, Brawler, Chef, Dragon Hunter, Herbalist, Inditar, Lumberjack, Miner, Muse, Outdoorsman, Sailor, Salesman, Scholar, Tactician, Tumbler, Undead Hunter</td></tr>
-<tr><td>Upper</td><td>Acrobat, Archer, Blacksmith, Bladesman, Blind-Fighter, Carpenter, Doctor, Dragon Slayer, Duelist, Gladiator, Horseman, Politician, Sapper, Shikari, Spy, Troubadour, Undead Slayer</td></tr>
-<tr><td>Psionic only</td><td>Aegis, Afrontist, Lucidor, Mentalist, Phrenic</td></tr>
+<tr><th scope="row">Assassin</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Elinost Elite</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Highlander</th><td>✓</td><td>–</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Homeguard</th><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Knights</th><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Mariner</th><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Melee-Magthere</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓*</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓*</td></tr>
+<tr><th scope="row">Merchant</th><td>–</td><td>–</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Militia</th><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Northmen</th><td>–</td><td>–</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Rangers</th><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Honor Guard</th><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Thieves</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
 </tbody>
 </table>
-<p>Examples of upper paths: Herbalist then Doctor (needs Int 12 and Dex 12; adds succor, harvest and intensify), Tumbler then Acrobat, Dragon Hunter then Dragon Slayer (scales, not gold — <a href="/wiki/mechanics/profession-trainers.html#celtia-knight-outpost">knight outpost on Celtia</a>), Artificer or Miner then Blacksmith, Bard then Troubadour.</p>
+      <p><strong>Lower professions:</strong></p>
+<table class="wiki-matrix">
+<thead><tr><th>Guild</th><th>Animal Trainer</th><th>Alchemist</th><th>Aristocrat</th><th>Bard</th><th>Brawler</th><th>Chef</th><th>Herbalist</th><th>Lumberjack</th><th>Miner</th><th>Outdoorsman</th><th>Sailor</th><th>Tactician</th><th>Tumbler</th></tr></thead>
+<tbody>
+<tr><th scope="row">Assassin</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Elinost Elite</th><td>✓</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Highlander</th><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Homeguard</th><td>–</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Knights</th><td>–</td><td>–</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Mariner</th><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Melee-Magthere</th><td>✓</td><td>✓</td><td>✓*</td><td>✓*</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓*</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Merchant</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Militia</th><td>✓</td><td>✓</td><td>✓</td><td>✓#</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Northmen</th><td>✓</td><td>–</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Rangers</th><td>✓</td><td>–</td><td>–</td><td>✓#</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Honor Guard</th><td>–</td><td>✓</td><td>✓</td><td>✓#</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Thieves</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th colspan="14" scope="rowgroup">Lower-only guilds</th></tr>
+<tr><th scope="row">Arach-Tillith</th><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Bastion</th><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Battlemages</th><td>✓</td><td>–</td><td>–</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Church</th><td>✓</td><td>–</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Cult</th><td>✓</td><td>–</td><td>–</td><td>–</td><td>–</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Dark Trinity</th><td>–</td><td>–</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Disciples</th><td>✓</td><td>–</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+<tr><th scope="row">Illusionists</th><td>✓</td><td>–</td><td>–</td><td>✓</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>✓$</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Monks</th><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>✓</td><td>–</td><td>–</td><td>✓</td></tr>
+<tr><th scope="row">Priests of Eli</th><td>✓</td><td>–</td><td>–</td><td>✓#</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>✓</td><td>–</td><td>✓</td><td>✓</td></tr>
+<tr><th scope="row">Sorcere</th><td>✓</td><td>–</td><td>✓*</td><td>✓*</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>–</td><td>✓*</td><td>–</td></tr>
+</tbody>
+</table>
+      <p>* Drow Renegades only. # Doesn't get Larceny from Bard. $ Svirfneblin Illusionists only.</p>
 
+      <h3 id="removal">Removing a profession</h3>
+      <p>NPCs in Kalinport and Dunagin will remove a profession (<code>help profession_removal</code>).</p>
+      <table>
+        <thead><tr><th>Tier</th><th>Drakaan</th><th>Magic sacrifice points</th></tr></thead>
+        <tbody>
+          <tr><td>Upper</td><td>50,000</td><td>700</td></tr>
+          <tr><td>Lower</td><td>20,000</td><td>300</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Stat bonuses are taken away, but stat penalties are <em>not</em> given back. Removing Tactician doesn't return the Wisdom point.</li>
+        <li>You keep every skill point. Skills the profession added stay usable, but you can't train them any further. Raised maxes stop applying past what you'd already reached.</li>
+        <li>Special abilities stop, such as Chef-only dishes and Bard songs.</li>
+        <li>You can't remove a lower profession that an upper one depends on. Remove the upper first, or keep one of its other qualifying lowers.</li>
+        <li>Psionic professions can't be removed.</li>
+      </ul>
 
       <h3>On this wiki</h3>
       <ul>
-        <li><a href="/wiki/mechanics/profession-trainers.html">Profession trainers</a> — where to learn professions, costs, and stat reqs</li>
-        <li><a href="/wiki/mechanics/skill-trainers.html">Skill trainers</a> — standalone skills (riding, tailoring, crafting, and similar)</li>
-        <li><a href="/wiki/mechanics/languages.html">Languages</a> — where to learn tongues and trainer costs</li>
-        <li><a href="/wiki/mechanics/doctor.html">Doctor and herbs</a> — herbalist, succor, harvest, and intensify</li>
+        <li><a href="/wiki/mechanics/profession-trainers">Profession trainers</a>: where to learn each profession, with costs</li>
+        <li><a href="/wiki/mechanics/skill-trainers">Skill trainers</a>: standalone skills such as riding, tailoring and crafting</li>
+        <li><a href="/wiki/mechanics/languages">Languages</a>: where to learn tongues, and what trainers charge</li>
+        <li><a href="/wiki/mechanics/doctor">Doctor and herbs</a>: herbalist, succor, harvest and intensify</li>
       </ul>
 
     </main>

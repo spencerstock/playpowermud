@@ -638,6 +638,42 @@ main.wiki-main th {
   background: var(--ui-surface-raised);
 }
 
+/* Key/value tables: a narrow label column, then the value. */
+main.wiki-main table.wiki-kv th[scope="row"] {
+  width: 11rem;
+}
+
+/* Area tables: short exp and size columns. */
+main.wiki-main table.wiki-areas :is(th, td):nth-child(2),
+main.wiki-main table.wiki-areas :is(th, td):nth-child(3) {
+  width: 5.5rem;
+}
+
+/* Wide yes/no grids scroll sideways instead of squashing. */
+main.wiki-main table.wiki-matrix thead,
+main.wiki-main table.wiki-matrix tbody,
+main.wiki-main table.wiki-matrix tr {
+  min-width: 40rem;
+}
+
+main.wiki-main table.wiki-matrix th:first-child {
+  width: 8.5rem;
+}
+
+main.wiki-main table.wiki-matrix thead th:not(:first-child) {
+  font-size: 0.74rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  text-align: left;
+  vertical-align: bottom;
+  padding: 0.5rem 0.2rem;
+}
+
+main.wiki-main table.wiki-matrix td {
+  text-align: center;
+}
+
 .wiki-lede {
   color: var(--ui-meta);
   font-size: 1.02rem;

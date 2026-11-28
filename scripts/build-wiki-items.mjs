@@ -34,13 +34,83 @@ export function formatJudge(judge) {
   return text;
 }
 
-/** @param {string} name */
+/** Legacy key for witness-drop HTML and hand-curated row deduping. */
 export function itemKey(name) {
   return String(name)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
+}
+
+/** Matches mudwithme `itemKnowledgeKey` (apostrophes in possessives, bracket suffixes stripped). */
+export function hubItemKey(name) {
+  return String(name)
+    .toLowerCase()
+    .replace(/\s*\[[^\]]*\]\s*/g, " ")
+    .replace(/^(?:a|an|the|\d+)\s+/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** @param {object | null | undefined} knowledge @param {string} name */
+function knowledgeItem(knowledge, name) {
+  if (!knowledge?.items) return undefined;
+  const hub = hubItemKey(name);
+  return knowledge.items[hub] ?? knowledge.items[itemKey(name)];
+}
+
+/**
+ * @typedef {{
+ *   name?: string,
+ *   hp?: number,
+ *   combatBonusDmg?: string,
+ *   thVs?: string,
+ *   damVs?: string,
+ *   aliasOf?: string,
+ * }} PartialItemEffects
+ */
+
+/** @param {{ items?: Record<string, PartialItemEffects> } | null | undefined} doc @param {string} key */
+export function resolvePartialItem(doc, key) {
+  if (!doc?.items || !key) return null;
+  const seen = new Set();
+  let cur = key;
+  while (cur && !seen.has(cur)) {
+    seen.add(cur);
+    const row = doc.items[cur];
+    if (!row) return null;
+    if (row.aliasOf) {
+      cur = itemKey(row.aliasOf);
+      continue;
+    }
+    return row;
+  }
+  return null;
+}
+
+/** Cast-identify / partial lore fields → wiki effects column text. */
+export function formatPartialEffects(partial) {
+  if (!partial) return "";
+  const parts = [];
+  if (partial.hp != null && Number.isFinite(partial.hp)) parts.push(`+${partial.hp} hp`);
+  if (partial.combatBonusDmg?.trim()) {
+    parts.push(`combat bonus dmg ${partial.combatBonusDmg.trim()}`);
+  }
+  if (partial.thVs?.trim()) parts.push(`TH vs ${partial.thVs.trim()}`);
+  if (partial.damVs?.trim()) parts.push(`dam vs ${partial.damVs.trim()}`);
+  return parts.join(", ");
+}
+
+/**
+ * Hand effects win when set; otherwise use formatted partial identify results.
+ * @param {string | undefined} effects
+ * @param {PartialItemEffects | null} partial
+ */
+export function displayItemEffects(effects, partial) {
+  const hand = effects?.trim() ?? "";
+  if (hand) return hand;
+  return formatPartialEffects(partial);
 }
 
 /** @param {string} s */
@@ -227,7 +297,8 @@ function renderNormalRow(row, withStats) {
  */
 function renderMagicRow(row, slot, cols) {
   const judge = displayMagicJudge(row);
-  let cells = `<tr><td>${escapeHtml(slot)}</td><td>${escapeHtml(row.item)}</td><td>${escapeHtml(row.plus)}</td><td>${escapeHtml(row.effects)}</td><td>${escapeHtml(judge)}</td>`;
+  const effects = displayItemEffects(row.effects, row.partial);
+  let cells = `<tr><td>${escapeHtml(slot)}</td><td>${escapeHtml(row.item)}</td><td>${escapeHtml(row.plus)}</td><td>${escapeHtml(effects)}</td><td>${escapeHtml(judge)}</td>`;
   if (cols.withStats) cells += `<td>${escapeHtml(row.sell ?? "")}</td>`;
   if (cols.withDropColumn) cells += `<td>${escapeHtml(row.droppedBy ?? "")}</td>`;
   return `${cells}</tr>\n`;
@@ -240,11 +311,11 @@ function renderMagicRow(row, slot, cols) {
  * @param {string} name
  */
 export function enrichRow(name, knowledge, values, npcs) {
-  const key = itemKey(name);
+  const key = hubItemKey(name);
   /** @type {{ judge?: string, sell?: string, droppedBy?: string }} */
   const extra = {};
-  const kItem = knowledge?.items?.[key];
-  const iv = values?.items?.[key];
+  const kItem = knowledgeItem(knowledge, name);
+  const iv = values?.items?.[key] ?? values?.items?.[itemKey(name)];
 
   const judge = formatJudge(kItem?.judge);
   if (judge) extra.judge = judge;
@@ -293,7 +364,7 @@ function buildChanceMap(knowledge) {
   /** @type {Map<string, { npc: string, pct: number }[]>} */
   const map = new Map();
   for (const entry of knowledge?.chanceDrops ?? []) {
-    const key = itemKey(entry.item);
+    const key = hubItemKey(entry.item);
     const kills = entry.kills || 0;
     const dropped = entry.dropped || 0;
     if (!kills) continue;
@@ -307,8 +378,8 @@ function buildChanceMap(knowledge) {
 
 /** @param {string} key @param {object | null} knowledge @param {object | null} values */
 function hasStatEvidence(key, knowledge, values, chanceByKey) {
-  const kItem = knowledge?.items?.[key];
-  const iv = values?.items?.[key];
+  const kItem = knowledge?.items?.[key] ?? knowledge?.items?.[itemKey(key)];
+  const iv = values?.items?.[key] ?? values?.items?.[itemKey(key)];
   if (kItem?.judge || (kItem?.droppedBy && Object.keys(kItem.droppedBy).length)) return true;
   if (iv && (iv.price != null || iv.sales > 0)) return true;
   if (chanceByKey.has(key)) return true;
@@ -398,7 +469,7 @@ function applyWitnessDropsToMagicSections(magicSections, witnessMap) {
  * @param {Map<string, { displayName: string, npcs: string[] }>} witnessMap
  * @param {Set<string>} keysOnPage
  */
-function appendWitnessDropRows(magicSections, witnessMap, keysOnPage) {
+function appendWitnessDropRows(magicSections, witnessMap, keysOnPage, partialResults) {
   if (!witnessMap.size) return;
   let section = magicSections.find((s) => s.id === "mi");
   if (!section) {
@@ -415,6 +486,7 @@ function appendWitnessDropRows(magicSections, witnessMap, keysOnPage) {
       plus: "",
       effects: "",
       droppedBy: witnessDroppedBy(witnessMap, key),
+      partial: resolvePartialItem(partialResults, key),
     });
   }
 }
@@ -425,14 +497,23 @@ function appendWitnessDropRows(magicSections, witnessMap, keysOnPage) {
  * @param {object | null} knowledge
  * @param {object | null} values
  * @param {Map<string, { displayName: string, npcs: string[] }>} [witnessDrops]
+ * @param {{ items?: Record<string, PartialItemEffects> } | null} [partialResults]
  */
-export function buildPages(normalHand, magicHand, knowledge, values, witnessDrops = new Map()) {
+export function buildPages(normalHand, magicHand, knowledge, values, witnessDrops = new Map(), partialResults = null) {
   const withStats = !!(knowledge && values);
   const npcs = knowledge?.npcs ?? {};
   const chanceByKey = knowledge ? buildChanceMap(knowledge) : new Map();
 
   const normalSections = structuredClone(normalHand);
   const magicSections = structuredClone(magicHand);
+
+  /** @param {{ item: string, effects?: string, partial?: PartialItemEffects | null }} row */
+  function attachPartial(row) {
+    row.partial = resolvePartialItem(partialResults, itemKey(row.item));
+  }
+  for (const sec of magicSections) {
+    for (const row of sec.rows) attachPartial(row);
+  }
 
   const handNormalKeys = new Set();
   for (const sec of normalSections) {
@@ -465,8 +546,13 @@ export function buildPages(normalHand, magicHand, knowledge, values, witnessDrop
   }
 
   const keysOnMagicPage = magicItemKeys(magicSections);
-  appendWitnessDropRows(magicSections, witnessDrops, keysOnMagicPage);
+  appendWitnessDropRows(magicSections, witnessDrops, keysOnMagicPage, partialResults);
   applyWitnessDropsToMagicSections(magicSections, witnessDrops);
+  for (const sec of magicSections) {
+    for (const row of sec.rows) {
+      if (row.partial === undefined) attachPartial(row);
+    }
+  }
 
   const withDropColumn = withStats || witnessDrops.size > 0;
   const magicCols = { withStats, withDropColumn };
@@ -550,6 +636,7 @@ async function readJsonIfExists(file) {
 async function main() {
   const knowledge = await readJsonIfExists(path.join(STATS_DIR, "world-knowledge.json"));
   const values = await readJsonIfExists(path.join(STATS_DIR, "item-values.json"));
+  const partialResults = await readJsonIfExists(path.join(STATS_DIR, "item-partial-results.json"));
   if (!knowledge || !values) {
     console.warn(
       "build-wiki-items: missing data/stats/world-knowledge.json or item-values.json — writing hand-curated pages only",
@@ -572,6 +659,7 @@ async function main() {
     knowledge,
     values,
     witnessDrops,
+    partialResults,
   );
 
   await writeFile(path.join(ITEMS_DIR, "normal-equipment.html"), normalHtml, "utf8");

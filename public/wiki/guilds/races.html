@@ -59,9 +59,63 @@
       </ul>
       <ul>
         <li>Infravision: elves have it naturally, and Underdark races (drow, duergar, svirfneblin) see better in the dark than an elf. The Alteration spell Infravision gives elf-level dark vision to anyone.</li>
-        <li>Alignment is Good, Neutral or Evil and shifts with what you kill: killing something of your own alignment pushes you toward the opposite. <code>score</code> shows it. Monks are strongest when neutral.</li>
+        <li>Alignment is Good, Neutral or Evil and shifts with what you kill: killing something of your own alignment pushes you toward the opposite, and a neutral who kills evil drifts good (and the reverse). <code>score</code> and <code>sscore</code> show it. Monks are strongest when neutral. More on <a href="/wiki/mechanics/combat#alignment">the combat page</a>.</li>
         <li>Some cities' NPCs attack certain races on sight, so check how a city treats your race before walking in.</li>
       </ul>
+
+      <h3 id="sizes">Size and patron by race</h3>
+      <p>Armor size decides what fits you (<code>help sizes</code>). Armor bigger than your size still goes on but protects less. Smaller armor has to be <a href="/wiki/mechanics/armor-resize">resized</a>. The patron is the immortal <code>help mythos</code> ties to the race.</p>
+      <table>
+        <thead><tr><th>Race</th><th>Armor size</th><th>Patron</th></tr></thead>
+        <tbody>
+          <tr><td>Halfling</td><td>tiny</td><td>Timble</td></tr>
+          <tr><td>Gnome</td><td>tiny</td><td>Gnohert</td></tr>
+          <tr><td>Dwarf</td><td>small</td><td>Reorx</td></tr>
+          <tr><td>Duergar</td><td>small</td><td>Remoah</td></tr>
+          <tr><td>Svirfneblin</td><td>small</td><td>–</td></tr>
+          <tr><td>Elf</td><td>medium</td><td>Eli</td></tr>
+          <tr><td>Drow</td><td>medium</td><td>Loth</td></tr>
+          <tr><td>Human</td><td>regular</td><td>Kertaine (made humans with Gyo)</td></tr>
+          <tr><td>Half-Elf</td><td>regular</td><td>–</td></tr>
+          <tr><td>Half-Orc</td><td>regular</td><td>Gormash (orc kin)</td></tr>
+          <tr><td>Half-Ogre</td><td>large</td><td>Gormash (ogre kin)</td></tr>
+          <tr><td>Minotaur</td><td>large</td><td>Sargonas</td></tr>
+        </tbody>
+      </table>
+      <p>Weapons have sizes too: small (knife, dagger), medium (sword, mace, staff) and large (lance, two-handed sword). A weapon a little too big can sometimes be used, with a penalty.</p>
+
+      <h3 id="race-commands">Race commands and quirks</h3>
+      <ul>
+        <li><code>homeland</code> teleports you home instantly. It works up to 4,000 exp, and ghosts can use it at any exp.</li>
+        <li><code>racewho</code> lists online players of your race and whether they're on the race channel.</li>
+        <li>Drow, duergar and svirfneblin take an outdoors penalty that changes with the <a href="/wiki/world/areas#moon">moon phase</a>.</li>
+        <li>Minotaurs can only wear special helmets because of their horns.</li>
+        <li>Any race can have <a href="/wiki/mechanics/magic#psionics">psionics</a> unless its guild forbids it, but the odds are low.</li>
+      </ul>
+
+      <h3 id="immortals">Immortals (<code>help mythos</code>)</h3>
+      <p>Gyo is the highest of the immortals and made the world, Yulia. Guild patrons are linked from each <a href="/wiki/guilds">guild page</a>.</p>
+      <table>
+        <thead><tr><th>Immortal</th><th>Rank</th><th>Followers</th><th>Sphere</th></tr></thead>
+        <tbody>
+          <tr><td>Eli</td><td>Major</td><td>Elves</td><td>Forest; Priests of Eli. The wisest immortal, and first to finish his part of Gyo's decree: he made the elves.</td></tr>
+          <tr><td>Loth</td><td>Major</td><td>Drow</td><td>The Spider Queen, agent of chaos; Arach-Tillith. She twisted some of Eli's elves into the drow.</td></tr>
+          <tr><td>Kertaine</td><td>Major</td><td>Any good-aligned</td><td>The Light Giver; Church of Kertaine and the Knights. Made humans with Gyo; teaches healing and purging evil thoughts.</td></tr>
+          <tr><td>Remoah</td><td>Major</td><td>Duergar</td><td>The Corrupter; Dark Trinity. Made the duergar by corrupting a group of dwarves.</td></tr>
+          <tr><td>Reorx</td><td>Major</td><td>Dwarves</td><td>The Forger; tradesmen and masons</td></tr>
+          <tr><td>Xenei</td><td>Major</td><td>Any evil-aligned</td><td>Kertaine's opposite; Disciples of Xenei. Seeks power over the other immortals.</td></tr>
+          <tr><td>Be'juak</td><td>Minor</td><td>Any evil-aligned</td><td>Lord of Decay: disease and decay; Cult of Be'juak</td></tr>
+          <tr><td>Felli'</td><td>Minor</td><td>Humans, elves, halflings</td><td>Goddess of Nature; Rangers. Said to roam the Great Forest as a unicorn.</td></tr>
+          <tr><td>Gnohert</td><td>Minor</td><td>Gnomes</td><td>The Tinkerer; tinkers and alchemists</td></tr>
+          <tr><td>Gormash</td><td>Minor</td><td>Orcs, ogres</td><td>Conflicts and wars</td></tr>
+          <tr><td>Sargonas</td><td>Minor</td><td>Minotaurs</td><td>War at sea; sailors and Mariners</td></tr>
+          <tr><td>Timble</td><td>Minor</td><td>Halflings</td><td>Matron of halflings</td></tr>
+          <tr><td>Aber</td><td>Lesser</td><td>Humans</td><td>Monks of Aber</td></tr>
+          <tr><td>Bhalt</td><td>Lesser</td><td>Any fighter</td><td>Patron of warriors and barbarians (Northmen). Thrives on structured war, not chaos.</td></tr>
+          <tr><td>Je T'nai</td><td>Lesser</td><td>Any</td><td>Patron of assassins</td></tr>
+        </tbody>
+      </table>
+      <p>The in-game history tome (<code>help history.contents</code>) covers the timeline, the Great War, the Great Elven Rift and the corruption of the duergar. Read it with <code>peruse timeline</code>, <code>peruse chapter #</code> or <code>peruse appendix #</code>.</p>
 
       <h3 id="abilities">Abilities (<code>help abilities</code>)</h3>
       <p>Exact per-race rolls come from <code>restat</code> in the Adventurer's Guild, not from a published sheet. <code>restat</code> only works there, with at least 1 exp, before you join a guild, at 900 exp or less, and at most 3 times. It shows your race's stat ranges. Set it to beat your target guild's minimums.</p>
