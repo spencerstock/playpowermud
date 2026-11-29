@@ -132,7 +132,7 @@ test("vercel serves extensionless wiki URLs", async () => {
   assert.equal(vercel.cleanUrls, true);
   const dests = new Set(vercel.rewrites.map((r) => r.destination));
   assert.ok(dests.has("/wiki/guilds/index.html"));
-  assert.ok(dests.has("/wiki/items/index.html"));
+  assert.ok(dests.has("/wiki/items/magic-items.html"));
 });
 
 test("each joinable guild has a dedicated page", async () => {

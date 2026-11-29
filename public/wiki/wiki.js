@@ -41,9 +41,9 @@ const WIKI_NAV_SECTIONS = [
   {
     title: "Equipment",
     links: [
-      ["Items overview", "/wiki/items/index.html"],
-      ["Normal equipment", "/wiki/items/normal-equipment.html"],
       ["Magic items", "/wiki/items/magic-items.html"],
+      ["Plus & overview", "/wiki/items/index.html"],
+      ["Normal equipment", "/wiki/items/normal-equipment.html"],
       ["Crafting components", "/wiki/items/components.html"],
       ["Shop stock", "/wiki/items/shops.html"],
     ],
@@ -197,7 +197,17 @@ function renderWikiNav() {
     if (onHome || section.title === activeSection) group.open = true;
 
     const summary = document.createElement("summary");
-    summary.textContent = section.title;
+    const hubHref = section.links[0]?.[1];
+    if (hubHref) {
+      const hubA = document.createElement("a");
+      hubA.href = hubHref;
+      hubA.className = "wiki-nav-group-hub";
+      hubA.textContent = section.title;
+      hubA.addEventListener("click", (ev) => ev.stopPropagation());
+      summary.append(hubA);
+    } else {
+      summary.textContent = section.title;
+    }
     group.append(summary);
 
     const ul = document.createElement("ul");

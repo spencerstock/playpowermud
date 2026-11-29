@@ -2,14 +2,52 @@
  * Generate guild overview and per-guild wiki pages from scripts/guild-data.mjs.
  * Bastion keeps a hand-edited page at public/wiki/guilds/bastion.html.
  */
-import { writeFile } from "node:fs/promises";
+import { rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readFile } from "node:fs/promises";
 import { GUILD_DETAILS, GUILD_SECTIONS, RACE_GUILD_ROWS, guildPageHref } from "./guild-data.mjs";
+import { helpTopicForSlug } from "./guild-help-topics.mjs";
+import {
+  formatHelpStats,
+  parseMechanicsBullets,
+  renderArmorTableHtml,
+  renderCmdsTableHtml,
+  renderMainHelpKvHtml,
+  renderMechanicsBulletsHtml,
+  renderOfficersTableHtml,
+  renderSpellsTableHtml,
+} from "./guild-help-parse.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GUILDS_DIR = path.join(__dirname, "..", "public", "wiki", "guilds");
 const HELP_DIR = path.join(__dirname, "..", "public", "wiki", "reference", "help");
+const PARSED_HELP_PATH = path.join(__dirname, "..", "data", "guild-help-parsed.json");
+
+/** @type {Record<string, { main?: { races?: string; stats?: string; where?: string }; spells?: unknown[]; cmds?: string[]; officers?: { title: string; lines: string[] }[]; armor?: { slot: string; allowed: string }[] }> | null} */
+let parsedGuildHelp = null;
+
+async function loadParsedGuildHelp() {
+  try {
+    const text = await readFile(PARSED_HELP_PATH, "utf8");
+    parsedGuildHelp = JSON.parse(text);
+  } catch {
+    parsedGuildHelp = null;
+  }
+}
+
+/** @param {string} slug */
+function renderFetchedGuildTables(slug) {
+  if (!parsedGuildHelp?.[slug]) return "";
+  const p = parsedGuildHelp[slug];
+  let html = "";
+  html += renderMechanicsBulletsHtml(parseMechanicsBullets(p.infoText));
+  if (p.spells?.length) html += renderSpellsTableHtml(p.spells);
+  if (p.cmds?.length) html += renderCmdsTableHtml(p.cmds);
+  if (p.officers?.length) html += renderOfficersTableHtml(p.officers);
+  if (p.armor?.length) html += renderArmorTableHtml(p.armor);
+  return html;
+}
 
 /** @param {string} title @param {string} url */
 function wikiRedirectHtml(title, url) {
@@ -55,6 +93,28 @@ ${mainHtml}
 `;
 }
 
+/** Patron, profession points, and notes (skills/schools come from fetched help when present). */
+/** @param {import("./guild-data.mjs").GuildDetail} detail */
+export function renderGuildDetailMetaOnly(detail) {
+  const rows = [];
+  if (detail.bonuses) rows.push(["Guild bonuses", detail.bonuses]);
+  if (detail.patron) rows.push(["Patron", `${detail.patron} (<a href="/wiki/guilds/races#immortals">immortals</a>)`]);
+  rows.push([
+    "Profession points",
+    `${detail.points}${detail.lowerOnly ? " (lower professions only)" : ""} — <a href="/wiki/mechanics/professions#points">how points work</a>`,
+  ]);
+  let html = `
+      <table class="wiki-kv">
+        <tbody>
+${rows.map(([k, v]) => `          <tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("\n")}
+        </tbody>
+      </table>`;
+  if (detail.notes?.length) {
+    html += `\n      <ul>\n${detail.notes.map((n) => `        <li>${n}</li>`).join("\n")}\n      </ul>`;
+  }
+  return html;
+}
+
 /** @param {import("./guild-data.mjs").GuildDetail} detail */
 export function renderGuildDetail(detail) {
   const rows = [
@@ -84,17 +144,32 @@ ${rows.map(([k, v]) => `          <tr><th scope="row">${k}</th><td>${v}</td></tr
 function renderGuildPage(guild, category) {
   const href = guildPageHref(guild);
   const desc = `${guild.name}: races, minimum stats, location, and guild notes from in-game help.`;
+  const topic = helpTopicForSlug(guild.slug) ?? guild.help;
+  const fromGame = parsedGuildHelp?.[guild.slug]?.main;
+  const races = fromGame?.races || guild.races;
+  const stats = formatHelpStats(fromGame?.stats) || guild.stats;
+  const where = fromGame?.where || guild.where;
   let body = `<h2>${guild.name}</h2>
-      <p class="wiki-lede">${category} guild in Powermud. Join at 500+ exp (Merchants are the exception). At the recruiter, type <code>info</code> for the joining task. In-game: <code>help ${guild.help}</code>.</p>
+      <p class="wiki-lede">${category} guild in Powermud. Join at 500+ exp (Merchants are the exception). At the recruiter, type <code>info</code> for the joining task. Details in-game: <code>help ${topic}</code>.</p>
       <table>
         <thead><tr><th>Races</th><th>Minimum stats</th><th>Where</th></tr></thead>
         <tbody>
-          <tr><td>${guild.races}</td><td>${guild.stats}</td><td>${guild.where}</td></tr>
+          <tr><td>${races}</td><td>${stats}</td><td>${where}</td></tr>
         </tbody>
       </table>
       <p>${guild.description}</p>`;
   const detail = GUILD_DETAILS[guild.slug];
-  if (detail) body += renderGuildDetail(detail);
+  const parsed = parsedGuildHelp?.[guild.slug];
+  if (parsed?.main?.guild) {
+    body += renderMainHelpKvHtml(parsed.main);
+    if (detail) {
+      const meta = renderGuildDetailMetaOnly(detail);
+      if (meta) body += meta;
+    }
+  } else if (detail) {
+    body += renderGuildDetail(detail);
+  }
+  body += renderFetchedGuildTables(guild.slug);
   if (guild.closed) {
     body += `\n      <div class="wiki-callout"><strong>Closed guild.</strong> In-game help says new members cannot join.</div>`;
   }
@@ -179,6 +254,11 @@ ${raceRows}</tbody>
 }
 
 async function main() {
+  await loadParsedGuildHelp();
+  await rm(path.join(__dirname, "..", "public", "wiki", "reference", "guild-help"), {
+    recursive: true,
+    force: true,
+  }).catch(() => {});
   await writeFile(path.join(GUILDS_DIR, "index.html"), renderIndex(), "utf8");
 
   let count = 1;

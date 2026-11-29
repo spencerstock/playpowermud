@@ -33,7 +33,8 @@ The public wiki is the reference. Personal character sheets, client config, prox
 
 | Wiki page | Topic |
 |-----------|--------|
-| [Items](../public/wiki/items/index.html) | Plus formula, sacrifice note, shop stock |
+| [Magic items](../public/wiki/items/magic-items.html) | Full magic gear table (hub stats merged at build) |
+| [Plus & overview](../public/wiki/items/index.html) | Plus formula, sacrifice note, shop stock links |
 | [Normal equipment](../public/wiki/items/normal-equipment.html) | Mundane gear and locations (hand rows in `scripts/items-hand-data.mjs`, hub stats merged at build) |
 | [Magic items](../public/wiki/items/magic-items.html) | Slot, plus, effects, hub judge/sell/drop columns |
 | [Crafting components](../public/wiki/items/components.html) | Component pairs |

@@ -1,0 +1,3332 @@
+{
+  "threshold-militia": {
+    "topic": "militia",
+    "main": {
+      "guild": "Threshold Militia",
+      "races": "Human, Half-Elf, Half-Orc, Half-Ogre",
+      "stats": "14 Strength, 13 Constitution",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Disarm, Charging, Ranged, Offhand, Pierce, Slash, Dual, Dodging, Unarmed Dual, Unarmed Triple, Slash/Blunt/Unarmed Aversion, Epic Slash/Blunt",
+      "schools": "NA",
+      "where": "Threshold",
+      "bonuses": "",
+      "description": "The Threshold Militia is a collection of humanoids whose main job is to protect the Human town of Threshold from all of its invaders. Since the Militia is important to the Humans of Threshold, most services they offer are obtained by Militia members at a lower rate."
+    },
+    "infoText": "Below is information on the Officers of the Militia:\n\nOffice    : Commandant\nReq's     : 200,000 exp\nNumber    : 1\nSkill Max : +10 Epic Slash/Blunt\nBonuses   :\n\nOffice    : Sheriff\nReq's     : 125,000 exp\nNumber    : 2\nSkill Max : +10 Epic Slash/Blunt\nBonuses   : \n\nOffice    : Constable\nReq's     : 75,000 exp\nNumber    : 4\nSkill Max : +10 Epic Slash/Blunt\nBonuses   : Peace, Capture, Blunt/Slash Damage \n\nOffice    : Calitek\nReq's     : 40,000 exp\nNumber    : 7\nSkill Max : +10 Epic Slash/Blunt\nBonuses   : Smash, Charge, Blunt/Slash ToHit \n\n\n(NOTE:  The Upper offices get all the bonuses of the lowers, but better)\nArmor Allowed:  Type    Allowed\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-==-=-=-=-=-=\n                Armor   Yes\n                Shield  Yes\n                Helmet  Yes\n                Amulet  Yes\n                Cloak   Yes\n                Legs    Yes\n                Boots   Yes\n                Arms    Yes\n                Gloves  Yes\n                Wrist   Yes\n                Ring    Yes\n                Eyes    Yes\n                Misc    Yes",
+    "officers": [
+      {
+        "title": "Office    : Commandant",
+        "lines": [
+          "Req's     : 200,000 exp",
+          "Number    : 1",
+          "Skill Max : +10 Epic Slash/Blunt",
+          "Bonuses   :"
+        ]
+      },
+      {
+        "title": "Office    : Sheriff",
+        "lines": [
+          "Req's     : 125,000 exp",
+          "Number    : 2",
+          "Skill Max : +10 Epic Slash/Blunt",
+          "Bonuses   :"
+        ]
+      },
+      {
+        "title": "Office    : Constable",
+        "lines": [
+          "Req's     : 75,000 exp",
+          "Number    : 4",
+          "Skill Max : +10 Epic Slash/Blunt",
+          "Bonuses   : Peace, Capture, Blunt/Slash Damage"
+        ]
+      },
+      {
+        "title": "Office    : Calitek",
+        "lines": [
+          "Req's     : 40,000 exp",
+          "Number    : 7",
+          "Skill Max : +10 Epic Slash/Blunt",
+          "Bonuses   : Smash, Charge, Blunt/Slash ToHit",
+          "(NOTE:  The Upper offices get all the bonuses of the lowers, but better)",
+          "Armor Allowed:  Type    Allowed"
+        ]
+      }
+    ],
+    "armor": [
+      {
+        "slot": "Armor",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Shield",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Helmet",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Amulet",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Cloak",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Legs",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Boots",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Arms",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Gloves",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Wrist",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Ring",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Eyes",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Misc",
+        "allowed": "Yes"
+      }
+    ],
+    "spells": [],
+    "cmds": [
+      "Charge <living>",
+      "Peace",
+      "Smash",
+      "Judge <item1> against <item2>",
+      "Gauge <opponent>",
+      "Disarm <opponent>",
+      "Capture <opponent>",
+      "Rest",
+      "Effects"
+    ]
+  },
+  "knights-of-nereka": {
+    "topic": "knight",
+    "main": null,
+    "infoText": "//Information on the Knights of Nereka\n\n\n   The Knights of Nereka is an old Order, founded over a millennia ago.  The\ngroup started with only a few members of the Reytu Knighthood, the ones who\nwere fed up with Reytu's rampant corruption.  Those few members, numbering\ntwenty, rode out of Reyt and never looked back.  After leaving the Empire,\nthe current Emperor of Reytu declared them outlaws and put a price on their\nheads.  \n\n   The twenty, later called the Chosen, built a large castle right in the\nmiddle of the Plains of Nereka, several hundred miles south of the Reytu\nborder, and started planning how the newly named Knights of Nereka would\nbecome fact, rather than idea.\n\n   The leader of the Chosen, Sir Eldin Kilye, was one of the finest Knights\nthat Reytu had ever seen.  He was well-respected for his honor, fighting\nprowness, and warring tactics.  He was picked to be the leader of this new\nOrder.\n\n   Sir Kilye was also a devout follower of Kertaine, as were all of the\nother Chosen.  It was Sir Kilye that had first decided to leave the Empire\nand start a new Order, one that was dedicated to Law and Order.  In a dream,\nKertaine came to him and showed him the start of his path, and Sir Kilye\nfulfilled that dream.\n\n   The first order of business was to decide the leadership Hierarchy.\nAfter a few unsuccessful experiments, it was decided that the Knighthood\nwould be broken up into three parts, with an overall leader presiding over\neach Order, and then a general leader of the entire Knighthood.\n\n   The Order of the Circle is comprised of all the newly elected members\nof the Knighthood.  This Order stresses the faithfulness of following\norders from superior officers.  Most of the Knightly skills, such as\nShield Bashing, the Knight's Salute, and Riding (Lancing) are started\nin this Order.  The leader of the Order of the Circle has the title\nof 'Commander'.\n\n   The second group, the Order of the Blade, is comprised of Knights who\nhave proven themselves while in the Order of the Circle, on and off of \nthe battlefield.  This order, lead by the 'Warmaster', stresses Honor\nand Bravery.\n\n   The top group, the Order of the Kingfisher, brings out the true power\nthat is behind the entire Knighthood.  Kertaine is not only the Patron of\nthe Knights, but he bestows clerical-like powers on the Knights.  Only\nmembers of the Order of the Kingfisher have such powers.  The leader of\nthis Order is known as the 'High Warrior'.\n\n   The overall leader of the Knighthood is called the 'Grandmaster'.",
+    "officers": [],
+    "armor": [],
+    "spells": [
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Protection from Evil"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Alignment"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cure Light"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Serious"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Cure Disease"
+      }
+    ],
+    "cmds": [
+      "Knight-salute <target>",
+      "Slashing-sweep <target>",
+      "Shield-bash <target>",
+      "Lance <target>",
+      "Parry <on/off>",
+      "Turn <undead>",
+      "Listspells",
+      "Judge <item1> against <item2>",
+      "Gauge <opponent>",
+      "Disarm <opponent>",
+      "Escort <player>",
+      "Meditate"
+    ]
+  },
+  "elinost-elite": {
+    "topic": "elite",
+    "main": {
+      "guild": "Elinost Elite",
+      "races": "Elf",
+      "stats": "15 Strength, 15 Dexterity",
+      "skills": "Unarmed, Perception, Swim, Climb, Discipline, Blunt, Ranged, Advanced Melee, Pierce, Slash, Disarm, Dual, Offhand, Hide, Sneak, Dodging, Unarmed Dual, Slash/Ranged Aversion, Epic Slash",
+      "schools": "NA",
+      "where": "Elinost, Island of Merevia (no Join)",
+      "bonuses": "",
+      "description": "The Elinost Elite's main function is the protection of the leader of Elinost, the Speaker of the Moon. Their secondary duties involve defending Elinost from any invaders."
+    },
+    "infoText": "//Information on the Elinost Elite\n\n\n   Over two thousand years ago the greatest Elven city Yulia has ever seen was\nconstructed.  The large walls surrounding the city were not adequate, though, \nin protecting the great city from the wilds of the Great Forest.  Green dragons\nand other predators (humanoid and otherwise) roamed the Forest and were quick\nto ambush any unsuspecting Elf who wandered too far.\n\n   A great Commander from the earlier days founded the Order known as the\nElinost Elite.  The members of this force were taken from the best of the best\nthat the military wings had to offer.  These Elves were trained in the many\narts of warfare, including Griffin riding and combat, stealth tactics, and\nwere instilled with a strong sense of loyalty towards the Speaker of the Moon.\nAn Elinost Elite's highest honor is to serve on the Speaker's private Honor\nGuard, protecting he and his family from any dangers that may occur.\n\n   The Elinost Elite are quite the fighting force, possessing some of the more\nadept combat skills known.  They also draw power from the Moon, infusing them-\nselves with a fighting spirit.\n\nA member of the Elite may also use Griffins in battle.  The stable for these\nanimals is located south of Elinost.  A certain level of experience and\nriding skill is required to use them, though.\n\nA brief description of the Guild Officers is below:\n\nOffice    : Praetor\nReq's     : 225,000 exp\nNumber    : 1\nSkill Max : +10 Epic Slash\nBonuses   : \n\n\nOffice    : Lunarex\nReq's     : 175,000 exp\nNumber    : 2\nSkill Max : +10 Epic Slash\nBonuses   : 'Slash' Dmg\n\n\nOffice    : Convexor\nReq's     : 115,000 exp\nNumber    : 4\nSkill Max : +10 Epic Slash\nBonuses   : Sneak, Feanaro, 'Slash' ToHit\n\n\nOffice    : Moonshadow\nReq's     : 65,000 exp",
+    "officers": [
+      {
+        "title": "Office    : Praetor",
+        "lines": [
+          "Req's     : 225,000 exp",
+          "Number    : 1",
+          "Skill Max : +10 Epic Slash",
+          "Bonuses   :"
+        ]
+      },
+      {
+        "title": "Office    : Lunarex",
+        "lines": [
+          "Req's     : 175,000 exp",
+          "Number    : 2",
+          "Skill Max : +10 Epic Slash",
+          "Bonuses   : 'Slash' Dmg"
+        ]
+      },
+      {
+        "title": "Office    : Convexor",
+        "lines": [
+          "Req's     : 115,000 exp",
+          "Number    : 4",
+          "Skill Max : +10 Epic Slash",
+          "Bonuses   : Sneak, Feanaro, 'Slash' ToHit"
+        ]
+      },
+      {
+        "title": "Office    : Moonshadow",
+        "lines": [
+          "Req's     : 65,000 exp"
+        ]
+      }
+    ],
+    "armor": [],
+    "spells": [],
+    "cmds": [
+      "Arc-moon <target>",
+      "Horizon-cut",
+      "Hide",
+      "Judge <item> against <item2>",
+      "Gauge <opponent>",
+      "Disarm <opponent>",
+      "Challenge",
+      "Feanaro",
+      "Rest",
+      "Effects"
+    ]
+  },
+  "stronghold-honor-guard": {
+    "topic": "honor guard",
+    "main": {
+      "guild": "Stonghold Honor Guard",
+      "races": "Dwarf",
+      "stats": "15 Strength, 14 Constitution",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Disarm, Pierce, Advanced Melee, Slash, Ranged, Dodging, Dual, Triple, Offhand, Unarmed Dual, Unarmed Triple, Slash/Unarmed Aversion, Epic Slash/Blunt/Unarmed",
+      "schools": "NA",
+      "where": "Kal-Thax Stronghold, Kelton",
+      "bonuses": "",
+      "description": "The Stronghold Honor Guard was created many years ago by a Breuner Battleclaw to defend the Dwarven Stronghold from any wandering marauders. The Honor Guard is rich in tradition and only a select few may join its ranks. The Stronghold Honor Guard also upholds the law and order in the outpost of Kelton, located on the Island of Merevia. Young Dwarves may join the Guard in either the Stronghold or in Kelton."
+    },
+    "infoText": null,
+    "officers": [],
+    "armor": [],
+    "spells": [],
+    "cmds": []
+  },
+  "dunkrist-homeguard": {
+    "topic": "homeguard",
+    "main": {
+      "guild": "Dunkrist Homeguard",
+      "races": "Duergar",
+      "stats": "15 Strength, 13 Constitution",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Disarm, Backstab, Advanced Melee, Pierce, Slash, Dual, Ranged, Dodging, Offhand, Unarmed Dual, Unarmed Triple, Slash/Unarmed Aversion, Epic Slash/Blunt/Unarmed",
+      "schools": "None",
+      "where": "Dunkrist",
+      "bonuses": "",
+      "description": "The Homeguard's main purpose is to defend the Duergar city of Dunkrist. Able to vanish at will, the Homeguard are always adept at setting up ambushes and also surprising many an unsuspecting party."
+    },
+    "infoText": "//Information on the Dunkrist Homeguard\n\n\n   Early in the days of Dunkrist's founding, it was determined that a local\n'guard' would be established to protect the area.  This force was also to be\nused to plunder any other denizens of the UnderDark that foolishly had any\nwealth to be taken.  The Dunkrist Homeguard also raids other nearby settlements\non a regular basis, as the other races are not to be trusted, and exist only\nto provide the Duergar with material possessions.\n\n   A member of the Homeguard is able to vanish virtually at will.  This skill\ncomes from heavy trainings using a Duergar's innate magical ability.  Only\nmembers of the Homeguard can perform this skill flawlessly.\n\n   The Homeguard is well-versed in the ways of warfare.  They can fight toe to\ntoe with any other fighting unit in open battle, but excel when 'sneaking'\naround (after Vanishing) and ambushing an unsuspecting individual.\n\nThe descriptions of the Guild Officers are below:\n\nOffice    : Psyloc\nReq's     : 200,000 exp, PKer\nNumber    : 1\nSkill Max : +10 Epic Slash/Blunt/Unarmed\nBonuses   : 'Blunt' Dmg, +20 Dodging Max\n\n\nOffice    : Raver\nReq's     : 125,000 exp, PKer\nNumber    : 1\nSkill Max : +10 Epic Slash/Blunt/Unarmed\nBonuses   : 'Slash' Dmg, 'Blunt' ToHit, +15 Dodging Max\n\n\nOffice    : Boedlamite\nReq's     : 75,000 exp, PKer\nNumber    : 4\nSkill Max : +10 Epic Slash/Blunt/Unarmed\nBonuses   : Cleave, + 10 Dodging Max, 'Slash' ToHit\n\n\nOffice    : Hammitye\nReq's     : 40,000 exp, PKer\nNumber    : 7\nSkill Max : +10 Epic Slash/Blunt/Unarmed\nBonuses   : Backstab, Feint, +5 Dodging Max\n\n(NOTE:  The Upper offices get all the bonuses of the lowers, but better)",
+    "officers": [
+      {
+        "title": "Office    : Psyloc",
+        "lines": [
+          "Req's     : 200,000 exp, PKer",
+          "Number    : 1",
+          "Skill Max : +10 Epic Slash/Blunt/Unarmed",
+          "Bonuses   : 'Blunt' Dmg, +20 Dodging Max"
+        ]
+      },
+      {
+        "title": "Office    : Raver",
+        "lines": [
+          "Req's     : 125,000 exp, PKer",
+          "Number    : 1",
+          "Skill Max : +10 Epic Slash/Blunt/Unarmed",
+          "Bonuses   : 'Slash' Dmg, 'Blunt' ToHit, +15 Dodging Max"
+        ]
+      },
+      {
+        "title": "Office    : Boedlamite",
+        "lines": [
+          "Req's     : 75,000 exp, PKer",
+          "Number    : 4",
+          "Skill Max : +10 Epic Slash/Blunt/Unarmed",
+          "Bonuses   : Cleave, + 10 Dodging Max, 'Slash' ToHit"
+        ]
+      },
+      {
+        "title": "Office    : Hammitye",
+        "lines": [
+          "Req's     : 40,000 exp, PKer",
+          "Number    : 7",
+          "Skill Max : +10 Epic Slash/Blunt/Unarmed",
+          "Bonuses   : Backstab, Feint, +5 Dodging Max",
+          "(NOTE:  The Upper offices get all the bonuses of the lowers, but better)"
+        ]
+      }
+    ],
+    "armor": [],
+    "spells": [],
+    "cmds": [
+      "Vanish <on|off>",
+      "Backstab <target>",
+      "Feint <target>",
+      "Cleave <target>",
+      "Judge <item1> against <item2>",
+      "Gauge <opponent>",
+      "Disarm <opponent>",
+      "Rest",
+      "Effects"
+    ]
+  },
+  "melee-magthere": {
+    "topic": "melee-magthere",
+    "main": {
+      "guild": "Melee-Magthere",
+      "races": "Drow (Males)",
+      "stats": "15 Dexterity, 14 Strength",
+      "skills": "Unarmed, Perception, Swim, Climb, Dual, Disarm, Riding, Ranged, Advanced Melee, Advanced Unarmed, Slash, Dodging, Blunt, Hide, Pierce, Sneak, Backstab, Unarmed Dual, Slash/Pierce Aversion, Epic Slash/Pierce",
+      "schools": "NA",
+      "where": "Nal Shaddar",
+      "bonuses": "",
+      "description": "The renowned school for Drow Warriors, Melee-Magthere is a center devoted to the pursuit of one thing : Killing. Drow as a race are particularly good with their fighting prowess, and Melee-Magthere makes them that much better."
+    },
+    "infoText": "//Information on Melee-Magthere\n\n   Drow in general are known as effective killers.  The members of the school\nknown as Melee-Magthere, located in Nal Shaddar, are some of the most \nproficient assassins in a race of assassins.  The skills of Melee combat are\ntaught at this school.  The students at the school fight and train for many\ndifferent types of battles.\n\n   Stealth is almost second nature to all Drow.  The students of this school\nare more versed than most other Drow at skulking in the shadows, waiting for\nthat precise moment when the kill is preeminent.  Sneaking in the shadows\nis done almost as an afterthought by a Warrior from Melee-Magthere.  They\nblend in the shadows so naturally that they seem to vanish.\n\n   Members of this school are trained in acrobatic-like skills, most notably\nthe awesome Spin Kick.  However, their primary focus is the edged blade.\nThere are no finer swordsmen in all the realms.\n\n   A fuel to the hatred that guides their evil blades is the surface Faeries.\nThere is no greater kill for a Drow Warrior than an Elf.  The Elves must pay\nfor all of their injustices!  Loth, the matron of all the Drow, is pleased\nat every merciless kill.\n\n\nArmor Allowed:  Type    Allowed\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-==-=-=-=-=-=\n                Armor   Yes (No metal, except for elf/drow chainmail)\n                Shield  Yes\n                Helmet  Yes\n                Amulet  Yes\n                Cloak   Yes\n                Legs    Yes (No metal, except for elf/drow chainmail)\n                Boots   Yes (No metal)\n                Arms    Yes\n                Gloves  Yes (No metal)\n                Wrist   Yes\n                Ring    Yes\n                Eyes    Yes\n                Misc    Yes",
+    "officers": [],
+    "armor": [
+      {
+        "slot": "Armor",
+        "allowed": "Yes (No metal, except for elf/drow chainmail)"
+      },
+      {
+        "slot": "Shield",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Helmet",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Amulet",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Cloak",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Legs",
+        "allowed": "Yes (No metal, except for elf/drow chainmail)"
+      },
+      {
+        "slot": "Boots",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Arms",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Gloves",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Wrist",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Ring",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Eyes",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Misc",
+        "allowed": "Yes"
+      }
+    ],
+    "spells": [],
+    "cmds": [
+      "Backstab <target>",
+      "Spin-kick <target>",
+      "Double-thrust <target>",
+      "Globe of darkness on <target>",
+      "Hide",
+      "Unhide",
+      "Judge <item1> against <item2>",
+      "Gauge <opponent>",
+      "Disarm <opponent>",
+      "Rest",
+      "Effects",
+      "Hand-code"
+    ]
+  },
+  "northmen": {
+    "topic": "northmen",
+    "main": {
+      "guild": "Northmen",
+      "races": "Human (Males only)",
+      "stats": "17 Strength, 15 Constitution, 14 Dexterity",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Disarm, Pierce, Slash, Ranged, Advanced Melee, Natural Defense, Unarmed Dual, Unarmed Triple, Unarmed Quadruple, Slash/Unarmed Aversion, Epic Slash/Unarmed",
+      "schools": "NA",
+      "where": "Northwest of Cerene",
+      "bonuses": "",
+      "description": "Northmen are usually very large men that are born of the frozen tundra of the northeast. They live a simple life, and usually live off the land. Known to become incredibly violent at times, Northmen live for combat. They are fearless and will not shy away from any fight. Northmen follow Bhalt, the Immortal who presides over Warriors & Barbarians. A Northman normally stands at least six and a half feet tall and is heavily muscled. This guild is for experienced PowerMud players only."
+    },
+    "infoText": "//Information on the Northmen Guild\n\nFor a general overview of this guild, use 'help northmen'.\n\nAdvantages\n----------\n * +1 Strength and +1 Constitution when joined (permanent)\n * Alcohol and Food heal more than normal\n * Alcohol does not hinder fighting skills as much as normal\n * Immune to cold weather (snow, etc)\n * Combat bonus when fighting in a 'snow' area\n * Resistant to Cold and Magical Cold attacks\n * Resistant to Poison and Magical Poison attacks\n * ToHit and Dam Bonus when fighting with a 2-Handed weapon\n * Can Dual with a 2-Handed weapon\n * ToHit and Dam Bonus when fighting Unarmed\n * ToHit and Dam Bonus when fighting a target that is Mounted\n * Natural Defense (Bonus to Armor Class)\n * Annihilate attack (in-combat)\n * Berserk command\n * Natural Dragonfear Resistance\n\n\nDisadvantages\n-------------\n * Cannot wield two weapons at a time\n * Cannot use Magical Armor of any kind\n * Cannot use Potions, Scrolls, or Wands\n * Can only wear non-metal armor in the 'legs' and 'boots' slots\n\n\n//Information on Northmen\n\n   A Northman knows no fear.  They charge a Dragon without a thought, as their\npatron Immortal, Bhalt, would surely grant them strength in the upcoming fray.\nCombat is food for Northmen, sometimes they would rather fight than eat.  Only\na love for Drink comes close to their eagerness for deadly combat.\n\n  Northmen are not only fearsome in battle, but fearsome in stature as well.\nThey are almost always over six and a half feet tall, with extremely few\nexceptions.  A Northman's brawn and strength of arm is second to no other\ngroup in the realms.\n\nThe hiearchy of the Guild is below:\n\nOffice    : Gerent\nReq's     : 200,000 exp, PKer\nNumber    : 1\nSkill Max : Epic Slash/Unarmed",
+    "officers": [
+      {
+        "title": "Office    : Gerent",
+        "lines": [
+          "Req's     : 200,000 exp, PKer",
+          "Number    : 1",
+          "Skill Max : Epic Slash/Unarmed"
+        ]
+      }
+    ],
+    "armor": [],
+    "spells": [],
+    "cmds": [
+      "Annihilate <living>",
+      "Berserk",
+      "Warcry",
+      "Judge <item1> against <item2>",
+      "Gauge <opponent>",
+      "Disarm <opponent>",
+      "Rest",
+      "Effects"
+    ]
+  },
+  "mariner": {
+    "topic": "mariner",
+    "main": {
+      "guild": "Mariner",
+      "races": "Minotaur",
+      "stats": "16 Strength, 15 Dexterity",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Sailing, Fishing, Ranged, Advanced Unarmed, Bellicose, Disarm, Pierce, Slash, Dodging, Dual, Offhand, Unarmed Dual, Unarmed Triple, Unarmed Quadruple, Pierce/Unarmed Aversion, Epic Pierce/Unarmed",
+      "schools": "",
+      "where": "Minot",
+      "bonuses": "Sailing Bonus, Resistance to 'Water' type damage",
+      "description": "The Minotaur Mariners are famous for their sailing skills, and are feared for their fighting skills. Mostly found on a boat of some kind, a Mariner is not to be trifled with. NOTE: This guild is for experienced PowerMud players ONLY!"
+    },
+    "infoText": "//Information on the Mariners\n\n\n   Minotaurs are a race of explorers.  They have a hardy constitution, and\na love for the open water.  Most Minotaurs learn to sail almost before they\nstart walking!\n\n   The Mariners are a group of Minotaurs that excels in the skills that most\nMinotaurs possess in smaller quantities.  A Mariner is best while in the\nwater, sailing one type of ship or another.  \n\n   A Mariner is well-versed in many types of combat, but usually prefers\nthe Melee-type battles over Ranged-type battles.  A Mariner can use his or\nher deadly horns to try and spear through an enemy.  Another useful skill\nduring battle is the viscious Backhand attack, which sometimes dazes the\ntarget, leaving them almost helpless.\n\nA short description of the Officers of the Mariners is below:\n\nOffice    : Scion\nReq's     : 200,000 exp, PKer\nNumber    : 1\nSkill Max : +10 Epic Pierce/Unarmed\nBonuses   : 'Unarmed' Dmg\n\n\nOffice    : Hadnerfenz\nReq's     : 125,000 exp, PKer\nNumber    : 2\nSkill Max : +10 Epic Pierce/Unarmed\nBonuses   : 'Pierce' Dmg, 'Unarmed' ToHit\n\n\nOffice    : Moktoek\nReq's     : 80,000 exp, PKer\nNumber    : 4\nSkill Max : +10 Epic Pierce/Unarmed\nBonuses   : 'Pierce' ToHit\n\n\nOffice    : Fenzzr\nReq's     : 40,000 exp, PKer\nNumber    : 6\nSkill Max : +10 Epic Pierce/Unarmed\nBonuses   : Backhand, Bellicose (Gore), Sailing\n\n\n\nArmor Allowed:  Type    Allowed",
+    "officers": [
+      {
+        "title": "Office    : Scion",
+        "lines": [
+          "Req's     : 200,000 exp, PKer",
+          "Number    : 1",
+          "Skill Max : +10 Epic Pierce/Unarmed",
+          "Bonuses   : 'Unarmed' Dmg"
+        ]
+      },
+      {
+        "title": "Office    : Hadnerfenz",
+        "lines": [
+          "Req's     : 125,000 exp, PKer",
+          "Number    : 2",
+          "Skill Max : +10 Epic Pierce/Unarmed",
+          "Bonuses   : 'Pierce' Dmg, 'Unarmed' ToHit"
+        ]
+      },
+      {
+        "title": "Office    : Moktoek",
+        "lines": [
+          "Req's     : 80,000 exp, PKer",
+          "Number    : 4",
+          "Skill Max : +10 Epic Pierce/Unarmed",
+          "Bonuses   : 'Pierce' ToHit"
+        ]
+      },
+      {
+        "title": "Office    : Fenzzr",
+        "lines": [
+          "Req's     : 40,000 exp, PKer",
+          "Number    : 6",
+          "Skill Max : +10 Epic Pierce/Unarmed",
+          "Bonuses   : Backhand, Bellicose (Gore), Sailing",
+          "Armor Allowed:  Type    Allowed"
+        ]
+      }
+    ],
+    "armor": [],
+    "spells": [],
+    "cmds": [
+      "Judge <item1> against <item2>",
+      "Backhand",
+      "Gore <target>",
+      "Gauge <opponent>",
+      "Disarm <opponent>",
+      "Rest",
+      "Effects"
+    ]
+  },
+  "monks-of-aber": {
+    "topic": "monk",
+    "main": {
+      "guild": "Monks of Aber",
+      "races": "Human",
+      "stats": "15 Strength, 15 Wisdom, 15 Dexterity, 11 Constitution",
+      "skills": "Unarmed, Perception, Swim, Climb, Faith, Dual, Evasion, Sneak, Mental Calmness, Dodging, Hide, Triple, Natural Defense, Quadruple, Disarm, Slash/Blunt/Pierce/Ranged/Unarmed Aversion, Epic Unarmed",
+      "schools": "NA",
+      "where": "Absinthe Mountains (near the Kal-Thax Stronghold)",
+      "bonuses": "",
+      "description": "The Monks of Aber are a special sect who believe that they are chosen to help balance the powers of good and evil, and their powers are at their highest when they stay neutral. They live an impoverished life and only keep a few items of worth and donate almost all of their treasure to their monastery. They are very limited in their ability to use armor, but their unarmed combat skills are to be both revered and feared. They have the powers of regeneration like the spell and need no food or beverage to aid them in healing. Monks are resistant to most forms of Psionics, due to their mastery of the mind. The monastery is located between Kal-Thax and Threshold."
+    },
+    "infoText": "- Drinking and Eating will not affect you, however you have a natural regen\n  going on, so you will heal faster than normal players.\n- Your 'Natural Defense' skill should be the first one you get, as it is\n  raised when you are in battle, automatically.  The higher your skill, the\n  higher your Armor Class (You can have a higher Armor Class than someone using\n  a full set of Plate Mail, eventually).\n- You guys have only the Unarmed skill, as Aber's teachings focus on the\n  body's ability to do many things.  After your unarmed is up a bit, you\n  can get the dual skill, which will allow double attacks per round.  Then\n  the triple and finally the quadruple skills can be learned.\n- Your natural WC (Weapon Class) is all depending on your Unarmed skill, so \n  work on that skill and you will finally get to the 'ROX' category of\n  damage when you do hit the opponent.\n- Use the donation room north of the Main Hall to get rid of your excess\n  equipment and items and even money.  The more money and/or items you carry,\n  the worse your WC and Armor Class and Damage in combat will be.\n  (You will raise your 'Faith' skill by donating things, which in turn\n   affects your abilities.)\n- If you carry more than 5000 drakaan on you, OR if you have more than \n  25000 drakaan in the bank, your combat will suffer, as you cannot\n  concentrate enough on the battle, as you are not following Aber's teachings.\n- Monks get a combat penalty for carrying items (not including worn items).\n  You will fight better if holding nothing.  The more you hold, the more\n  your combat will suffer.\n- Monks have a natural resistance to the following types of Attack or Damage:\n    Poison & Magical Poison\n    Psionics (Attacks)\n    Disease\n    Enchantment\n\n\n//Information on Monks\n\n   As their mentor Aber teaches, Monks believe in the natural harmony of all\nliving beings.  It is their job to promote the balance between good and evil.\nAber's teachings come more into focus if the Monk stays neutral in all things.\n\n   Another demand of Aber upon his students is the lack of material objects of\nany kind.  Monks do not need Drakaan or many personal possessions.  Those\nthings only slow them down.  \n\n   At the heart of Aber's teachings lies the truth in using one's body as a\nfearsome weapon.  A Monk's unarmed skills are both feared and revered.\n\n   Due to a Monk's natural connection to the body's usage, Sun and Snow \nexposure will not affect them.\n\n\n//Below is the listing of the Upper offices to serve Aber\n//Additional Resistances and other Bonuses are granted by Aber",
+    "officers": [],
+    "armor": [],
+    "spells": [],
+    "cmds": [
+      "Hide",
+      "Unhide",
+      "Vision",
+      "Quivering (palm)",
+      "Disarm <target>",
+      "Rest",
+      "Effects",
+      "Gauge"
+    ]
+  },
+  "highlander-clan": {
+    "topic": "highlander",
+    "main": {
+      "guild": "Highlander Clan",
+      "races": "Human",
+      "stats": "15 Strength, 15 Constitution, 12 Wisdom, 12 Intelligence",
+      "skills": "Unarmed, Perception, Swim, Climb, Disarm, Advanced Melee, Dual, Slash, Triple, Dodging, Advanced Defense",
+      "schools": "NA",
+      "where": "Highlands (Plains of Nereka)",
+      "bonuses": "",
+      "description": "The Highlander Clan is a selective group, containing humans who were born immortal, and cannot die unless his or her head is cut off, in which case they are permanently DEAD. NOTE : This Guild is not open for new Membership."
+    },
+    "infoText": "//Information on the Highlanders\n\n\n   Nobody really knows who the first Highlander was.  Some say the first came\nout of Reytu.  Tales of an early Captain of the Guard from the early days of\nthe empire have been told.  It seems that this Captain served over twenty of\nthe Emperors of Reytu, over a span of 400 years or so.  This Captain was\nproven to be Human, and no normal Human can live that long.\n\n   Highlanders are called as such as they have a sometimes irresistible urge\nto travel to the Highland area located on the border of the Plains of Nereka.\nA large tower is there, built on the edge of a cliff by some of the early\nHighlanders in order to have a place of meeting.  None of the Highlanders\ncan explain this urge that drives them to come back to the Highlands, but it\nis there nonetheless.\n\n   Most Highlanders are adept at many different things, due to their long\nlifespans.  That is the reason they are able to learn many different skills,\nand excel in a lot of them (Professions too).\n\n   A Highlander is almost Immortal.  A Highlander can only be killed if his\nor her head is separated from their shoulders.  Only melee damage sustained\nof the cutting nature (slash, claws, etc) can permanently kill a Highlander.\nThat being said, a Highlander can be 'almost' killed by losing all of his or\nher HP (hit points).  At that point some sort of 'force' propells them back \nto the Highlands, where they become whole once more (but are very weak).\n\n   That being said, once a Highlander does lose his or her head, then they\nare PERMANENTLY dead.  They cannot be raised from the dead.  That is the\nprice they pay for near-Immortality.\n\n\n\nArmor Allowed:  Type    Allowed\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-==-=-=-=-=-=\n                Armor   Yes\n                Shield  No\n                Helmet  Yes\n                Amulet  Yes\n                Cloak   Yes\n                Legs    Yes\n                Boots   Yes\n                Arms    Yes\n                Gloves  Yes\n                Wrist   Yes\n                Ring    Yes\n                Eyes    Yes\n                Misc    Yes",
+    "officers": [],
+    "armor": [
+      {
+        "slot": "Armor",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Shield",
+        "allowed": "No"
+      },
+      {
+        "slot": "Helmet",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Amulet",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Cloak",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Legs",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Boots",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Arms",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Gloves",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Wrist",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Ring",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Eyes",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Misc",
+        "allowed": "Yes"
+      }
+    ],
+    "spells": [],
+    "cmds": [
+      "Judge <item1> against <item2>",
+      "Parry <on/off>",
+      "Disarm <opponent>",
+      "Slashing-sweep <opponent>",
+      "Feint <opponent>",
+      "Behead <opponent>",
+      "Gauge <opponent>",
+      "Rest",
+      "Effects"
+    ]
+  },
+  "thieves-guild": {
+    "topic": "thief",
+    "main": {
+      "guild": "Thieves' Guild",
+      "races": "All",
+      "stats": "15 Dexterity",
+      "skills": "Unarmed, Perception, Swim, Climb, Slash, Disarm, Spying, Larceny, Extortion, Pierce, Blunt, Dodging, Dirty Fighting, Ranged, Offhand, Dual,, Backstab, Sneak, Hide, Unarmed Dual Pierce/Blunt Aversion",
+      "schools": "NA",
+      "where": "Deepwater, Jaarmin Keep, Kalinport",
+      "bonuses": "",
+      "description": "The Thieves' Guild has been around for as long as anyone can care to remember. Rumored to be located somewhere in the human town of Deepwater, the Guild bullies the town merchants in paying a 'protection' fee, more to protect the merchants from the Guild than anything else! Thieves are skilled at picking pockets and placing a knife in an unsuspecting individual's back."
+    },
+    "infoText": "The Thieves' Guild is a not-so-secret group of cut-throats, muggers, robbers,\nbeggars, pilferers, and murderers.  It is said that the membership of the Guild\nis quite structured, and there are 'houses' in all of the large cities.\n\nThere are three upper offices within the Guild.  They are detailed below:\n\nOffice  : Duce\nNumber  : 1\nMin Exp : 200,000\nDuties  : Runs the Thieves' Guild\nBonuses : Backstab, Steal, Farveq, Hide, Sneak, \n          Pierce/Slash/Blunt/Ranged/Unarmed ToHit/Dmg\n\nOffice  : Vigo\nNumber  : 4\nMin Exp : 100,000\nDuties  : Assists the Duce\nBonuses : Backstab, Steal, Farveq, Hide, Sneak, Pierce/Slash/Blunt ToHit/Dmg\n\nOffice  : Defalcator\nNumber  : 8\nMin Exp : 50,000\nDuties  : Acts as Guild representatives\nBonuses : Backstab, Steal, Farveq, Hide, Sneak, Pierce ToHit/Dmg\n\nIn order to gain an office, you must be a registered PKer.\n\nThieves are a brash bunch, always up to the challenge of causing trouble.\n\nAdditionally, each Guildmember gets to set a preferred racial 'mark'.  \nWhenever the Thief uses Farveq/Backstab/Steal against this race, they will \nreceive a bonus of some sort (success, dmg, coin amount, etc). \nThis is because you are concentrating on that race, and learn all of their\nroutines, mannerisms, and physical characteristics.\nTo set this, type 'preferred <race>' at one of the Guild Boards.\nTo see the list of possible choices, use 'preferred list' at the Board.\n(THIS CAN BE DONE ONLY ONE TIME!!!!)\n\n\n\nArmor Allowed:  Type    Allowed\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-==-=-=-=-=-=\n                Armor   Yes (No metal, except elf or drow chainmail)\n                Shield  No\n                Helmet  Yes (No metal)\n                Amulet  Yes\n                Cloak   Yes\n                Legs    Yes (No metal)\n                Boots   Yes (No metal)\n                Arms    Yes",
+    "officers": [
+      {
+        "title": "Office  : Duce",
+        "lines": [
+          "Number  : 1",
+          "Min Exp : 200,000",
+          "Duties  : Runs the Thieves' Guild",
+          "Bonuses : Backstab, Steal, Farveq, Hide, Sneak,",
+          "Pierce/Slash/Blunt/Ranged/Unarmed ToHit/Dmg"
+        ]
+      },
+      {
+        "title": "Office  : Vigo",
+        "lines": [
+          "Number  : 4",
+          "Min Exp : 100,000",
+          "Duties  : Assists the Duce",
+          "Bonuses : Backstab, Steal, Farveq, Hide, Sneak, Pierce/Slash/Blunt ToHit/Dmg"
+        ]
+      },
+      {
+        "title": "Office  : Defalcator",
+        "lines": [
+          "Number  : 8",
+          "Min Exp : 50,000",
+          "Duties  : Acts as Guild representatives",
+          "Bonuses : Backstab, Steal, Farveq, Hide, Sneak, Pierce ToHit/Dmg",
+          "In order to gain an office, you must be a registered PKer.",
+          "Thieves are a brash bunch, always up to the challenge of causing trouble.",
+          "Additionally, each Guildmember gets to set a preferred racial 'mark'.",
+          "Whenever the Thief uses Farveq/Backstab/Steal against this race, they will",
+          "receive a bonus of some sort (success, dmg, coin amount, etc).",
+          "This is because you are concentrating on that race, and learn all of their",
+          "routines, mannerisms, and physical characteristics.",
+          "To set this, type 'preferred <race>' at one of the Guild Boards.",
+          "To see the list of possible choices, use 'preferred list' at the Board.",
+          "(THIS CAN BE DONE ONLY ONE TIME!!!!)",
+          "Armor Allowed:  Type    Allowed"
+        ]
+      }
+    ],
+    "armor": [
+      {
+        "slot": "Armor",
+        "allowed": "Yes (No metal, except elf or drow chainmail)"
+      },
+      {
+        "slot": "Shield",
+        "allowed": "No"
+      },
+      {
+        "slot": "Helmet",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Amulet",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Cloak",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Legs",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Boots",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Arms",
+        "allowed": "Yes"
+      }
+    ],
+    "spells": [],
+    "cmds": [
+      "Steal <coins|item> from <target>",
+      "Hide",
+      "Unhide",
+      "Backstab <target>",
+      "Farveq <target>",
+      "Peek <target|direction>",
+      "Disarm <opponent>",
+      "Gauge <opponent>",
+      "Rest",
+      "Effects"
+    ]
+  },
+  "assassins-guild": {
+    "topic": "assassin",
+    "main": {
+      "guild": "Assassin's Guild",
+      "races": "All",
+      "stats": "17 Dexterity, 15 Strength",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Disarm, Pierce, Slash, Assassination, Hide, Sneak, Dodging, Ranged, Offhand, Tracking, Unarmed Dual, Pierce/Ranged Aversion",
+      "schools": "NA",
+      "where": "Kalinport (rumored), Dunkrist",
+      "bonuses": "",
+      "description": "The Assassin's Guild is one of the most feared organizations around. Schooled in stealth and spying, an assassin can appear from nowhere and strike down the intended target without them knowing a thing! Also known as the School of Stealth, the Guild is located somewhere in Kalinport. A small branch of the Guild is also in Dunkrist. NOTE: All Assassins are automatically signed up to be PK'ers. ('help pker' for more information) This guild is for experienced players only."
+    },
+    "infoText": "//Assassin Info\n\n   The Assassin's Guild is very old.  The Guild was formed almost 1800 years \nago in the city of Reyt of the ancient Reytu Empire.  During that time, a\ngroup of well-established killers formed an organization, as they found\nthat by pooling their talents, a better and easier 'job' could take place\nsuccessfully.  \n   The group started meeting in an abandoned warehouse.  After a few years\nthey moved into a rather large house that had a secret meeting and training\nhall underneath.  During this time the Guild felt that a structured\nhierarchy was needed.  Thus the Four Circles were created.  These groups\nare outlined below, in order of Rank (Death Circle being the highest) :\n\nCircle                 Member's Title     Maximum Number  Minimum Exp\n------------           --------------     --------------  -----------\nDeath Circle           Dark Heart               1          250,000\nInner Circle           Dark Hand                5          150,000\nBlood Circle           Dark Mind               10           75,000\nOuter Circle           Assassin                N/A             500\n\n   When someone joins the Guild, they are known as an 'Assassin'.  When that\nAssassin has enough skill, he or she may challenge for a spot in one of\nthe higher Circles.  A to-the-Death combat will take place between the\nchallenger and one of the holders of a position in the specified Circle,\nassuming the challenge is sanctioned by the Leader of the Guild (the Dark\nHeart) allows it, and the victor will have the position.  NOTE that the\nposition challenged for must be right above the challenger's current\nposition.  For instance, a member of the Blood Circle could challenge for\na position in the Inner Circle, but not for the Death Circle.\n\n   The office of the Dark Heart is held by one person in the Guild.  That \nperson is usually someone who has been in the Guild for many years.  The\nDark Heart puts the affairs of the Guild above all other things.  The word\nof this person is obeyed without question.\n\n   The Inner Circle is comprised of Five (5) Assassins, each known as the\nDark Hand.  The 'Hand' meaning that these people have direct influence\non the workings on the Guild.  Each of the Dark Hands is responsible for \na portion of the Guild's territory.  This is detailed below :\n\nTitle                         Territory\n-----                         ---------\nDark Hand of the Northwest    Northwest Kalin  (Deepwater, Toril, etc)\nDark Hand of the Northeast    Northeast Kalin  (Minot, Threshold, etc)\nDark Hand of the South        Southern Kalin   (Kalinport, Ariban, etc)\nDark Hand of the Underground  UnderDark        (Dunkrist, Nal Shaddar, etc)\nDark Hand of the Outlying     Outside Kalin    (Celtia, Island of Merevia)\n\n   The Blood Circle is comprised of Assassins who have shown outstanding\nskill.  The members of this Circle are usually younger, but have been in the",
+    "officers": [],
+    "armor": [],
+    "spells": [],
+    "cmds": [
+      "Assassinate <target>",
+      "Hide",
+      "Unhide",
+      "Judge <item1> against <item2>",
+      "Gauge <opponent>",
+      "Disarm <opponent>",
+      "Wick <opponent>  (In-combat only)",
+      "Rest",
+      "Effects"
+    ]
+  },
+  "celtian-battlemages": {
+    "topic": "battlemage",
+    "main": {
+      "guild": "Celtian Battlemages",
+      "races": "Human, Half-Elf, Half-Orc, Minotaur",
+      "stats": "15 Intelligence, 10 Wisdom, 13 Constitution, 11 Strength, 11 Dexterity",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Pierce, Slash, Dodging, Ranged, Slash/Pierce/Blunt Aversion",
+      "schools": "Alteration, Conjuration, Divination, Evocation",
+      "where": "Celtia (North of Dunagin)",
+      "bonuses": "",
+      "description": "The Celtian Battlemages are fighter/wizards who are versed in the various arts of War. They are proficient spellcasters as well as able fighters. Most of the spare time of a Battlemage is spent in training for warfare, which is their lifeblood."
+    },
+    "infoText": "//Information on Celtian Battlemages\n\nBenefits:\n\n* Can wield 2 weapons and cast spells\n* Can have a shield and cast spells\n* Can wear most metal armors\n* Offensive spells do more damage than normal\n* Weapon skills max-out higher than most Mage-Types\n\nDisadvantages:\n\n* Non-metal for: gloves, arms, legs, armor\n* Very few defensive spells\n* Run out of SP quicker (maximum SP is lower than most Mages)\n\nSynopsis:\n\n   Celtian Battlemages are the product of Warfare and Spellcasting.  The \nmembers of this elite force are well-versed in regular Melee skills as well\nas Spellcasting abilities.  The saying goes that normal people bleed red,\nbut Battlemages bleed WAR.\n\n   Most of the Battlemage's spells are geared to the offensive.  Although\ntheir spells are among the most powerful from any realm, the defensive spell\nlist is rather limited.  The mindset of a Battlemage is to do the most damage\nin the shortest time possible.\n\n   A Battlemage's skill in regular Melee battle almost rivals the most adept\nof non-spellcasting fighters.  They can wield two weapons during battle and\nstill cast spells, unlike most spellcasters.\n\nOfficer details below:\n\nOffice    : Auspex\nReq's     : 200,000 exp\nNumber    : 1\nSkill Max : +10 Dodging\nBonuses   : \n\nOffice    : Suzerain\nReq's     : 125,000 exp\nNumber    : 2\nSkill Max : +5 Slash/Pierce/Blunt, +10 Unarmed\nBonuses   : \n\nOffice    : Sachem\nReq's     : 75,000 exp\nNumber    : 3\nSkill Max : +10 Dodging",
+    "officers": [
+      {
+        "title": "Office    : Auspex",
+        "lines": [
+          "Req's     : 200,000 exp",
+          "Number    : 1",
+          "Skill Max : +10 Dodging",
+          "Bonuses   :"
+        ]
+      },
+      {
+        "title": "Office    : Suzerain",
+        "lines": [
+          "Req's     : 125,000 exp",
+          "Number    : 2",
+          "Skill Max : +5 Slash/Pierce/Blunt, +10 Unarmed",
+          "Bonuses   :"
+        ]
+      },
+      {
+        "title": "Office    : Sachem",
+        "lines": [
+          "Req's     : 75,000 exp",
+          "Number    : 3",
+          "Skill Max : +10 Dodging"
+        ]
+      }
+    ],
+    "armor": [],
+    "spells": [
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Burning Hands"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Darkness"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Light"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Shocking Grasp"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Strength"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Magical Armor"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Magic"
+      },
+      {
+        "school": "Evocation",
+        "level": 1,
+        "name": "Magic Missile"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Enhanced Burning Hands"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Infravision"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Acid Arrow"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Striking"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Web"
+      },
+      {
+        "school": "Evocation",
+        "level": 2,
+        "name": "Electrical Barrage"
+      },
+      {
+        "school": "Evocation",
+        "level": 2,
+        "name": "Energy Strike"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Corrosive Touch"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Haste"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Stoneskin"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Bigby's Hammer"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Blade Circle"
+      },
+      {
+        "school": "Evocation",
+        "level": 3,
+        "name": "Fireball"
+      },
+      {
+        "school": "Evocation",
+        "level": 3,
+        "name": "Fists of Fire"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Greater Striking"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Power Word Stun"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Prismatic Spray"
+      },
+      {
+        "school": "Evocation",
+        "level": 4,
+        "name": "Fireblast"
+      },
+      {
+        "school": "Evocation",
+        "level": 4,
+        "name": "Kludge"
+      },
+      {
+        "school": "Conjuration",
+        "level": 5,
+        "name": "Enhanced Blade Circle"
+      },
+      {
+        "school": "Evocation",
+        "level": 5,
+        "name": "Ice Storm"
+      },
+      {
+        "school": "Evocation",
+        "level": 5,
+        "name": "Obliteration"
+      }
+    ],
+    "cmds": [
+      "Cast <spell> at/on <target>",
+      "Listspells",
+      "Judge",
+      "Effects",
+      "Weave"
+    ]
+  },
+  "rangers": {
+    "topic": "ranger",
+    "main": {
+      "guild": "Rangers",
+      "races": "Human, Half-Elf, Elf, Halfling",
+      "stats": "14 Wisdom, 13 Constitution, 15 Dexterity, 13 Strength",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Skinning, Ranged, Fishing, Pierce, Slash, Disarm, Hide, Sneak, Dodging, Cooking, Fire Starting, Riding, Lumberjacking, Woodworking, Advanced Melee, Tracking, Unarmed Dual, Epic Slash/Ranged, Slash/Ranged/Claws/Biting Aversion",
+      "schools": "NA",
+      "where": "Great Forest west of Threshold, Outside of Elinost (east), and near the southern part of the Island of Merevia",
+      "bonuses": "",
+      "description": "The followers of the teachings of Felli', the goddess of nature, tend to stay outdoors and away from any sort of town or city. The Rangers excell with ranged weapons, as well as most of the other weapon skills. Rangers can also fight with two weapons, incurring no penalties. Although the Rangers have no guild 'house', there are a few recruiters in the forest areas. Look for Rexiate in the woodlands west of Threshold, Lorn who usually can be found in the forests east of Elinost, and Greeu who likes to hang out by the southern shore of the Island of Merevia. This guild is for experienced players only."
+    },
+    "infoText": "//Help on Ranger's\n- Be sure and use the 'rangerc' command.\n- If you carry around more than 2500 coins, your combat will suffer quite a\n  lot, as your mind has to be free of material wealth, to serve Felli'.\n  This also affects your natural Regeneration of Hit Points.\n- When you are fighting/sneaking/hiding in an 'outdoors' place, you will\n  usually get a bonus.  Conversely, doing those things in an area that is\n  OTHER than outdoors may incur a penalty.\n- Ranged weapons should be your primary weapon, as you get a bonus on the\n  number of attacks per round, when you are using them.\n- If you wield two weapons at the same time, the normal penalty of half damage\n  for the second weapon does not apply.  (You get full damage with both)\n- Always keep a GOOD alignment, or your combat skills and other skills will\n  suffer greatly.\n- The 'lumberjacking' and 'woodworking' skills will be very important for you.\n  You can make the Arrows from the wood you gather.\n  (Note you can be anywhere to woodwork Arrow or Arrows, not just a woodshop)\n- Use 'rangerc post' to post any ideas for this guild.\n- You can NOT use banks.  However, you can withdraw from it, so if you \n  deposited any when an adventurer, you can grab it.  However. money sitting \n  in the bank adds to your total, so if 2500 is exceeded then you have problems.\n- You are limited to what you can carry, the weight of it that is.  However \n  this does not apply to what you are wielding/wearing.\n- Be sure and set your racial enemy.  You will get a bonus when attacking a\n  creature of the race you select.  Use the 'rangerc' command for this.\n  (Note that it does not improve damage done, just your chance to Hit it)\n  (YOU CAN ONLY DO THIS ONE TIME)\n- Also be sure to use the 'rangerc summon' command.  Basically a free pet.\n- Check out the 'bow_alarm' eset (help variables).\n\nBelow is a listing of the Guild Officers :\n\nOffice    : Sentinel\nReq's     : 200,000 Exp\nNumber    : 1\nSkill Max : +5 Blunt/Pierce, +10 Epic Slash/Ranged\nSummons   : Kodiak Bear\n\nOffice    : Rovare\nReq's     : 125,000 Exp\nNumber    : 2\nSkill Max : +10 Cooking, +5 Pierce/Blunt, +10 Epic Slash/Ranged\nSummons   : Grizzly Bear\n\nOffice    : Trackaer\nReq's     : 75,000 Exp\nNumber    : 4\nSkill Max : +5 Slash/Cooking/Fishing/Woodworking/Gold Panning, \n            +10 Epic Slash/Ranged\nSummons   : Black Bear",
+    "officers": [
+      {
+        "title": "Office    : Sentinel",
+        "lines": [
+          "Req's     : 200,000 Exp",
+          "Number    : 1",
+          "Skill Max : +5 Blunt/Pierce, +10 Epic Slash/Ranged",
+          "Summons   : Kodiak Bear"
+        ]
+      },
+      {
+        "title": "Office    : Rovare",
+        "lines": [
+          "Req's     : 125,000 Exp",
+          "Number    : 2",
+          "Skill Max : +10 Cooking, +5 Pierce/Blunt, +10 Epic Slash/Ranged",
+          "Summons   : Grizzly Bear"
+        ]
+      },
+      {
+        "title": "Office    : Trackaer",
+        "lines": [
+          "Req's     : 75,000 Exp",
+          "Number    : 4",
+          "Skill Max : +5 Slash/Cooking/Fishing/Woodworking/Gold Panning,",
+          "+10 Epic Slash/Ranged",
+          "Summons   : Black Bear"
+        ]
+      }
+    ],
+    "armor": [],
+    "spells": [],
+    "cmds": [
+      "Double-thrust <target>",
+      "Hide",
+      "Judge <item> against <item2>",
+      "Gauge <opponent>",
+      "Disarm <opponent>",
+      "Rangerc <command>",
+      "Chop <wood>",
+      "Woodwork <item>",
+      "Cook <item>",
+      "Fish",
+      "Rest",
+      "Effects"
+    ]
+  },
+  "bastion": {
+    "topic": "bastion",
+    "main": {
+      "guild": "Bastion of High Sorcery",
+      "races": "Human, Half-Elf, Elf",
+      "stats": "15 Intelligence, 13 Wisdom",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Pierce, Scribing",
+      "schools": "Alteration, Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion",
+      "where": "Great Forest (west of Threshold), various Tower locations",
+      "bonuses": "",
+      "description": "The Bastion of High Sorcery is located deep within a huge and expansive forest. Home to the most powerful magic-users in the land, the Bastion is a center of knowledge, unparalleled in its supremacy. The Bastion seems to move around, but people wishing to join the ranks of wizards should look in the forest west of the town of Threshold, for a large Obsidian Mirror. It is also rumored that a second Mirror exists just south of Elinost."
+    },
+    "infoText": "// Bastion of High Sorcery Info\n\n   The conclave of Wizards who make up the Bastion of High Sorcery came from\na mysterious beginning.  It is not known exactly when the Order was started,\nbut suffice to say, it has become one of the most powerful collection of\nMagic-Users on Yulia.\n\n   Entry into the Bastion is arduous.  Only those with an innate talent to\ntap into the Magical Weave that runs throughout Yulia are even considered\nto be candidates for joining the Order.  Once an initiate joins the Order,\na wealth of magical knowledge is available to them.\n\n   The location of the Bastion is also a mystery.  The primary residence of\nthe Order is a large tower, made out of some magical stone.  The tower moves\naround the planet Yulia, sometimes popping up in the oddest of places.  There\nare other means of access to the tower, as well.  Magical Mirrors are around\nthe realm, able to transport people to and from the tower.  There are of\ncourse various spells that can get the Mage to and from the tower as well.\n\n   The leadership of the Guild is broken into two parts.  There is a council\nmade up of high-level Mages (called the High Council) that run the day-to\nday business of the Order.  Residing above them is the Master of the Tower.\nThe Master guides the Order in most things, and is considered to be the\nmost powerful Magic-User on the planet.\n\n   The members of the High Council each specialize in an individual Magic\nSchool.  In their specialized Magic School, they will get a bonus when\ncasting spells of that School.  They also may get additional bonuses:\n\nOffice           School        Exp Min     School(s) Maxxed\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\nMagius           -ALL-         200,000    -ALL-\nAbjurer          Abjuration    80,000     Abjuration, Alteration\nConjurer         Conjuration   70,000     Conjuration, Abjuration\nDiviner          Divination    90,000     Divination, Alteration, Abjuration\nEnchanter        Enchantment   70,000     Enchantment, Divination\nEvoker           Evocation     80,000     Evocation\nIllusionist      Illusion      70,000     Illusion, Abjuration\nTransmuter       Alteration    70,000     Alteration, Abjuration\n\nThe Spells that are enhanced when holding each office is described below:\n\n\nAbjurer\n-------\nProtection from Good\nProtection from Evil\nCold Resistance\nFire Resistance\nLightning Resistance",
+    "officers": [],
+    "armor": [],
+    "spells": [
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Protection From Evil"
+      },
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Protection From Good"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Burning Hands"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Darkness"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Light"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Strength"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Weakness"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Magical Armor"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Magic"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Locate Tower"
+      },
+      {
+        "school": "Enchantment",
+        "level": 1,
+        "name": "Daze"
+      },
+      {
+        "school": "Enchantment",
+        "level": 1,
+        "name": "Feeblemind"
+      },
+      {
+        "school": "Evocation",
+        "level": 1,
+        "name": "Magic Missile"
+      },
+      {
+        "school": "Illusion",
+        "level": 1,
+        "name": "Limited Blur"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Cause Blindness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Cold Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Fire Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Lightning Resistance"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Clumsiness"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Continual Light"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Enhanced Burning Hands"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Infravision"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Faerie Fire"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Magical Shield"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Web"
+      },
+      {
+        "school": "Divination",
+        "level": 2,
+        "name": "Detect Invisibility"
+      },
+      {
+        "school": "Enchantment",
+        "level": 2,
+        "name": "Enchant Weapon"
+      },
+      {
+        "school": "Evocation",
+        "level": 2,
+        "name": "Electrical Barrage"
+      },
+      {
+        "school": "Evocation",
+        "level": 2,
+        "name": "Energy Strike"
+      },
+      {
+        "school": "Illusion",
+        "level": 2,
+        "name": "Mirror Images"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Cold Weakness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Energy Weakness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Fire Weakness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Lightning Weakness"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Bastion Recall"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Haste"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Levitate"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Stoneskin"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Bigby's Hammer"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Floating Disc"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Mordekain Orbs"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Comprehend Languages"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Detect Scrying"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Detect Traps"
+      },
+      {
+        "school": "Enchantment",
+        "level": 3,
+        "name": "Enchant Armor"
+      },
+      {
+        "school": "Evocation",
+        "level": 3,
+        "name": "Fireball"
+      },
+      {
+        "school": "Evocation",
+        "level": 3,
+        "name": "Fists of Fire"
+      },
+      {
+        "school": "Evocation",
+        "level": 3,
+        "name": "Lightning Bolt"
+      },
+      {
+        "school": "Illusion",
+        "level": 3,
+        "name": "Bestow Radiance"
+      },
+      {
+        "school": "Illusion",
+        "level": 3,
+        "name": "Invisibility"
+      }
+    ],
+    "cmds": [
+      "Cast <spell> at/on <target>",
+      "Listspells",
+      "Scribe <scroll|list>",
+      "Effects",
+      "Weave"
+    ]
+  },
+  "sorcere": {
+    "topic": "sorcere",
+    "main": {
+      "guild": "Sorcere",
+      "races": "Drow",
+      "stats": "15 Intelligence, 14 Wisdom, 13 Dexterity",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Pierce",
+      "schools": "Alteration, Abjuration, Divination, Evocation, Enchantment, Conjuration, Illusion",
+      "where": "Nal Shaddar",
+      "bonuses": "",
+      "description": "Sorcere is the center of learning for Drow mages. The many studies done in Sorcere are hard and arduous, and sometimes deadly, but reward the Drow mage richly, giving him or her power over almost any other mortal."
+    },
+    "infoText": "Armor Allowed:  Type    Allowed\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-==-=-=-=-=-=\n                Armor   Yes (No metal, except for elf/drow chainmail)\n                Shield  No\n                Helmet  Yes (No metal)\n                Amulet  Yes\n                Cloak   Yes\n                Legs    Yes (No metal)\n                Boots   Yes (No metal)\n                Arms    Yes\n                Gloves  Yes (No metal)\n                Wrist   Yes\n                Ring    Yes\n                Eyes    Yes\n                Misc    Yes",
+    "officers": [],
+    "armor": [
+      {
+        "slot": "Armor",
+        "allowed": "Yes (No metal, except for elf/drow chainmail)"
+      },
+      {
+        "slot": "Shield",
+        "allowed": "No"
+      },
+      {
+        "slot": "Helmet",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Amulet",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Cloak",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Legs",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Boots",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Arms",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Gloves",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Wrist",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Ring",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Eyes",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Misc",
+        "allowed": "Yes"
+      }
+    ],
+    "spells": [
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Protection From Good"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Burning Hands"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Darkness"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Light"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Shocking Grasp"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Spider Climb"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Strength"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Weakness"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Magical Armor"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Magic"
+      },
+      {
+        "school": "Enchantment",
+        "level": 1,
+        "name": "Daze"
+      },
+      {
+        "school": "Enchantment",
+        "level": 1,
+        "name": "Feeblemind"
+      },
+      {
+        "school": "Evocation",
+        "level": 1,
+        "name": "Magic Missile"
+      },
+      {
+        "school": "Illusion",
+        "level": 1,
+        "name": "Limited Blur"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Cold Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Fire Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Lightning Resistance"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Enhanced Burning Hands"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Faerie Fire"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Magical Shield"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Web"
+      },
+      {
+        "school": "Divination",
+        "level": 2,
+        "name": "Detect Invisibility"
+      },
+      {
+        "school": "Enchantment",
+        "level": 2,
+        "name": "Enchant Weapon"
+      },
+      {
+        "school": "Evocation",
+        "level": 2,
+        "name": "Electrical Barrage"
+      },
+      {
+        "school": "Illusion",
+        "level": 2,
+        "name": "Blindness"
+      },
+      {
+        "school": "Illusion",
+        "level": 2,
+        "name": "Mirror Images"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Cold Weakness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Energy Weakness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Fire Weakness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Lightning Weakness"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Haste"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Stoneskin"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Bigby's Hammer"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Mordekain Orbs"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Detect Scrying"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Detect Traps"
+      },
+      {
+        "school": "Enchantment",
+        "level": 3,
+        "name": "Enchant Armor"
+      },
+      {
+        "school": "Evocation",
+        "level": 3,
+        "name": "Fireball"
+      },
+      {
+        "school": "Evocation",
+        "level": 3,
+        "name": "Lightning Bolt"
+      },
+      {
+        "school": "Illusion",
+        "level": 3,
+        "name": "Invisibility"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Dispel Magic"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Interdiction"
+      },
+      {
+        "school": "Alteration",
+        "level": 4,
+        "name": "Charge Weapon"
+      },
+      {
+        "school": "Alteration",
+        "level": 4,
+        "name": "Teleport"
+      },
+      {
+        "school": "Alteration",
+        "level": 4,
+        "name": "Word of Recall"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Prismatic Spray"
+      },
+      {
+        "school": "Divination",
+        "level": 4,
+        "name": "Detect Enchantment"
+      },
+      {
+        "school": "Divination",
+        "level": 4,
+        "name": "Determine Magic"
+      },
+      {
+        "school": "Divination",
+        "level": 4,
+        "name": "Scry"
+      },
+      {
+        "school": "Evocation",
+        "level": 4,
+        "name": "Cone Of Cold"
+      }
+    ],
+    "cmds": [
+      "Cast <spell> at/on <target>",
+      "Listspells",
+      "Effects",
+      "Weave",
+      "Hand-code"
+    ]
+  },
+  "illusionists": {
+    "topic": "illusionist",
+    "main": {
+      "guild": "Illusionist",
+      "races": "Gnome, Svirfneblin",
+      "stats": "15 Dexterity, 14 Intelligence",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Pierce, Dodging",
+      "schools": "Illusion, Enchantment, Conjuration, Divination, Alteration",
+      "where": "Gnomish Citadel, Granei",
+      "bonuses": "",
+      "description": "Illusionists are known as tricksters and magicians. Using spells of sight-altering, they could get you to see whatever they want!"
+    },
+    "infoText": "//Information on the Illusionists\n\n\n   There are no better magicians and triksters than Illusionists.  Using\npowerful Illusions and Enchantments, they can make you see and feel just\nabout anything.  Gnomes and Svirfneblin are natural Illusionists.  Many\nyears ago a few from each race started a group that studied new Illusions\nand other such spells.  The 'Illusionist' Guild came from that.  Later the\ntwo races found they were running along basically the same path, so they\ncombined the group and shared spells.\n\n   When it comes to combat, Illusionists have several attacking spells,\nusually of the Illusion nature, but some actually physically alter the\nfoe's physical structure.  Defensive spells are few, but the Mirror Images\nspell is second to none, as who better to cast duplicate illusionary images\nthan an Illusionist?\n\n   Illusionists are normally peaceful folk, content on casting their\nIllusions and practicing other spells.  However, when the time comes they\ndo not shy away from danger.\n\n\nBelow is a summary of the Invisible Council.\n\nPositions:\n\nTitle          Office                       How Many\n----------------------------------------------------\nVisionar     - Master of Illusion           1\nContriver    - Master of the 4th Illusion   1\nDreamtact    - Master of the 3rd Illusion   2\nSchemere     - Master of the 2nd Illusion   2\nOraculist    - Master of the 1st Illusion   4\n\n\n\nDuties:\nVisionar  - Overall control of the Guild.  Determines the direction.\n            Heads the Invisibile Council.\n\nContriver - Operates the Guild matters on a day-to-day basis.  Represents\n            the Visionar when the Visionar is not available.  Senior\n            Member of the Invisible Council.\n\nDreamtact - Member of the Invisible Council.\n\nSchemere  - Member of the Invisible Council.\n\nOraculist - Junior Member of the Invisible Council.",
+    "officers": [],
+    "armor": [],
+    "spells": [
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Darkness"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Light"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Magical Armor"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Startle"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Magic"
+      },
+      {
+        "school": "Enchantment",
+        "level": 1,
+        "name": "Daze"
+      },
+      {
+        "school": "Illusion",
+        "level": 1,
+        "name": "Limited Blur"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Clumsiness"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Continual Light"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Faerie Fire"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Magical Shield"
+      },
+      {
+        "school": "Divination",
+        "level": 2,
+        "name": "Detect Invisibility"
+      },
+      {
+        "school": "Enchantment",
+        "level": 2,
+        "name": "Tasha's Hideous Laughter"
+      },
+      {
+        "school": "Illusion",
+        "level": 2,
+        "name": "Blindness"
+      },
+      {
+        "school": "Illusion",
+        "level": 2,
+        "name": "Illusionary Haunt"
+      },
+      {
+        "school": "Illusion",
+        "level": 2,
+        "name": "Mirror Images"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Haste"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Levitate"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Bigby's Hammer"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Conjure Weapon"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Project Nightmare"
+      },
+      {
+        "school": "Enchantment",
+        "level": 3,
+        "name": "Frighten"
+      },
+      {
+        "school": "Illusion",
+        "level": 3,
+        "name": "Bestow Radiance"
+      },
+      {
+        "school": "Illusion",
+        "level": 3,
+        "name": "Blur"
+      },
+      {
+        "school": "Illusion",
+        "level": 3,
+        "name": "Enlarge"
+      },
+      {
+        "school": "Illusion",
+        "level": 3,
+        "name": "Ignominy"
+      },
+      {
+        "school": "Illusion",
+        "level": 3,
+        "name": "Invisibility"
+      },
+      {
+        "school": "Alteration",
+        "level": 4,
+        "name": "Dispel Illusion"
+      },
+      {
+        "school": "Alteration",
+        "level": 4,
+        "name": "Invisibility Purge"
+      },
+      {
+        "school": "Divination",
+        "level": 4,
+        "name": "Scry"
+      },
+      {
+        "school": "Illusion",
+        "level": 4,
+        "name": "Illusionary Flash"
+      },
+      {
+        "school": "Illusion",
+        "level": 4,
+        "name": "Phantasmal Force"
+      },
+      {
+        "school": "Illusion",
+        "level": 4,
+        "name": "Vertigo"
+      },
+      {
+        "school": "Illusion",
+        "level": 5,
+        "name": "Illusion of Power"
+      },
+      {
+        "school": "Illusion",
+        "level": 5,
+        "name": "Light Shards"
+      }
+    ],
+    "cmds": [
+      "Cast <spell> at/on <target>",
+      "Listspells",
+      "Effects",
+      "Weave"
+    ]
+  },
+  "church-of-kertaine": {
+    "topic": "church",
+    "main": {
+      "guild": "Church of Kertaine",
+      "races": "Human, Half-Elf, Half-Orc, Dwarf, Halfling",
+      "stats": "14 Wisdom, 11 Intelligence",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Ranged, Faith, Blunt Aversion",
+      "schools": "Necromancy, Abjuration, Conjuration, Divination",
+      "where": "Deepwater, Threshold, Kalinport (no Join)",
+      "bonuses": "",
+      "description": "The Church of Kertaine was founded over three hundred years ago by fifteen of Kertaine's faithful. Growing in size and power, the Church is a haven for souls of the lost. The main Church is located in Deepwater. However, there are usually smaller churches in all of the other main cities or towns. (See also : kertaine, alignment)"
+    },
+    "infoText": "//Information on the Church of Kertaine\n\n   Over three hundred years ago, fifteen holy men established the Church of\nKertaine.  Before that time there were only scattered and unorganized \nfollowings of this mighty deity.  Those chosen fifteen were directed by\ntheir Patron to bring forth his word to the populace.\n\n   The first Church was established in Deepwater.  The city was chosen \nbecause it was a large port, and the members of the Church could purchase\npassage on ships that were bound to ports all over the world.\n\n   The main power of the Church lies in its healing abilities.  A powerful\nmember of the Church can even raise a person from the dead.  Healing spells\ncome easy to a Church member.\n\n   Church members are well-versed in the arts of fighting, as well.  It takes\na powerful person to spread the word of Kertaine, so each Church member \nundergoes intense Melee combat training.\n\n\nBelow is a listing of the Officers in the Church:\n\nOffice  : Patriarch\nExp Min : 200,000\nNumber  : 1\nSpells  : A, B, C, D, E\n\nOffice  : Vicar\nExp Min : 150,000\nNumber  : 2\nSpells  : A, B, C, D, E\n\nOffice  : Ecclesiast\nExp Min : 100,000\nNumber  : 3\nSpells  : A, B, C, E\n\nOffice  : Predicant\nExp Min : 65,000\nNumber  : 5\nSpells  : A, B, E\n\nOffice  : Prelate\nExp Min : 35,000\nNumber  : 7\nSpells  : A, E\n\n\n*Note: For 'Spells', see below for the bonuses gained for which spells.\n       The higher the office, the higher the bonus.",
+    "officers": [
+      {
+        "title": "Office  : Patriarch",
+        "lines": [
+          "Exp Min : 200,000",
+          "Number  : 1",
+          "Spells  : A, B, C, D, E"
+        ]
+      },
+      {
+        "title": "Office  : Vicar",
+        "lines": [
+          "Exp Min : 150,000",
+          "Number  : 2",
+          "Spells  : A, B, C, D, E"
+        ]
+      },
+      {
+        "title": "Office  : Ecclesiast",
+        "lines": [
+          "Exp Min : 100,000",
+          "Number  : 3",
+          "Spells  : A, B, C, E"
+        ]
+      },
+      {
+        "title": "Office  : Predicant",
+        "lines": [
+          "Exp Min : 65,000",
+          "Number  : 5",
+          "Spells  : A, B, E"
+        ]
+      },
+      {
+        "title": "Office  : Prelate",
+        "lines": [
+          "Exp Min : 35,000",
+          "Number  : 7",
+          "Spells  : A, E",
+          "*Note: For 'Spells', see below for the bonuses gained for which spells.",
+          "The higher the office, the higher the bonus."
+        ]
+      }
+    ],
+    "armor": [],
+    "spells": [
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Aura Shock"
+      },
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Blessed"
+      },
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Protection from Evil"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Holy Aura"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Spiritual Armor"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Alignment"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cause Light"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cure Light"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Cold Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Disrupt Evil"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Fire Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Lightning Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Poison Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Protection from Undead"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Spiritual Shield"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Striking"
+      },
+      {
+        "school": "Divination",
+        "level": 2,
+        "name": "Detect Invisibility"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Acid"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Blindness"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Serious"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Remove Curse"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Disbelief"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Pristine Ice"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Spiritual Hammer"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Comprehend Languages"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Detect Traps"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Cure Critical"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Cure Disease"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Acropolis"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Dragon Aversion"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Flamestrike"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Holy Vigor"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Prayer"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Magic Invulnerability"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Melee Invulnerability"
+      },
+      {
+        "school": "Divination",
+        "level": 4,
+        "name": "Determine Magic"
+      },
+      {
+        "school": "Necromancy",
+        "level": 4,
+        "name": "Area Heal"
+      },
+      {
+        "school": "Necromancy",
+        "level": 4,
+        "name": "Heal"
+      },
+      {
+        "school": "Necromancy",
+        "level": 4,
+        "name": "Regenerate"
+      },
+      {
+        "school": "Abjuration",
+        "level": 5,
+        "name": "Planar Gate"
+      },
+      {
+        "school": "Abjuration",
+        "level": 5,
+        "name": "Sanctuary"
+      },
+      {
+        "school": "Conjuration",
+        "level": 5,
+        "name": "Invulnerability"
+      },
+      {
+        "school": "Necromancy",
+        "level": 5,
+        "name": "Raise Dead"
+      }
+    ],
+    "cmds": [
+      "Turn <undead>",
+      "Cast <spell> at/on <target>",
+      "Listspells",
+      "Effects",
+      "Meditate"
+    ]
+  },
+  "cult-of-bejuak": {
+    "topic": "cult",
+    "main": {
+      "guild": "Cult of Be'juak",
+      "races": "Human, Half-Elf, Half-Orc, Half-Ogre",
+      "stats": "14 Wisdom, 13 Dexterity, 12 Intelligence",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Faith, Pierce, Ranged, Pierce Aversion",
+      "schools": "Abjuration, Alteration, Divination, Necromancy",
+      "where": "Kalinport, Threshold",
+      "bonuses": "",
+      "description": "The Cult of Be'juak is a secretive organization bent on inflicting as much pain and suffering on other individuals as much as possible. The Cult's dark patron, Be'juak, grants his followers spells of disease and destruction for their use in carrying out his desires."
+    },
+    "infoText": "//Information on the Cult of Be'juak\n\n   There is an organziation that is worldy feared.  The Cult of Be'juak, \nsimply known as the Cult, is a blight on general society.  When children are\nbad, their parent tell them that a Cult member is outside the window, and is\ncoming for them.  Well, that is mostly true, because the Cult is everywhere,\non every continent, in every city, and every community.\n\n   The power of the Cult lies in disease and decay.  Be'juak, the Cult's\nPatron, bestows upon his followers spells of destruction.  If a plague\nepedemic is sweeping though the countryside, be assured that it was a member\nof the Cult that initiated such an occurance.\n\n  As such, it is a Cult member's responsibility to spread this chaos, and to\nalso remain as secretive as possible.\n\nThe Guild has a structured Hiearchy, described below:\n\nOffice  : Nightmaster\nReq's   : 150,000 exp, PKer\nNumber  : 1\nBonuses : \nSpells  : A, B, C\nInfo    : Runs the Guild\n\n\nOffice  : Death's Hand\nReq's   : 100,000 exp, PKer\nNumber  : 1\nBonuses : 'Blunt' Dmg\nSpells  : A, B, C\nInfo    : Assists the Nightmaster\n\n\nOffice  : Dybbuk\nReq's   : 70,000 exp, PKer\nNumber  : 3\nBonuses : 'Pierce' Dmg, 'Blunt' To Hit\nSpells  : A, B, C\nInfo    : Polices the actions of all lower Guild members\n\n\nOffice  : Death Fiend\nReq's   : 35,000 exp, PKer\nNumber  : 7\nBonuses : 'Pierce' To Hit, Higher value when 'Offerings' are used\nSpells  : A, C\nInfo    : Higher in standing with Be'juak than normal members of the Guild\n\nNOTE:  The higher value for Offer is when the Offerings are turned in.",
+    "officers": [
+      {
+        "title": "Office  : Nightmaster",
+        "lines": [
+          "Req's   : 150,000 exp, PKer",
+          "Number  : 1",
+          "Bonuses :",
+          "Spells  : A, B, C",
+          "Info    : Runs the Guild"
+        ]
+      },
+      {
+        "title": "Office  : Death's Hand",
+        "lines": [
+          "Req's   : 100,000 exp, PKer",
+          "Number  : 1",
+          "Bonuses : 'Blunt' Dmg",
+          "Spells  : A, B, C",
+          "Info    : Assists the Nightmaster"
+        ]
+      },
+      {
+        "title": "Office  : Dybbuk",
+        "lines": [
+          "Req's   : 70,000 exp, PKer",
+          "Number  : 3",
+          "Bonuses : 'Pierce' Dmg, 'Blunt' To Hit",
+          "Spells  : A, B, C",
+          "Info    : Polices the actions of all lower Guild members"
+        ]
+      },
+      {
+        "title": "Office  : Death Fiend",
+        "lines": [
+          "Req's   : 35,000 exp, PKer",
+          "Number  : 7",
+          "Bonuses : 'Pierce' To Hit, Higher value when 'Offerings' are used",
+          "Spells  : A, C",
+          "Info    : Higher in standing with Be'juak than normal members of the Guild",
+          "NOTE:  The higher value for Offer is when the Offerings are turned in."
+        ]
+      }
+    ],
+    "armor": [],
+    "spells": [
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Protection from Good"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Burning Hands"
+      },
+      {
+        "school": "Alteration",
+        "level": 1,
+        "name": "Weakness"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Magic"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cause Light"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Acid Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Cause Blindness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Curse"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Disrupt Good"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Fire Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Lightning Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Poison Resistance"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Clumsiness"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Continual Light"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Enhanced Burning Hands"
+      },
+      {
+        "school": "Alteration",
+        "level": 2,
+        "name": "Infravision"
+      },
+      {
+        "school": "Divination",
+        "level": 2,
+        "name": "Detect Alignment"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cause Serious"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Soul Steal"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Acid Weakness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Cause Disease"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Disbelief"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Poison Weakness"
+      },
+      {
+        "school": "Alteration",
+        "level": 3,
+        "name": "Corrosive Touch"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Vision"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Cause Critical"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Malevolent Shielding"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Poison Cloud"
+      },
+      {
+        "school": "Alteration",
+        "level": 4,
+        "name": "Immedicabile Vulnus"
+      },
+      {
+        "school": "Necromancy",
+        "level": 4,
+        "name": "Oppressive Wrath"
+      },
+      {
+        "school": "Necromancy",
+        "level": 4,
+        "name": "Phantasmal Leech"
+      },
+      {
+        "school": "Abjuration",
+        "level": 5,
+        "name": "Banishment"
+      },
+      {
+        "school": "Abjuration",
+        "level": 5,
+        "name": "Planar Gate"
+      }
+    ],
+    "cmds": [
+      "Offer <corpse>",
+      "Cast <spell> at/on <target>",
+      "Listspells",
+      "Effects",
+      "Meditate"
+    ]
+  },
+  "priests-of-eli": {
+    "topic": "priest",
+    "main": null,
+    "infoText": "//Information on the Priests of Eli\n\n   Eli is the God of the Forest.  As such, his students, the Priests of Eli\nhave a great reverence for the forests and all things naturally that inhabit\nthose forests.  \n\n   The focal point of all Priests is the Life Tree.  This living embodiment\nof Eli is somewhere south of Elinost, and is guarded by a host of Priests.\nThe Life Tree is a center of learning and teaching for all Priests.\n\n   All Priests, having a natural empathy for all the forest, have sworn to\nprotect their beloved forests at all costs.  Invading hosts of any people\ntrying to harm those forests are dealt with swiftly and deadly.\n\nInformation about the Guild Hiearchy\n\n\n\nForestmaster\n----\nNum     : 1\nDuties  : Runs the Guild\nResists : Fire (Very High), Cold (Very High), Electricity (High)\nBonuses : Hide Bonus(Medium), Sneak Bonus(Medium)\nSpells  : A, B, C, D, E, F\nExp Min : 200,000\n\nPrimeval\n----\nNum     : 1\nDuties  : Assists the Forestmaster\nResists : Fire (High), Cold (High), Electricity (Medium)\nBonuses : Hide Bonus(Medium)\nSkills  : Sneak\nSpells  : A, B, C, D, E, F\nExp Min : 150,000\n\nWeald\n----\nNum     : 3\nDuties  : Oversee section of the Great Forest\nResists : Fire (Medium), Cold (Medium), Electricity (Medium)\nBonuses : Hide Bonus(Low)\nSpells  : A, B, C, E\nExp Min : 100,000\n\nChaparral\n----\nNum     : 6\nDuties  : Assist the Wealds",
+    "officers": [],
+    "armor": [],
+    "spells": [
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Protection From Evil"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Bless"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Fire Seeds"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Holy Aura"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Spiritual Armor"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Alignment"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cause Light"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cure Light"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Cold Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Disrupt Evil"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Fire Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Lightning Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Poison Resistance"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Faerie Fire"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Spiritual Shield"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Striking"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Wrapping Vines"
+      },
+      {
+        "school": "Divination",
+        "level": 2,
+        "name": "Detect Invisibility"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Acid"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Blindness"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Serious"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Remove Curse"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Barkskin"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Call Lightning"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Disbelief"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Water Breathing"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Conjure Food"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Shillelagh"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Cure Critical"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Cure Disease"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Acropolis"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Dragon Aversion"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Nova Flare"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Prayer"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Brambles"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Melee Invulnerability"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Nature Shield"
+      },
+      {
+        "school": "Necromancy",
+        "level": 4,
+        "name": "Heal"
+      },
+      {
+        "school": "Conjuration",
+        "level": 5,
+        "name": "Forest Hands"
+      },
+      {
+        "school": "Necromancy",
+        "level": 5,
+        "name": "Raise Dead"
+      }
+    ],
+    "cmds": [
+      "Turn <undead>",
+      "Cast <spell> at/on <target>",
+      "Listspells",
+      "Hide",
+      "Effects",
+      "Meditate"
+    ]
+  },
+  "arach-tillith": {
+    "topic": "arach-tillith",
+    "main": {
+      "guild": "Arach-Tillith",
+      "races": "Drow (Females)",
+      "stats": "16 Wisdom, 13 Intelligence",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Pierce, Faith, Dual, Blunt Aversion",
+      "schools": "Necromancy, Divination, Conjuration, Abjuration",
+      "where": "Nal Shaddar",
+      "bonuses": "",
+      "description": "Arach-Tillith is the clerical school located within the Drow city of Nal Shaddar dedicated to the worship of the Drow Goddess, Loth. Since the Drow females are the more powerful members of their race, Drow males are not permitted to attend this school, for they are considered inferior."
+    },
+    "infoText": "//Information on Arach-Tillith\n\n   To the Drow society, Loth is everything.  Her favor means more to any Drow\nthan anything else.  The Priestesses of Loth are at the pinacle of that fevor.\n\n   The school, more like temple, of Loth is called Arach-Tillith.  That is\nthe Drow word for 'Loth is all powerful'.  In this school Female Drow are\ntrained in many things, first and foremost being the servitude to Loth.  Loth\nwill provide all, if you are her servant.\n\n   The Priestesses of Arch-Tillith are highly trained in the clerical arts.\nThey receive all of their spell powers from Loth herself.  Since Loth is an\nevil deity, the Drow Priestess should be Evil as well.  Spells come easy to\na Priestess, as long as she is in favor with Loth.\n\n   Arach-Tillith also teaches emphasis on the fighting arts.  A Drow who is\nin the school works well with Blunt weapons, even using the 'Dual' skill that\nis normally reserved for true fighters.  \n\n   The best weapon of a Drow Priestess is a Snake Whip.  These whips are a\nphysical manifestation of the wielder.  The whip is a semi-sembient entity\nthat follows the wishes of the wielder.  Most Snake Whips can inject poison\ninto a striked target.  \n\n   Females are the dominant part of Drow society, and the members of\nArach-Tillith are atop of all Drow.\n\n\nArmor Allowed:  Type    Allowed\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-==-=-=-=-=-=\n                Armor   Yes (No metal, except Drow-forged Mithril)\n                Shield  No\n                Helmet  Yes (No metal, except Drow-forged Mithril)\n                Amulet  Yes\n                Cloak   Yes\n                Legs    Yes (No metal)\n                Boots   Yes (No metal)\n                Arms    Yes\n                Gloves  Yes (No Metal)\n                Wrist   Yes\n                Ring    Yes\n                Eyes    Yes\n                Misc    Yes",
+    "officers": [],
+    "armor": [
+      {
+        "slot": "Armor",
+        "allowed": "Yes (No metal, except Drow-forged Mithril)"
+      },
+      {
+        "slot": "Shield",
+        "allowed": "No"
+      },
+      {
+        "slot": "Helmet",
+        "allowed": "Yes (No metal, except Drow-forged Mithril)"
+      },
+      {
+        "slot": "Amulet",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Cloak",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Legs",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Boots",
+        "allowed": "Yes (No metal)"
+      },
+      {
+        "slot": "Arms",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Gloves",
+        "allowed": "Yes (No Metal)"
+      },
+      {
+        "slot": "Wrist",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Ring",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Eyes",
+        "allowed": "Yes"
+      },
+      {
+        "slot": "Misc",
+        "allowed": "Yes"
+      }
+    ],
+    "spells": [
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Protection from Good"
+      },
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Unholy Darkness"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Bless"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Spiritual Armor"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Alignment"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Magic"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cause Light"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cure Light"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Acid Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Disrupt Good"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Fire Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Poison Resistance"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Acid Arrow"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Faerie Fire"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Spiritual Shield"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Striking"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Summon Spider"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Web"
+      },
+      {
+        "school": "Divination",
+        "level": 2,
+        "name": "Detect Invisibility"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cause Serious"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Acid"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Blindness"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Serious"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Acid Weakness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Disbelief"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Kiss of Loth"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Loth's Insipid"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Cure Critical"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Cure Disease"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Prayer"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Greater Striking"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Magic Invulnerability"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Spider Swarm"
+      },
+      {
+        "school": "Divination",
+        "level": 4,
+        "name": "Determine Magic"
+      },
+      {
+        "school": "Divination",
+        "level": 4,
+        "name": "Scry"
+      },
+      {
+        "school": "Necromancy",
+        "level": 4,
+        "name": "Heal"
+      },
+      {
+        "school": "Necromancy",
+        "level": 4,
+        "name": "Regenerate"
+      },
+      {
+        "school": "Abjuration",
+        "level": 5,
+        "name": "Planar Gate"
+      },
+      {
+        "school": "Conjuration",
+        "level": 5,
+        "name": "Widow Kiss"
+      },
+      {
+        "school": "Necromancy",
+        "level": 5,
+        "name": "Raise Dead"
+      },
+      {
+        "school": "Conjuration",
+        "level": 6,
+        "name": "Summon Large Spider"
+      },
+      {
+        "school": "Necromancy",
+        "level": 6,
+        "name": "Advanced Heal"
+      },
+      {
+        "school": "Conjuration",
+        "level": 7,
+        "name": "Summon Huge Spider"
+      },
+      {
+        "school": "Necromancy",
+        "level": 7,
+        "name": "Loth's Rage"
+      },
+      {
+        "school": "Conjuration",
+        "level": 8,
+        "name": "Summon Jade Spider"
+      },
+      {
+        "school": "Necromancy",
+        "level": 9,
+        "name": "Devastation"
+      }
+    ],
+    "cmds": [
+      "Cast <spell> at/on <target>",
+      "Listspells",
+      "Effects",
+      "Meditate",
+      "Hand-code"
+    ]
+  },
+  "dark-trinity": {
+    "topic": "trinity",
+    "main": {
+      "guild": "Dark Trinity",
+      "races": "Duergar",
+      "stats": "14 Wisdom, 14 Strength",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Faith, Slash, Unarmed Dual, Slash/Blunt Aversion",
+      "schools": "Necromancy, Abjuration, Divination, Conjuration",
+      "where": "Dunkrist",
+      "bonuses": "",
+      "description": "The Dark Trinity contains Priests of Remoah, worshippers of the dark God of the Duergar. Followers of Remoah are granted healing spells as well as cursing spells, to further the evil God's ambitions."
+    },
+    "infoText": "//Information on the Dark Trinity\n\n\n\n   Remoah is a Major Deity.  He is the known as 'The Corruptor'.  Remoah\nthrives on Evil, and as such he demands that his followers perform such deeds.\nThe Dark Trinity is the Order entrusted to oversee such things.\n\n   The members of the Trinity are adept in spells of destruction.  Remoah\ndemands such things, so he bestows upon his followers such spells.\n\n   An emphasis on fighting skills is also enforced, so the members of the\nDark Trinity are indeed blessed with good skills in the arts of fighting.\n\nBelow is information about the Guild Hiearchy:\n\n\nVerapice\n----\nNum     : 1\nDuties  : Runs the Guild\nBonuses : \nSpells  : A, B, C, D\nExp Min : 200,000\n\n\nPreceptor\n----\nNum     : 1\nDuties  : Assistant to the Verapice\nBonuses : 'Slash' Dmg \nSpells  : A, B, C, D\nExp Min : 100,000\n\n\nGoszen\n----\nNum     : 2\nDuties  : Assists in running the Guild\nBonuses : 'Slash' To Hit, 'Blunt' Dmg \nSpells  : A, B, C\nExp Min : 75,000\n\n\nRevelator\n----\nNum     : 4\nDuties  : Assists lower members of the Dark Trinity\nBonuses : 'Blunt' To Hit \nSpells  : A, C",
+    "officers": [],
+    "armor": [],
+    "spells": [
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Protection from Good"
+      },
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Unholy Darkness"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Spiritual Armor"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Alignment"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cause Light"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cure Light"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Cause Blindness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Curse"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Disrupt Good"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Energy Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Fire Resistance"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Dark Mace"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Spiritual Shield"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Striking"
+      },
+      {
+        "school": "Divination",
+        "level": 2,
+        "name": "Detect Invisibility"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cause Serious"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Serious"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Cause Disease"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Disbelief"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Stone Body"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Detect Traps"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Combustion"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Cure Disease"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Dark Might"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Prayer"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Punish"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Magic Invulnerability"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Melee Invulnerability"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Nether Shield"
+      },
+      {
+        "school": "Conjuration",
+        "level": 5,
+        "name": "Hold Opponent"
+      },
+      {
+        "school": "Conjuration",
+        "level": 5,
+        "name": "Invulnerability"
+      },
+      {
+        "school": "Necromancy",
+        "level": 5,
+        "name": "Raise Dead"
+      }
+    ],
+    "cmds": [
+      "Cast <spell> at/on <target>",
+      "Listspells",
+      "Effects",
+      "Meditate"
+    ]
+  },
+  "disciples-of-xenei": {
+    "topic": "disciple",
+    "main": {
+      "guild": "Disciples of Xenei",
+      "races": "Human, Half-Elf, Half-Orc, Half-Ogre",
+      "stats": "10 Wisdom, 10 Intelligence",
+      "skills": "Unarmed, Perception, Swim, Climb, Blunt, Ranged, Faith, Blunt Aversion",
+      "schools": "Necromancy, Abjuration, Conjuration, Divination",
+      "where": "Jaarmin Keep",
+      "bonuses": "",
+      "description": "The Disciples of Xenei have been around for a long time. Operating mostly in secret, the Order recently came out into the open. The Disciples effectively govern Jaarmin Keep, holding the power of the Jaarmintrium in their hands. This Order is dedicated to serving Xenei, but in a structured and non-chaotic way. The Disciples, aside from their serving of their Patron, are mainly interested in Power and the Political aspects that come with it. (See also : xenei, alignment) This guild is for experienced PowerMud players ONLY."
+    },
+    "infoText": "//Information on the DIsciples of Xenei\n\n   Xenei is a crafty Immortal.  He has established a large base of followers\nknown as the Disciples of Xenei.  This Order is based out of the feared Jaarmin\nKeep.  Its highest order is to spread out Xenei's rule at all cost.\n\n   The followers of Xenei have been blessed with various Clerical powers that\nthey are to use to gain power and influence throughout Yulia.  The High Priests\nof the Order are well-versed in the political intrigues that occur around the\nworld, in every province and continent.\n\n   While most of Xenei's blessing (spells) deal with inflicting pain in order\nto 'spread' the Word, a few healing spells can benefit an individual as well.\nHowever, non-followers of Xenei are not to be aided.  Tolerated perhaps, until\nthe double-cross can take place, but no more.  Members of this organization\nare among the few around the realms who can bring back a mortal back to life.\n\n\nThe structure of the Order's hiearchy is described below, in order of rank:\n\nOffice  : Zealot\nExp Min : 200,000\nNumber  : 1\nSpells  : A, B, C\n\nOffice  : Xenocide\nExp Min : 125,000\nNumber  : 1\nSpells  : A, B, C\n\nOffice  : Inciter\nExp Min : 75,000\nNumber  : 5\nSpells  : A, B, C\n\nOffice  : Proselyte\nExp Min : 40,000\nNumber  : 8\nSpells  : A, C\n\n\nNOTE : In order to gain an office, you must be a registered PKer.\n\n\nThe spells that get bonuses are below:\n\nA  - Offensive (Low)\n---------------------\nCause Light\nDisrupt Good",
+    "officers": [
+      {
+        "title": "Office  : Zealot",
+        "lines": [
+          "Exp Min : 200,000",
+          "Number  : 1",
+          "Spells  : A, B, C"
+        ]
+      },
+      {
+        "title": "Office  : Xenocide",
+        "lines": [
+          "Exp Min : 125,000",
+          "Number  : 1",
+          "Spells  : A, B, C"
+        ]
+      },
+      {
+        "title": "Office  : Inciter",
+        "lines": [
+          "Exp Min : 75,000",
+          "Number  : 5",
+          "Spells  : A, B, C"
+        ]
+      },
+      {
+        "title": "Office  : Proselyte",
+        "lines": [
+          "Exp Min : 40,000",
+          "Number  : 8",
+          "Spells  : A, C",
+          "NOTE : In order to gain an office, you must be a registered PKer.",
+          "The spells that get bonuses are below:",
+          "A  - Offensive (Low)"
+        ]
+      }
+    ],
+    "armor": [],
+    "spells": [
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Protection from Good"
+      },
+      {
+        "school": "Abjuration",
+        "level": 1,
+        "name": "Unholy Darkness"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Holy Aura"
+      },
+      {
+        "school": "Conjuration",
+        "level": 1,
+        "name": "Spiritual Armor"
+      },
+      {
+        "school": "Divination",
+        "level": 1,
+        "name": "Detect Alignment"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cause Light"
+      },
+      {
+        "school": "Necromancy",
+        "level": 1,
+        "name": "Cure Light"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Cause Blindness"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Cold Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Disrupt Good"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Lightning Resistance"
+      },
+      {
+        "school": "Abjuration",
+        "level": 2,
+        "name": "Poison Resistance"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Spiritual Shield"
+      },
+      {
+        "school": "Conjuration",
+        "level": 2,
+        "name": "Striking"
+      },
+      {
+        "school": "Divination",
+        "level": 2,
+        "name": "Detect Invisibility"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cause Serious"
+      },
+      {
+        "school": "Necromancy",
+        "level": 2,
+        "name": "Cure Serious"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Disbelief"
+      },
+      {
+        "school": "Abjuration",
+        "level": 3,
+        "name": "Fire Weakness"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Blight of Darkness"
+      },
+      {
+        "school": "Conjuration",
+        "level": 3,
+        "name": "Unholy Subvention"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Comprehend Languages"
+      },
+      {
+        "school": "Divination",
+        "level": 3,
+        "name": "Detect Traps"
+      },
+      {
+        "school": "Necromancy",
+        "level": 3,
+        "name": "Cause Critical"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Circle of Hurt"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Dragon Aversion"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Flamestrike"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Prayer"
+      },
+      {
+        "school": "Abjuration",
+        "level": 4,
+        "name": "Purify"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Greater Striking"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Magic Invulnerability"
+      },
+      {
+        "school": "Conjuration",
+        "level": 4,
+        "name": "Melee Invulnerability"
+      },
+      {
+        "school": "Necromancy",
+        "level": 4,
+        "name": "Regenerate"
+      },
+      {
+        "school": "Necromancy",
+        "level": 4,
+        "name": "Unholy Blight"
+      },
+      {
+        "school": "Abjuration",
+        "level": 5,
+        "name": "Planar Gate"
+      },
+      {
+        "school": "Necromancy",
+        "level": 5,
+        "name": "Raise Dead"
+      }
+    ],
+    "cmds": [
+      "Cast <spell> at/on <target>",
+      "Listspells",
+      "Effects",
+      "Meditate"
+    ]
+  },
+  "merchants-guild": {
+    "topic": "merchant",
+    "main": {
+      "guild": "Merchant Guild",
+      "races": "ALL",
+      "stats": "11 Charisma, 10 Intelligence",
+      "skills": "Unarmed, Perception, Swim, Climb, Cavalcade, Trading, Retailer, Blunt, Ranged, Pierce, Slash, Mercantile,",
+      "schools": "NA",
+      "where": "Kalinport, Deepwater, Kal-Thax Stronghold, Nal Shaddar, Dunkrist, Granei, Dunagin, Kelton",
+      "bonuses": "",
+      "description": "The members of the exclusive Merchant's Guild are almost always wealthy. Knowing how to haggle a seller down to the absolute lowest price is the bread and butter to a Guild Member's diet. The Guild Member can appraise an item to see what it is worth and sell items at a much higher rate than normal player characters. If you are to join this guild, max out your Int and Cha. (NOTE - You must have between 1 and 700 Experience Points) ( to join this Guild. There will be no exceptions. ) THAT IS RIGHT! You can join this guild at 1 experience! //This guild is for VERY EXPERIENCED PowerMud players only. - Viper"
+    },
+    "infoText": "//Information on Merchants\n\n   Some say that the Drakaan is the center of all that is important.  It is\nsaid that Yulia revolves around it.  The Merchants not only believe this, but\nthey personify that ideal.\n\n   A Merchant is passionate about acquiring Drakaan, plain and simple.  One of\na Merchant's primary goals is to purchase and then operate a general Shop.\nWares from all over Yulia are sold there.  Merchants compliment their normal\nand magical Shop stock by various other items, such as brewed potions and other\nsuch wares.  (See 'help shops' for more information)\n\n   Most of the rulers of any City or large Town are Merchants, as with Drakaan\ncomes influence.\n\nMerchant GM System\n\nPosition : Bursar\nJob      : Head of the entire Guild.  Publically elected, any Race.\nBonuses  : +2 Shops, Immunity, Office\nReqs     : 200,000 Exp, 2 Shops, 1 Stronghold, Politician Profession\n\nPosition : Broker\nJob      : Regional Head.  One each for regions listed below.\nBonuses  : +1 Shop, Immunity, Office\nReqs     : 100,000 Exp, 1 Shop, 1 Stronghold, Politician Profession\n\nPosition : Usurer\nNumber   : 1-3 per region (See below for #)\nJob      : Assist the Regional Broker.\nBonuses  :\nReq's    : 70,000 Exp, 1 Shop, 1 Stronghold, Aristocrat Profession\n\nImmunity : No NPC will auto-attack you.  (This may not work for certain\n           high level NPCs that attack everyone in the room during a\n           battle, so be warned)\nOffice   : Will have an office in a Merchant Guild inside that Region.\n           The Bursar's office will always be in the Kalinport Guild.\n\nIn addition, all positions have the following:\n\n1) Less fees when collecting money from Shops\n2) Higher Caravan payout (drakaan and experience)\n\nNOTE : The higher the office, the better the benefit listed above.\n\nIn order to become one of the positions, you must own a shop in one of the\ncities of that region, preferrably the main city (listed first, below).",
+    "officers": [
+      {
+        "title": "Position : Bursar",
+        "lines": [
+          "Job      : Head of the entire Guild.  Publically elected, any Race.",
+          "Bonuses  : +2 Shops, Immunity, Office",
+          "Reqs     : 200,000 Exp, 2 Shops, 1 Stronghold, Politician Profession"
+        ]
+      },
+      {
+        "title": "Position : Broker",
+        "lines": [
+          "Job      : Regional Head.  One each for regions listed below.",
+          "Bonuses  : +1 Shop, Immunity, Office",
+          "Reqs     : 100,000 Exp, 1 Shop, 1 Stronghold, Politician Profession"
+        ]
+      },
+      {
+        "title": "Position : Usurer",
+        "lines": [
+          "Number   : 1-3 per region (See below for #)",
+          "Job      : Assist the Regional Broker.",
+          "Bonuses  :",
+          "Req's    : 70,000 Exp, 1 Shop, 1 Stronghold, Aristocrat Profession",
+          "Immunity : No NPC will auto-attack you.  (This may not work for certain",
+          "high level NPCs that attack everyone in the room during a",
+          "battle, so be warned)"
+        ]
+      },
+      {
+        "title": "Office   : Will have an office in a Merchant Guild inside that Region.",
+        "lines": [
+          "The Bursar's office will always be in the Kalinport Guild.",
+          "In addition, all positions have the following:",
+          "1) Less fees when collecting money from Shops",
+          "2) Higher Caravan payout (drakaan and experience)",
+          "NOTE : The higher the office, the better the benefit listed above.",
+          "In order to become one of the positions, you must own a shop in one of the",
+          "cities of that region, preferrably the main city (listed first, below)."
+        ]
+      }
+    ],
+    "armor": [],
+    "spells": [],
+    "cmds": [
+      "Appraise <item>",
+      "Request <caravan|route>",
+      "Judge <item1> against <item2>",
+      "Rest",
+      "Effects"
+    ]
+  }
+}

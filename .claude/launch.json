@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wiki-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--import", "tsx", "server/dev.ts"],
+      "env": { "PORT": "3123" },
+      "port": 3123
+    }
+  ]
+}
