@@ -1717,6 +1717,11 @@ export const MAGIC_SECTIONS = [
         "effects": "+20 Elec res, +20hp"
       },
       {
+        "item": "Ring of Theod",
+        "plus": "",
+        "effects": "UD/surface syndrome res (casters)"
+      },
+      {
         "item": "Ring of Light",
         "plus": "2",
         "effects": "+10 sp, Light Spell"
