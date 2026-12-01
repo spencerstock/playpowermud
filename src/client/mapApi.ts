@@ -1,5 +1,6 @@
 import { roomSearchTitle } from "../mapper/areaInfer.js";
-import { computeAreaOverlaysForMapView } from "../mapper/areaLayout.js";
+import { computeAreaOverlaysForLayout } from "../mapper/areaLayout.js";
+import { layoutAround } from "../mapper/viewLayout.js";
 import { npcNamesForRoom } from "../mapper/npcs.js";
 import { resolvePathOptions } from "../mapper/pathPolicy.js";
 import { describeRoom, label } from "../mapper/render.js";
@@ -64,31 +65,41 @@ export function createMapApi(game: ClientRuntime) {
       const radius = Math.min(15, Math.max(1, Number(url.searchParams.get("radius") ?? 6)));
       const zParam = url.searchParams.get("z");
       const z = zParam !== null ? Number(zParam) : center.pos.z;
-      const inView = map.rooms().filter(
-        (r) =>
-          r.pos.plane === center.pos.plane &&
-          Math.abs(r.pos.x - center.pos.x) <= radius &&
-          Math.abs(r.pos.y - center.pos.y) <= radius &&
-          Math.abs(r.pos.z - z) <= 1,
-      );
-      const overlayIds = inView.filter((r) => r.pos.z === z).map((r) => r.id);
-      const areaOverlays = computeAreaOverlaysForMapView(map, center.pos.plane, z, overlayIds);
-      const rooms = inView.map((r) => ({
-        ...brief(r)!,
-        visits: r.visits,
-        danger: r.danger ?? null,
-        links: Object.fromEntries(
-          Object.entries(r.links).map(([cmd, l]) => [
-            cmd,
-            { to: l.to, kind: l.kind, hidden: l.hidden ?? false, confirmed: l.confirmed, blocked: !!l.blocked },
-          ]),
-        ),
-      }));
+      const layout = layoutAround(map, center.id, {
+        radius,
+        zMin: Math.min(z, center.pos.z) - 1,
+        zMax: Math.max(z, center.pos.z) + 1,
+      });
+      const areaOverlays = computeAreaOverlaysForLayout(map, layout.cells, z);
+      const rooms = [...layout.cells.keys()]
+        .map((id) => map.room(id))
+        .filter((r): r is MapRoom => !!r)
+        .map((r) => {
+          const cell = layout.cells.get(r.id)!;
+          const b = brief(r)!;
+          return {
+            ...b,
+            pos: { ...b.pos, x: cell.x, y: cell.y, z: cell.z },
+            visits: r.visits,
+            danger: r.danger ?? null,
+            links: Object.fromEntries(
+              Object.entries(r.links).map(([cmd, l]) => [
+                cmd,
+                { to: l.to, kind: l.kind, hidden: l.hidden ?? false, confirmed: l.confirmed, blocked: !!l.blocked },
+              ]),
+            ),
+          };
+        });
       const levels = [...new Set(map.rooms().filter((r) => r.pos.plane === center.pos.plane).map((r) => r.pos.z))].sort(
         (a, b) => a - b,
       );
+      const centerBrief = brief(center);
+      const centerCell = layout.cells.get(center.id);
       return {
-        center: brief(center),
+        center:
+          centerBrief && centerCell
+            ? { ...centerBrief, pos: { ...centerBrief.pos, x: centerCell.x, y: centerCell.y, z: centerCell.z } }
+            : centerBrief,
         here: game.mapper.position,
         plane: map.doc.planes[center.pos.plane] ?? null,
         z,

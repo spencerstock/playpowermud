@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T13:18:44.608Z",
+  "updatedAt": "2026-12-01T02:27:36.923Z",
   "items": {
     "adamantite longsword": {
       "name": "Adamantite longsword",
@@ -35,8 +35,17 @@
       "maxPrice": 562,
       "worthless": false,
       "magic": false,
-      "sales": 1226,
-      "updatedAt": "2026-11-27T22:38:49.044Z"
+      "sales": 1229,
+      "updatedAt": "2026-11-30T10:50:47.457Z"
+    },
+    "amulet of light": {
+      "name": "Amulet of light",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-29T17:14:59.259Z"
     },
     "armbands": {
       "name": "Armbands",
@@ -45,7 +54,16 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-28T13:18:44.019Z"
+      "updatedAt": "2026-11-30T07:10:09.465Z"
+    },
+    "armor of the stalwart": {
+      "name": "Armor of the stalwart",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-30T17:05:43.326Z"
     },
     "armor of the wyd": {
       "name": "Armor of the wyd",
@@ -54,7 +72,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-28T07:10:23.879Z"
+      "updatedAt": "2026-11-29T16:48:59.376Z"
     },
     "badger fur": {
       "name": "Badger fur",
@@ -99,7 +117,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-28T13:06:35.784Z"
+      "updatedAt": "2026-11-30T15:54:43.419Z"
     },
     "barbakas blade": {
       "name": "Barbakas blade",
@@ -108,7 +126,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-21T20:28:29.244Z"
+      "updatedAt": "2026-11-28T13:40:54.326Z"
     },
     "barbed arrow": {
       "name": "Barbed Arrow",
@@ -152,8 +170,8 @@
       "maxPrice": 6,
       "worthless": false,
       "magic": false,
-      "sales": 98,
-      "updatedAt": "2026-11-27T22:52:30.167Z"
+      "sales": 101,
+      "updatedAt": "2026-11-30T22:49:56.432Z"
     },
     "beacon-ash band": {
       "name": "Beacon-ash band",
@@ -207,7 +225,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-18T21:52:24.204Z"
+      "updatedAt": "2026-11-29T01:25:16.952Z"
     },
     "bloody tunic": {
       "name": "Bloody tunic",
@@ -272,6 +290,15 @@
       "sales": 38,
       "updatedAt": "2026-11-17T06:31:43.253Z"
     },
+    "bow": {
+      "name": "Bow",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-12-01T02:27:33.726Z"
+    },
     "bow of aiming": {
       "name": "Bow of aiming",
       "price": null,
@@ -288,7 +315,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-27T23:34:34.842Z"
+      "updatedAt": "2026-11-30T14:06:38.973Z"
     },
     "bracelet of vitality": {
       "name": "Bracelet of vitality",
@@ -297,7 +324,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-19T05:29:58.886Z"
+      "updatedAt": "2026-11-30T06:29:57.320Z"
     },
     "bracers": {
       "name": "Bracers",
@@ -306,7 +333,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-28T04:30:35.148Z"
+      "updatedAt": "2026-11-28T23:14:01.742Z"
     },
     "broadsword": {
       "name": "Broadsword",
@@ -314,8 +341,8 @@
       "maxPrice": 11,
       "worthless": false,
       "magic": false,
-      "sales": 19,
-      "updatedAt": "2026-11-25T12:12:57.203Z"
+      "sales": 21,
+      "updatedAt": "2026-12-01T00:42:43.132Z"
     },
     "bronze helm": {
       "name": "Bronze helm",
@@ -341,8 +368,8 @@
       "maxPrice": 165,
       "worthless": false,
       "magic": false,
-      "sales": 10,
-      "updatedAt": "2026-11-26T11:37:34.072Z"
+      "sales": 24,
+      "updatedAt": "2026-11-30T22:55:00.937Z"
     },
     "brown dragon's scale (undamaged)": {
       "name": "Brown Dragon's scale (Undamaged)",
@@ -350,8 +377,17 @@
       "maxPrice": 236,
       "worthless": false,
       "magic": false,
+      "sales": 3,
+      "updatedAt": "2026-11-30T03:32:18.610Z"
+    },
+    "brown dragonoid scale": {
+      "name": "Brown Dragonoid scale",
+      "price": 44,
+      "maxPrice": 44,
+      "worthless": false,
+      "magic": false,
       "sales": 2,
-      "updatedAt": "2026-11-21T23:51:05.777Z"
+      "updatedAt": "2026-11-30T23:56:18.025Z"
     },
     "brown sandals": {
       "name": "Brown Sandals",
@@ -413,8 +449,8 @@
       "maxPrice": 6,
       "worthless": false,
       "magic": false,
-      "sales": 70,
-      "updatedAt": "2026-11-26T10:40:37.838Z"
+      "sales": 71,
+      "updatedAt": "2026-11-30T11:10:46.710Z"
     },
     "chia pet": {
       "name": "Chia Pet",
@@ -440,8 +476,8 @@
       "maxPrice": 41,
       "worthless": false,
       "magic": false,
-      "sales": 40,
-      "updatedAt": "2026-11-27T23:07:01.207Z"
+      "sales": 43,
+      "updatedAt": "2026-11-30T11:10:44.835Z"
     },
     "cleaver": {
       "name": "Cleaver",
@@ -458,8 +494,8 @@
       "maxPrice": 8,
       "worthless": false,
       "magic": false,
-      "sales": 498,
-      "updatedAt": "2026-11-27T23:07:03.412Z"
+      "sales": 506,
+      "updatedAt": "2026-11-30T12:06:07.842Z"
     },
     "clockwork amulet": {
       "name": "Clockwork amulet",
@@ -477,7 +513,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-27T04:07:15.257Z"
+      "updatedAt": "2026-11-30T17:06:58.153Z"
     },
     "crystal": {
       "name": "Crystal",
@@ -531,7 +567,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-28T05:51:20.917Z"
+      "updatedAt": "2026-11-30T18:55:38.237Z"
     },
     "dark boots": {
       "name": "Dark Boots",
@@ -557,8 +593,8 @@
       "maxPrice": 1812,
       "worthless": false,
       "magic": false,
-      "sales": 178,
-      "updatedAt": "2026-11-26T11:30:51.985Z"
+      "sales": 179,
+      "updatedAt": "2026-11-29T04:17:36.934Z"
     },
     "dirk": {
       "name": "Dirk",
@@ -639,7 +675,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-27T19:35:18.600Z"
+      "updatedAt": "2026-12-01T00:33:56.208Z"
     },
     "elder blade": {
       "name": "Elder blade",
@@ -674,8 +710,8 @@
       "maxPrice": 33,
       "worthless": false,
       "magic": false,
-      "sales": 16,
-      "updatedAt": "2026-11-25T03:07:52.615Z"
+      "sales": 51,
+      "updatedAt": "2026-11-30T00:44:22.391Z"
     },
     "emerald": {
       "name": "Emerald",
@@ -722,6 +758,15 @@
       "sales": 218,
       "updatedAt": "2026-11-27T10:00:58.356Z"
     },
+    "fine drum": {
+      "name": "Fine Drum",
+      "price": 44,
+      "maxPrice": 44,
+      "worthless": false,
+      "magic": false,
+      "sales": 1,
+      "updatedAt": "2026-11-30T06:25:14.747Z"
+    },
     "fine guitar": {
       "name": "Fine Guitar",
       "price": 46,
@@ -747,7 +792,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-28T07:15:35.203Z"
+      "updatedAt": "2026-12-01T02:20:07.009Z"
     },
     "fine platemail": {
       "name": "Fine Platemail",
@@ -774,7 +819,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-24T21:24:19.260Z"
+      "updatedAt": "2026-11-29T17:37:49.394Z"
     },
     "fish hook": {
       "name": "Fish Hook",
@@ -827,8 +872,8 @@
       "maxPrice": 100,
       "worthless": false,
       "magic": false,
-      "sales": 1,
-      "updatedAt": "2026-11-19T15:49:27.963Z"
+      "sales": 3,
+      "updatedAt": "2026-11-30T06:25:11.266Z"
     },
     "ghast-fang dagger": {
       "name": "Ghast-fang dagger",
@@ -873,7 +918,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-28T07:04:08.065Z"
+      "updatedAt": "2026-11-30T14:06:40.963Z"
     },
     "gleaming ring": {
       "name": "Gleaming ring",
@@ -882,7 +927,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-27T19:35:19.838Z"
+      "updatedAt": "2026-11-30T16:30:17.669Z"
     },
     "gloves of tact": {
       "name": "Gloves of tact",
@@ -891,7 +936,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-27T09:17:29.230Z"
+      "updatedAt": "2026-11-29T17:15:00.487Z"
     },
     "goat horns": {
       "name": "Goat Horns",
@@ -908,8 +953,8 @@
       "maxPrice": 53,
       "worthless": false,
       "magic": false,
-      "sales": 366,
-      "updatedAt": "2026-11-27T23:07:03.412Z"
+      "sales": 374,
+      "updatedAt": "2026-11-30T12:06:07.842Z"
     },
     "golden goblet": {
       "name": "Golden Goblet",
@@ -936,7 +981,25 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-27T09:17:15.287Z"
+      "updatedAt": "2026-11-29T01:25:18.119Z"
+    },
+    "gray boots": {
+      "name": "Gray boots",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-29T23:41:00.642Z"
+    },
+    "gray gloves": {
+      "name": "Gray gloves",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-30T19:55:20.875Z"
     },
     "gray leggings": {
       "name": "Gray leggings",
@@ -947,6 +1010,24 @@
       "sales": 0,
       "updatedAt": "2026-11-27T23:34:07.790Z"
     },
+    "gray pin": {
+      "name": "Gray pin",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-29T16:13:07.905Z"
+    },
+    "gray shield": {
+      "name": "Gray shield",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-30T22:50:45.058Z"
+    },
     "gray sleeves": {
       "name": "Gray sleeves",
       "price": null,
@@ -954,7 +1035,16 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-27T08:16:38.208Z"
+      "updatedAt": "2026-11-28T22:04:58.186Z"
+    },
+    "green cap": {
+      "name": "Green Cap",
+      "price": 100,
+      "maxPrice": 100,
+      "worthless": false,
+      "magic": false,
+      "sales": 1,
+      "updatedAt": "2026-11-29T01:26:38.611Z"
     },
     "green dragon's scale (undamaged)": {
       "name": "Green Dragon's scale (Undamaged)",
@@ -973,6 +1063,15 @@
       "magic": false,
       "sales": 1,
       "updatedAt": "2026-11-16T05:50:28.262Z"
+    },
+    "halberd": {
+      "name": "Halberd",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-30T20:19:30.244Z"
     },
     "hard leather boots": {
       "name": "Hard Leather Boots",
@@ -1009,6 +1108,15 @@
       "magic": true,
       "sales": 0,
       "updatedAt": "2026-11-21T05:50:58.766Z"
+    },
+    "hindi leggings": {
+      "name": "Hindi leggings",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-30T20:19:32.368Z"
     },
     "hollow captain's helm": {
       "name": "Hollow Captain's Helm",
@@ -1080,7 +1188,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-26T11:15:31.826Z"
+      "updatedAt": "2026-12-01T01:15:55.594Z"
     },
     "kiln-ash band": {
       "name": "Kiln-ash band",
@@ -1118,6 +1226,15 @@
       "sales": 1,
       "updatedAt": "2026-11-20T07:08:33.117Z"
     },
+    "large diamond": {
+      "name": "Large Diamond",
+      "price": 239,
+      "maxPrice": 239,
+      "worthless": false,
+      "magic": false,
+      "sales": 1,
+      "updatedAt": "2026-11-30T03:40:11.824Z"
+    },
     "large emerald": {
       "name": "Large Emerald",
       "price": 86,
@@ -1154,6 +1271,24 @@
       "sales": 113,
       "updatedAt": "2026-11-19T04:40:12.263Z"
     },
+    "lead dragon's scale (damaged)": {
+      "name": "Lead Dragon's scale (Damaged)",
+      "price": 192,
+      "maxPrice": 192,
+      "worthless": false,
+      "magic": false,
+      "sales": 1,
+      "updatedAt": "2026-11-29T16:24:39.604Z"
+    },
+    "lead dragonoid scale": {
+      "name": "Lead Dragonoid scale",
+      "price": 49,
+      "maxPrice": 49,
+      "worthless": false,
+      "magic": false,
+      "sales": 2,
+      "updatedAt": "2026-11-30T23:56:18.168Z"
+    },
     "leather armbands": {
       "name": "Leather armbands",
       "price": 5,
@@ -1169,8 +1304,8 @@
       "maxPrice": 6,
       "worthless": false,
       "magic": false,
-      "sales": 431,
-      "updatedAt": "2026-11-13T20:53:13.550Z"
+      "sales": 432,
+      "updatedAt": "2026-11-30T01:07:30.158Z"
     },
     "loincloth": {
       "name": "Loincloth",
@@ -1223,8 +1358,8 @@
       "maxPrice": 110,
       "worthless": false,
       "magic": false,
-      "sales": 42,
-      "updatedAt": "2026-11-21T23:39:21.649Z"
+      "sales": 43,
+      "updatedAt": "2026-11-28T21:51:53.562Z"
     },
     "marsh-glass amulet": {
       "name": "Marsh-glass amulet",
@@ -1331,8 +1466,8 @@
       "maxPrice": 3,
       "worthless": false,
       "magic": false,
-      "sales": 88,
-      "updatedAt": "2026-11-27T18:02:31.593Z"
+      "sales": 91,
+      "updatedAt": "2026-11-30T21:51:02.307Z"
     },
     "piwafwi": {
       "name": "Piwafwi",
@@ -1341,7 +1476,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-28T13:18:43.823Z"
+      "updatedAt": "2026-12-01T02:16:30.701Z"
     },
     "platemail breastplate": {
       "name": "Platemail Breastplate",
@@ -1403,8 +1538,8 @@
       "maxPrice": 195,
       "worthless": false,
       "magic": false,
-      "sales": 46,
-      "updatedAt": "2026-11-28T08:02:13.598Z"
+      "sales": 51,
+      "updatedAt": "2026-11-30T01:03:18.299Z"
     },
     "rat-skin cloak": {
       "name": "Rat-skin cloak",
@@ -1467,7 +1602,25 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-27T10:00:57.734Z"
+      "updatedAt": "2026-11-30T15:02:17.388Z"
+    },
+    "ring of melody": {
+      "name": "Ring of melody",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-30T18:04:15.453Z"
+    },
+    "ring of storms": {
+      "name": "Ring of storms",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-30T18:55:37.370Z"
     },
     "robes": {
       "name": "Robes",
@@ -1476,7 +1629,16 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-28T04:38:54.477Z"
+      "updatedAt": "2026-12-01T00:33:56.416Z"
+    },
+    "rod of light": {
+      "name": "Rod of light",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-29T00:47:34.531Z"
     },
     "rothe-hide coat": {
       "name": "Rothe-hide coat",
@@ -1529,8 +1691,8 @@
       "maxPrice": 895,
       "worthless": false,
       "magic": false,
-      "sales": 5,
-      "updatedAt": "2026-11-20T09:40:37.005Z"
+      "sales": 6,
+      "updatedAt": "2026-11-29T05:51:46.636Z"
     },
     "rusty rapier": {
       "name": "Rusty Rapier",
@@ -1556,8 +1718,8 @@
       "maxPrice": 1312,
       "worthless": false,
       "magic": false,
-      "sales": 6,
-      "updatedAt": "2026-11-27T09:17:46.712Z"
+      "sales": 10,
+      "updatedAt": "2026-11-30T17:32:48.905Z"
     },
     "scale of tiberius": {
       "name": "Scale of tiberius",
@@ -1577,6 +1739,15 @@
       "sales": 31,
       "updatedAt": "2026-11-13T16:50:29.550Z"
     },
+    "scimitar of illyna": {
+      "name": "Scimitar of illyna",
+      "price": null,
+      "maxPrice": null,
+      "worthless": false,
+      "magic": true,
+      "sales": 0,
+      "updatedAt": "2026-11-29T04:16:37.068Z"
+    },
     "scorched cudgel": {
       "name": "Scorched cudgel",
       "price": null,
@@ -1584,7 +1755,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-27T03:59:12.498Z"
+      "updatedAt": "2026-11-30T07:56:40.611Z"
     },
     "sentinel's pot helm": {
       "name": "Sentinel's pot helm",
@@ -1649,6 +1820,15 @@
       "sales": 239,
       "updatedAt": "2026-11-13T16:50:28.310Z"
     },
+    "silk skirt": {
+      "name": "Silk skirt",
+      "price": 5,
+      "maxPrice": 5,
+      "worthless": false,
+      "magic": false,
+      "sales": 1,
+      "updatedAt": "2026-11-30T03:55:02.341Z"
+    },
     "silver chainmail": {
       "name": "Silver chainmail",
       "price": null,
@@ -1664,8 +1844,17 @@
       "maxPrice": 99,
       "worthless": false,
       "magic": false,
-      "sales": 9,
-      "updatedAt": "2026-11-20T06:02:58.094Z"
+      "sales": 11,
+      "updatedAt": "2026-11-30T22:49:58.747Z"
+    },
+    "silver dragonoid scale": {
+      "name": "Silver Dragonoid scale",
+      "price": 55,
+      "maxPrice": 55,
+      "worthless": false,
+      "magic": false,
+      "sales": 2,
+      "updatedAt": "2026-11-30T23:56:18.093Z"
     },
     "silver ring of lat": {
       "name": "Silver ring of lat",
@@ -1674,7 +1863,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-26T10:42:23.535Z"
+      "updatedAt": "2026-12-01T01:15:57.328Z"
     },
     "sky mail": {
       "name": "Sky Mail",
@@ -1737,7 +1926,7 @@
       "worthless": false,
       "magic": true,
       "sales": 0,
-      "updatedAt": "2026-11-23T03:57:57.843Z"
+      "updatedAt": "2026-11-29T04:16:39.638Z"
     },
     "spear": {
       "name": "Spear",
@@ -1754,8 +1943,8 @@
       "maxPrice": 39,
       "worthless": false,
       "magic": false,
-      "sales": 126,
-      "updatedAt": "2026-11-27T23:07:03.412Z"
+      "sales": 130,
+      "updatedAt": "2026-11-30T12:06:07.842Z"
     },
     "spoon": {
       "name": "Spoon",
@@ -1781,8 +1970,8 @@
       "maxPrice": 12,
       "worthless": false,
       "magic": false,
-      "sales": 1583,
-      "updatedAt": "2026-11-28T13:18:44.608Z"
+      "sales": 1632,
+      "updatedAt": "2026-12-01T02:16:31.362Z"
     },
     "stick": {
       "name": "Stick",
@@ -1808,8 +1997,8 @@
       "maxPrice": 2,
       "worthless": false,
       "magic": false,
-      "sales": 55,
-      "updatedAt": "2026-11-26T10:15:24.076Z"
+      "sales": 57,
+      "updatedAt": "2026-11-30T09:28:55.000Z"
     },
     "stone bracelet": {
       "name": "Stone bracelet",
@@ -1837,6 +2026,15 @@
       "magic": false,
       "sales": 373,
       "updatedAt": "2026-11-22T06:36:07.064Z"
+    },
+    "sunglasses": {
+      "name": "Sunglasses",
+      "price": 28,
+      "maxPrice": 28,
+      "worthless": false,
+      "magic": false,
+      "sales": 2,
+      "updatedAt": "2026-11-30T18:04:15.453Z"
     },
     "tan aba": {
       "name": "Tan Aba",
@@ -1952,8 +2150,8 @@
       "maxPrice": 110,
       "worthless": false,
       "magic": false,
-      "sales": 29,
-      "updatedAt": "2026-11-28T05:02:52.850Z"
+      "sales": 56,
+      "updatedAt": "2026-12-01T02:27:36.923Z"
     },
     "white dragon's scale (undamaged)": {
       "name": "White Dragon's scale (Undamaged)",
@@ -1961,8 +2159,8 @@
       "maxPrice": 220,
       "worthless": false,
       "magic": false,
-      "sales": 3,
-      "updatedAt": "2026-11-26T04:04:05.408Z"
+      "sales": 4,
+      "updatedAt": "2026-12-01T01:16:07.012Z"
     },
     "white dragonoid scale": {
       "name": "White Dragonoid scale",
@@ -2081,6 +2279,10 @@
       "updatedAt": "2026-11-26T10:51:27.221Z",
       "notMagic": true
     },
+    "cap": {
+      "updatedAt": "2026-11-29T00:58:17.195Z",
+      "notMagic": true
+    },
     "charm": {
       "updatedAt": "2026-11-18T04:31:10.007Z",
       "notMagic": true
@@ -2120,7 +2322,7 @@
       "worthless": true
     },
     "katana": {
-      "updatedAt": "2026-11-21T21:55:21.018Z",
+      "updatedAt": "2026-11-30T07:56:42.726Z",
       "magic": true,
       "notMagic": true
     },
@@ -2131,6 +2333,10 @@
     "mace": {
       "updatedAt": "2026-11-16T06:53:29.605Z",
       "notMagic": true
+    },
+    "map": {
+      "updatedAt": "2026-11-29T05:09:52.051Z",
+      "worthless": true
     },
     "medallion": {
       "updatedAt": "2026-11-13T16:50:31.508Z",
@@ -2156,6 +2362,10 @@
     "rock": {
       "updatedAt": "2026-11-13T16:50:32.561Z",
       "worthless": true
+    },
+    "scale": {
+      "updatedAt": "2026-11-30T18:56:02.609Z",
+      "notMagic": true
     },
     "spork": {
       "updatedAt": "2026-11-28T04:38:56.085Z",

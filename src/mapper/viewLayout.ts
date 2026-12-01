@@ -132,14 +132,16 @@ export function layoutAround(
     for (let c = pop(); c && cells.size < maxRooms; c = pop()) {
       if (cells.has(c.id)) continue;
       const room = map.room(c.id);
-      if (!room || room.tags.includes("vessel")) continue;
+      if (!room) continue;
+      const vessel = room.tags.includes("vessel");
+      if (vessel && room.id !== centerId) continue;
       let p: ViewPos | undefined = c.pos;
       if (c.aside && c.from) p = asideCell(c.from, c.pos, room);
       if (!p || !inBounds(p) || taken.has(cellKey(p))) continue;
       cells.set(room.id, p);
       taken.set(cellKey(p), room.id);
       if (c.aside) aside.add(room.id);
-      expand(room, p, c.cost);
+      if (!vessel) expand(room, p, c.cost);
     }
     heap.length = 0;
   };
