@@ -58,7 +58,7 @@ Hand-curated equipment rows: `scripts/items-hand-data.mjs`. After copying `data/
 
 | Wiki page | Topic |
 |-----------|--------|
-| [Combat](../public/wiki/mechanics/combat.html) | Hit words, dragon notes |
+| [Combat](../public/wiki/mechanics/combat.html) | Damage levels, dragon notes |
 | [DKR levels](../public/wiki/mechanics/dkr-levels.html) | Dragon Killer Rating, rank ladder, huge kills, dragon list |
 | [Professions](../public/wiki/mechanics/professions.html) | Lower and upper professions |
 | [Profession trainers](../public/wiki/mechanics/profession-trainers.html) | Profession NPCs, costs, stat reqs |
