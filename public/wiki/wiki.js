@@ -57,7 +57,7 @@ const WIKI_NAV_SECTIONS = [
   },
   {
     title: "Guidebook",
-    links: [["Stun, entangle & blind", "/wiki/guidebook/index.html"]],
+    links: [["Stun, entangle, blind & elements", "/wiki/guidebook/index.html"]],
   },
   {
     title: "Quests",

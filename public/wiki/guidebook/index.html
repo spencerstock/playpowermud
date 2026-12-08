@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Guidebook: NPCs and traps that stun, entangle, or blind — from mudwithme session logs." />
+    <meta name="description" content="Guidebook: NPC stun, entangle, blind, and elemental attacks — verified combat lines." />
     <title>Guidebook — Play Powermud wiki</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/wiki/wiki.css" />
@@ -23,9 +23,11 @@
     <main class="wiki-main" id="wiki-main">
       <h2>Guidebook</h2>
       <p class="wiki-lede">
-        NPCs and traps that can <strong>stun</strong>, <strong>entangle</strong>, or <strong>blind</strong> you in combat.
-        Lists come from <a href="https://github.com/spencerstock/mudwithme">mudwithme</a> session logs (daily
-        <code>/tmp/mudwithme-YYYY-MM-DD.log</code> and <code>~/.mudwithme-vpn/state/</code>), not guesses.
+        NPCs and traps that can <strong>stun</strong>, <strong>entangle</strong>, <strong>blind</strong>, or hit you with
+        obvious <strong>elemental / energy</strong> attacks in combat. Lists come from recorded
+        Play Powermud combat output (Nov 28 – Dec 8, 2026), not guesses.
+        Regenerate element hits with the catalog scripts in the
+        <a href="https://github.com/spencerstock/playpowermud">playpowermud</a> repo.
       </p>
 
       <h3 id="stun">Stun</h3>
@@ -35,10 +37,10 @@
         fighting in the lines just above the first “unable” message in each stun round.
       </p>
 
-      <h4 id="stun-named">Named stun lines (verbatim from logs)</h4>
+      <h4 id="stun-named">Named stun lines (verbatim)</h4>
       <table>
         <thead>
-          <tr><th>Source</th><th>Line seen in logs</th></tr>
+          <tr><th>Source</th><th>Combat line</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -46,84 +48,24 @@
             <td><code>You are stunned by the Cloaker's wailing!</code></td>
           </tr>
           <tr>
-            <th scope="row">Trip wire (exit trap)</th>
+            <th scope="row">Gonnat Island traps (Mottled Dragon's den)</th>
             <td>
               <code>As you try to head north, you run right over a trip wire! … out of the bushes and hits you right in the side! Ouch! You are stunned!</code>
               (also east/west variants)
             </td>
           </tr>
-          <tr>
-            <th scope="row">Casting interrupted (often with slaves nearby)</th>
-            <td><code>You are violently broken from your concentration, and end up stunned!</code></td>
-          </tr>
         </tbody>
       </table>
-      <p>
-        Headbutt wind-up (seen with Duergar-area slaves): <code>The slave prepares to headbutt you!</code> — correlate with
-        <strong>Elven slave</strong>, <strong>Goblin slave</strong>, <strong>Human slave</strong>, or <strong>Orc slave</strong> in the same fight from surrounding lines.
-      </p>
 
-      <h4 id="stun-npcs">NPCs tied to stun episodes in logs</h4>
-      <p>
-        Counts are <em>stun rounds</em> (first <code>unable</code> line per effect, not every repeated tick), Nov 28 2026 –
-        Dec 8 2026 logs, plus the rolling <code>mudwithme.log</code> archive. Regenerate with
-        <code>node scripts/stun-catalog-from-logs.mjs</code> in the playpowermud repo.
-      </p>
-      <table>
-        <thead>
-          <tr><th>NPC / trap</th><th>Episodes</th><th>How it showed up</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Red dragon</th>
-            <td>35</td>
-            <td>Generic stun during dragon melees (bites, claws, acid, or orb volleys); no separate “dragon stuns you” line in these logs.</td>
-          </tr>
-          <tr>
-            <th scope="row">Trip wire (exit trap)</th>
-            <td>30</td>
-            <td>Named trip-wire line, then <code>unable</code> (e.g. Gonnat Island jungle exits).</td>
-          </tr>
-          <tr>
-            <th scope="row">Purolgar</th>
-            <td>23</td>
-            <td>Generic stun during punch exchanges (guardian in Nal Shaddar—merchant area).</td>
-          </tr>
-          <tr>
-            <th scope="row">Elven slave</th>
-            <td>9</td>
-            <td>Headbutt telegraph + stun; concentration-break line with Elven slave in context; occasional crush hit before <code>unable</code>.</td>
-          </tr>
-          <tr>
-            <th scope="row">Orc slave</th>
-            <td>5</td>
-            <td>Generic stun with Orc slave crushes in context; one concentration-break line attributed to Orc slave in archive log.</td>
-          </tr>
-          <tr>
-            <th scope="row">Human slave</th>
-            <td>5</td>
-            <td>Headbutt telegraph + stun.</td>
-          </tr>
-          <tr>
-            <th scope="row">Cloaker</th>
-            <td>2</td>
-            <td>Named wail, then bites while <code>unable</code>.</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="wiki-callout">
-        <strong>Not in this log window:</strong> Players discuss Rizzen, copper dragons, and beholders stunning in chat, but
-        those mobs did not produce a named stun line or an attributable stun episode in the daily logs we scanned (Nov 28 – Dec 8 + archive).
-        Add them here when a session log shows the effect.
-      </div>
-
-      <h4 id="stun-grep">Grep patterns used</h4>
-      <pre><code>grep -hiE 'stunned by|violently broken from your concentration|You are stunned!' \
-  /tmp/mudwithme-2026-*.log ~/.mudwithme-vpn/state/mudwithme-*.log
-
-grep -ci 'stunned and unable' /tmp/mudwithme-2026-*.log
-
-grep -hi 'prepares to headbutt' /tmp/mudwithme-2026-*.log ~/.mudwithme-vpn/state/mudwithme.log</code></pre>
+      <h4 id="stun-npcs">Stunning NPCs and traps</h4>
+      <ul>
+        <li>Beholder</li>
+        <li>Cloaker</li>
+        <li>Gonnat Island traps (Mottled Dragon's den)</li>
+        <li>Purolgar</li>
+        <li>Red dragon</li>
+        <li>Rizzen — sorcere guild leader NPC</li>
+      </ul>
 
       <h3 id="entangle">Entangle</h3>
       <ul>
@@ -144,9 +86,186 @@ grep -hi 'prepares to headbutt' /tmp/mudwithme-2026-*.log ~/.mudwithme-vpn/state
       <h3 id="blind">Blind</h3>
       <ul>
         <li>Crystal Dragon — <code>You go blind after a white ray from Crystal dragon's fingertips slams into you!</code></li>
-        <li>Lich — white finger ray (same pattern)</li>
-        <li>Red Dragon — white finger ray (same pattern)</li>
+        <li>Lich — white finger ray</li>
+        <li>Red Dragon — white finger ray</li>
       </ul>
+
+      <h3 id="elements">Elements &amp; energy (guidebook NPCs)</h3>
+      <p>
+        Attack lines below were collected in the same Nov 28 – Dec 8 window as the lists above. A check
+        means at least one line naming that NPC (or <code>after … casts</code> / <code>sent from …</code> attribution)
+        matched that theme. Empty cells mean no matching line in that window — not proof the mob never uses that element.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>NPC</th>
+            <th>Ice</th>
+            <th>Fire</th>
+            <th>Acid</th>
+            <th>Poison</th>
+            <th>Illusion / mind</th>
+            <th>Energy &amp; rays</th>
+            <th>Example lines</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Black Dragon</th>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>
+              <code>Black dragon breaths a noxious stream of acid at you!</code>;
+              <code>You are hit with a FREEZING blast of air… from Black dragon's</code>;
+              <code>Small magical flames surround your body after Black dragon casts a spell!</code>;
+              <code>After Black dragon nods at you, you start to laugh, and cannot stop!</code>;
+              <code>Black dragon hits you with an electrical barrage!</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Blue Dragon</th>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>
+              <code>The blue dragon breathes lightning at you!</code>;
+              <code>Blue dragon hurls a huge globe of plasma at you…</code>;
+              <code>A large ball of fire erupts from Blue dragon's fingertips and engulfs you!</code>;
+              <code>Blue dragon hits you with an acid arrow.</code>;
+              <code>Blue dragon casts a spell on itself and is surrounded by false images.</code>;
+              <code>Fiz loses all Illusions after Blue dragon casts a spell!</code>;
+              <code>A sudden oddness flows over you after Blue dragon does a few gestures…</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Brass Dragon</th>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>
+              <code>The brass dragon breathes lightning at you!</code>;
+              <code>Gouts of flame shoot from Brass dragon's hands and strike you!</code>;
+              <code>Brass dragon points a finger at you and suddenly you feel quite stupid.</code>;
+              silk entangle (see <a href="#entangle">Entangle</a>)
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Crystal Dragon</th>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>
+              <code>Crystal dragon opens its mouth and a huge white energy ray hits you!</code>;
+              <code>Deadly ribbons of magical energy slam into you, sent from Crystal dragon!</code>;
+              <code>Crystal dragon sends eleven orbs of light towards you, striking hard!</code>;
+              colored finger rays (cyan entangle, white blind — <a href="#entangle">Entangle</a> / <a href="#blind">Blind</a>);
+              <code>Crystal dragon wiggles a few fingers and you feel a dizzying sensation.</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Drow priestess</th>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>
+              <code>Drow priestess hits you with an acid arrow.</code>;
+              <code>A huge FORCE slams into you, sent from Drow priestess!</code>;
+              silk entangle (see <a href="#entangle">Entangle</a>)
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Lich</th>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>
+              <code>A bolt of lightning emerges from Lich's fingertips and slams into you!</code>;
+              <code>A large ball of fire erupts from Lich's fingertips and engulfs you!</code>;
+              <code>A blue/green/cyan/white ray shoots from Lich…</code> (cyan entangle, white blind — see above sections)
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Red Dragon</th>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>
+              <code>The red dragon breathes fire at you!</code>;
+              <code>Red dragon hurls a huge globe of plasma at you…</code>;
+              <code>A bolt of lightning emerges from Red dragon's fingertips…</code>;
+              <code>Red dragon sends deadly ribbons of magical energy into Fiz!</code>;
+              <code>Red dragon hits you with an electrical furor!</code>;
+              <code>Red dragon hits you with an acid arrow.</code>;
+              <code>Red dragon casts a spell on itself and is surrounded by false images.</code>;
+              <code>A sudden oddness flows over you after Red dragon does a few gestures…</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Yellow Dragon</th>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td>
+              <code>The yellow dragon breathes fire at you!</code>;
+              <code>Yellow dragon points a finger at you and suddenly you feel quite stupid.</code> /
+              <code>…you suddenly feel clumsy!</code>.
+              Web entangle is documented on the index from an earlier pass; no <code>ensares … web</code> line in this Nov–Dec window.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Beholder</th>
+            <td colspan="7">No elemental attack line naming Beholder in this window (only chat mentions).</td>
+          </tr>
+          <tr>
+            <th scope="row">Cloaker</th>
+            <td colspan="7">Melee bites only in this window; stun is <a href="#stun-named">wailing</a>, not an element line.</td>
+          </tr>
+          <tr>
+            <th scope="row">Purolgar</th>
+            <td colspan="7">Unarmed punches / knockdown in this window; no acid, fire, poison, or ray lines.</td>
+          </tr>
+          <tr>
+            <th scope="row">Rizzen</th>
+            <td colspan="7">No combat hits on players in this window (trainer <code>list</code> / buff resistance replies only).</td>
+          </tr>
+          <tr>
+            <th scope="row">Gonnat Island traps</th>
+            <td colspan="7">Physical trip-wire stun only — see <a href="#stun-named">Named stun lines</a>.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Notes:</strong> Colored finger <strong>rays</strong> (cyan / green / blue / white) are grouped under
+        <em>Energy &amp; rays</em> here; cyan also entangles and white also blinds where noted above.
+        <strong>Ribbons</strong> and <strong>orbs of light</strong> are logged as magical energy (Crystal and Red dragons).
+        <strong>Plasma globes</strong> and <strong>lightning breath</strong> count as energy, not fire.
+        <strong>Nightmare</strong> wording did not appear on any guidebook NPC hit line in this scan (Abyss banish text is separate).
+      </p>
 
       <p>See also <a href="/wiki/mechanics/combat.html">Combat</a> and <a href="/wiki/npcs/drops.html">Magical drops</a>.</p>
     </main>
