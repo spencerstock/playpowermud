@@ -55,6 +55,22 @@ const WIKI_NAV_SECTIONS = [
     ],
   },
   {
+    title: "Guidebook",
+    links: [
+      ["Stuns & entangles", "/wiki/guidebook/index.html"],
+      ["Black Dragon", "/wiki/guidebook/black-dragon.html"],
+      ["Blue Dragon", "/wiki/guidebook/blue-dragon.html"],
+      ["Brass Dragon", "/wiki/guidebook/brass-dragon.html"],
+      ["Crystal Dragon", "/wiki/guidebook/crystal-dragon.html"],
+      ["Cloaker", "/wiki/guidebook/cloaker.html"],
+      ["Drow priestess", "/wiki/guidebook/drow-priestess.html"],
+      ["Lich", "/wiki/guidebook/lich.html"],
+      ["Red Dragon", "/wiki/guidebook/red-dragon.html"],
+      ["Trip wire trap", "/wiki/guidebook/trip-wire-trap.html"],
+      ["Yellow Dragon", "/wiki/guidebook/yellow-dragon.html"],
+    ],
+  },
+  {
     title: "Quests",
     links: [
       ["Quest system", "/wiki/quests/index.html"],
@@ -94,6 +110,7 @@ const WIKI_NAV_PREFIX_SECTION = new Map([
   ["/wiki/guilds", "Guilds"],
   ["/wiki/items", "Equipment"],
   ["/wiki/npcs", "NPCs & drops"],
+  ["/wiki/guidebook", "Guidebook"],
   ["/wiki/quests", "Quests"],
   ["/wiki/mechanics", "Mechanics"],
   ["/wiki/misc", "Misc"],
