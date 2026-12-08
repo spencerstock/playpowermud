@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Guidebook: NPCs and traps that stun, entangle, or blind." />
+    <meta name="description" content="Guidebook: NPCs and traps that stun, entangle, or blind — from mudwithme session logs." />
     <title>Guidebook — Play Powermud wiki</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/wiki/wiki.css" />
@@ -22,31 +22,130 @@
 
     <main class="wiki-main" id="wiki-main">
       <h2>Guidebook</h2>
-      <p class="wiki-lede">NPCs and traps that can <strong>stun</strong>, <strong>entangle</strong>, or <strong>blind</strong> you in combat.</p>
+      <p class="wiki-lede">
+        NPCs and traps that can <strong>stun</strong>, <strong>entangle</strong>, or <strong>blind</strong> you in combat.
+        Lists come from <a href="https://github.com/spencerstock/mudwithme">mudwithme</a> session logs (daily
+        <code>/tmp/mudwithme-YYYY-MM-DD.log</code> and <code>~/.mudwithme-vpn/state/</code>), not guesses.
+      </p>
 
       <h3 id="stun">Stun</h3>
-      <ul>
-        <li>Cloaker</li>
-        <li>Trip wire trap (wired exit, not a creature)</li>
-      </ul>
+      <p>
+        Powermud usually prints <code>You are stunned and unable to do anything.</code> while the effect lasts.
+        Only a few sources also print a <strong>named</strong> stun line; everything else is identified by what you were
+        fighting in the lines just above the first “unable” message in each stun round.
+      </p>
+
+      <h4 id="stun-named">Named stun lines (verbatim from logs)</h4>
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Line seen in logs</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Cloaker</th>
+            <td><code>You are stunned by the Cloaker's wailing!</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Trip wire (exit trap)</th>
+            <td>
+              <code>As you try to head north, you run right over a trip wire! … out of the bushes and hits you right in the side! Ouch! You are stunned!</code>
+              (also east/west variants)
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Casting interrupted (often with slaves nearby)</th>
+            <td><code>You are violently broken from your concentration, and end up stunned!</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Headbutt wind-up (seen with Duergar-area slaves): <code>The slave prepares to headbutt you!</code> — correlate with
+        <strong>Elven slave</strong>, <strong>Goblin slave</strong>, <strong>Human slave</strong>, or <strong>Orc slave</strong> in the same fight from surrounding lines.
+      </p>
+
+      <h4 id="stun-npcs">NPCs tied to stun episodes in logs</h4>
+      <p>
+        Counts are <em>stun rounds</em> (first <code>unable</code> line per effect, not every repeated tick), Nov 28 2026 –
+        Dec 8 2026 logs, plus the rolling <code>mudwithme.log</code> archive. Regenerate with
+        <code>node scripts/stun-catalog-from-logs.mjs</code> in the playpowermud repo.
+      </p>
+      <table>
+        <thead>
+          <tr><th>NPC / trap</th><th>Episodes</th><th>How it showed up</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Red dragon</th>
+            <td>35</td>
+            <td>Generic stun during dragon melees (bites, claws, acid, or orb volleys); no separate “dragon stuns you” line in these logs.</td>
+          </tr>
+          <tr>
+            <th scope="row">Trip wire (exit trap)</th>
+            <td>30</td>
+            <td>Named trip-wire line, then <code>unable</code> (e.g. Gonnat Island jungle exits).</td>
+          </tr>
+          <tr>
+            <th scope="row">Purolgar</th>
+            <td>23</td>
+            <td>Generic stun during punch exchanges (guardian in Nal Shaddar—merchant area).</td>
+          </tr>
+          <tr>
+            <th scope="row">Elven slave</th>
+            <td>9</td>
+            <td>Headbutt telegraph + stun; concentration-break line with Elven slave in context; occasional crush hit before <code>unable</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Orc slave</th>
+            <td>5</td>
+            <td>Generic stun with Orc slave crushes in context; one concentration-break line attributed to Orc slave in archive log.</td>
+          </tr>
+          <tr>
+            <th scope="row">Human slave</th>
+            <td>5</td>
+            <td>Headbutt telegraph + stun.</td>
+          </tr>
+          <tr>
+            <th scope="row">Cloaker</th>
+            <td>2</td>
+            <td>Named wail, then bites while <code>unable</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="wiki-callout">
+        <strong>Not in this log window:</strong> Players discuss Rizzen, copper dragons, and beholders stunning in chat, but
+        those mobs did not produce a named stun line or an attributable stun episode in the daily logs we scanned (Nov 28 – Dec 8 + archive).
+        Add them here when a session log shows the effect.
+      </div>
+
+      <h4 id="stun-grep">Grep patterns used</h4>
+      <pre><code>grep -hiE 'stunned by|violently broken from your concentration|You are stunned!' \
+  /tmp/mudwithme-2026-*.log ~/.mudwithme-vpn/state/mudwithme-*.log
+
+grep -ci 'stunned and unable' /tmp/mudwithme-2026-*.log
+
+grep -hi 'prepares to headbutt' /tmp/mudwithme-2026-*.log ~/.mudwithme-vpn/state/mudwithme.log</code></pre>
 
       <h3 id="entangle">Entangle</h3>
       <ul>
-        <li>Black Dragon</li>
-        <li>Blue Dragon</li>
-        <li>Brass Dragon</li>
-        <li>Crystal Dragon</li>
-        <li>Drow priestess</li>
-        <li>Lich</li>
-        <li>Red Dragon</li>
-        <li>Yellow Dragon</li>
+        <li>Black Dragon — large silken web</li>
+        <li>Blue Dragon — silk from fingertips</li>
+        <li>Brass Dragon — silk from fingertips</li>
+        <li>Crystal Dragon — cyan finger ray (often with white blind / other rays)</li>
+        <li>Drow priestess — silk from fingertips</li>
+        <li>Lich — cyan finger ray</li>
+        <li>Red Dragon — cyan ray and/or silk from fingertips</li>
+        <li>Yellow Dragon — large web; spell-bound web on targets</li>
       </ul>
+      <p>
+        Common follow-ups: <code>You are too entangled to do anything right now.</code>,
+        <code>You are entangled and cannot move!</code>, <code>You break free from your entanglement.</code>
+      </p>
 
       <h3 id="blind">Blind</h3>
       <ul>
-        <li>Crystal Dragon</li>
-        <li>Lich</li>
-        <li>Red Dragon</li>
+        <li>Crystal Dragon — <code>You go blind after a white ray from Crystal dragon's fingertips slams into you!</code></li>
+        <li>Lich — white finger ray (same pattern)</li>
+        <li>Red Dragon — white finger ray (same pattern)</li>
       </ul>
 
       <p>See also <a href="/wiki/mechanics/combat.html">Combat</a> and <a href="/wiki/npcs/drops.html">Magical drops</a>.</p>
