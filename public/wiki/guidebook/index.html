@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Guidebook: NPCs and traps that stun or entangle players, from mudwithme session log greps." />
+    <meta name="description" content="Guidebook: NPCs and traps that stun, entangle, or blind." />
     <title>Guidebook — Play Powermud wiki</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/wiki/wiki.css" />
@@ -22,114 +22,34 @@
 
     <main class="wiki-main" id="wiki-main">
       <h2>Guidebook</h2>
-      <p class="wiki-lede">
-        Short hazard notes for creatures and traps that <strong>stun</strong> or <strong>entangle</strong> you — built from
-        Powermud session text captured in <a href="https://github.com/spencerstock/mudwithme">mudwithme</a> logs, not from guesses.
-        Each linked NPC page quotes attack lines we actually saw. When you are stuck, the game usually prints one of the
-        generic lines in <a href="#blocked">While blocked</a>.
-      </p>
+      <p class="wiki-lede">NPCs and traps that can <strong>stun</strong>, <strong>entangle</strong>, or <strong>blind</strong> you in combat.</p>
 
-      <h3 id="source">How this list was built</h3>
-      <p>Logs read (local daily rotation): <code>/tmp/mudwithme-2026-12-02.log</code> through <code>2026-12-07.log</code>.</p>
-      <pre><code># Counts per day
-grep -ci entangl /tmp/mudwithme-2026-12-*.log
-grep -ci 'stunned and unable' /tmp/mudwithme-2026-12-*.log
-
-# Named attack lines (ANSI stripped)
-grep -hiE 'Fine strands of silk|cyan ray|ensares.*web|stunned by' /tmp/mudwithme-2026-12-*.log \
-  | sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' | sort -u
-
-# Trip-wire stuns
-grep -hi 'trip wire' /tmp/mudwithme-2026-12-*.log</code></pre>
-      <p>
-        Generic <code>You are stunned and unable to do anything.</code> often follows a named attack (trip wire, Cloaker wail)
-        without repeating the attacker name. Those cases are attributed from the lines immediately above in the log.
-      </p>
-
-      <h3 id="npcs">NPCs with entangle</h3>
-      <table>
-        <thead>
-          <tr><th>NPC</th><th>Attacks seen in logs (Dec 2–7 2026)</th><th>Page</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Black Dragon</th>
-            <td>Large silken web</td>
-            <td><a href="/wiki/guidebook/black-dragon.html">Black Dragon</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Blue Dragon</th>
-            <td>Silk from fingertips</td>
-            <td><a href="/wiki/guidebook/blue-dragon.html">Blue Dragon</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Brass Dragon</th>
-            <td>Silk from fingertips</td>
-            <td><a href="/wiki/guidebook/brass-dragon.html">Brass Dragon</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Crystal Dragon</th>
-            <td>Cyan ray (finger rays)</td>
-            <td><a href="/wiki/guidebook/crystal-dragon.html">Crystal Dragon</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Drow priestess</th>
-            <td>Silk from fingertips</td>
-            <td><a href="/wiki/guidebook/drow-priestess.html">Drow priestess</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Lich</th>
-            <td>Cyan ray (finger rays)</td>
-            <td><a href="/wiki/guidebook/lich.html">Lich</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Red Dragon</th>
-            <td>Cyan ray and silk from fingertips</td>
-            <td><a href="/wiki/guidebook/red-dragon.html">Red Dragon</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Yellow Dragon</th>
-            <td>Large silken web; spell-bound web on others</td>
-            <td><a href="/wiki/guidebook/yellow-dragon.html">Yellow Dragon</a></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3 id="stun-npcs">NPCs and traps with stun</h3>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Attacks seen in logs</th><th>Page</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Cloaker</th>
-            <td>Wailing stun</td>
-            <td><a href="/wiki/guidebook/cloaker.html">Cloaker</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Trip wire</th>
-            <td>Moving onto a wired exit (not a creature)</td>
-            <td><a href="/wiki/guidebook/trip-wire-trap.html">Trip wire trap</a></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3 id="blocked">While blocked (generic messages)</h3>
-      <p>These showed up whenever entangle or stun was active, regardless of source:</p>
+      <h3 id="stun">Stun</h3>
       <ul>
-        <li><code>You are too entangled to do anything right now.</code></li>
-        <li><code>You are entangled at the moment!</code></li>
-        <li><code>You are entangled and cannot move!</code></li>
-        <li><code>You cannot hide while being Entangled!</code></li>
-        <li><code>You break free from your entanglement.</code></li>
-        <li><code>You are stunned and unable to do anything.</code></li>
+        <li>Cloaker</li>
+        <li>Trip wire trap (wired exit, not a creature)</li>
       </ul>
-      <div class="wiki-callout">
-        <strong>Fighting tip:</strong> While entangled or stunned, repeated move or attack commands usually fail until the effect ends.
-        Plan an escape route before engaging casters that throw cyan rays or silk.
-      </div>
 
-      <p>See also <a href="/wiki/mechanics/combat.html">Combat</a> and <a href="/wiki/npcs/drops.html">Magical drops</a> for the same dragons.</p>
+      <h3 id="entangle">Entangle</h3>
+      <ul>
+        <li>Black Dragon</li>
+        <li>Blue Dragon</li>
+        <li>Brass Dragon</li>
+        <li>Crystal Dragon</li>
+        <li>Drow priestess</li>
+        <li>Lich</li>
+        <li>Red Dragon</li>
+        <li>Yellow Dragon</li>
+      </ul>
+
+      <h3 id="blind">Blind</h3>
+      <ul>
+        <li>Crystal Dragon</li>
+        <li>Lich</li>
+        <li>Red Dragon</li>
+      </ul>
+
+      <p>See also <a href="/wiki/mechanics/combat.html">Combat</a> and <a href="/wiki/npcs/drops.html">Magical drops</a>.</p>
     </main>
 
     <footer class="wiki-foot">

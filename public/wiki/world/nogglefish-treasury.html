@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="wiki-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Nogglefish captain's cabin: dragon statue treasury chest — key from Marve and command sequence (spoilers closed)."
+    />
+    <title>Nogglefish treasury — Play Powermud wiki</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/wiki/wiki.css" />
+  </head>
+  <body class="wiki-page">
+    <a class="wiki-skip" href="#wiki-main">Skip to content</a>
+    <header class="wiki-top">
+      <h1><a href="/wiki/">playpowermud wiki</a></h1>
+      <div class="wiki-top-actions">
+        <button type="button" id="wiki-skin">Skin: Dark</button>
+        <a href="/" class="primary">Play</a>
+      </div>
+    </header>
+
+    <div id="wiki-nav-root"></div>
+
+    <main class="wiki-main" id="wiki-main">
+      <h2>Nogglefish treasury (captain's cabin)</h2>
+      <p class="wiki-lede">
+        The <strong>Nogglefish</strong> is a small roaming ship north of Kalin (see
+        <a href="/wiki/world/areas.html#misc">Areas — elsewhere</a>). In the captain's cabin, a small dragon statue on the
+        writing desk hides a <strong>treasury chest</strong>. This is a room puzzle, not a listed quest chain.
+      </p>
+
+      <h3>What you need</h3>
+      <ul>
+        <li>
+          <strong>Treasury Chest Key</strong> from <strong>Marve</strong> (the captain, roughly low five-figure exp). After the
+          kill, loot the key from the corpse (for example <code>get key from corpse</code>).
+        </li>
+        <li>Standing in the captain's cabin with the statue on the desk.</li>
+      </ul>
+
+      <h3>Hints from room text</h3>
+      <p>
+        <code>look at statue</code> describes the dragon poised to lift off, with jeweled red-stone eyes. Examining the eyes alone
+        (<code>look at eyes</code>, <code>look eyes</code>, and similar) did not reveal the mechanism in live play (Dec 2026).
+      </p>
+
+      <h3>Opening the chest</h3>
+      <p>
+        The exact verbs are spoilered below (same policy as
+        <a href="/wiki/quests/index.html">Quest system</a> — game rules discourage sharing solutions; wiki search omits spoiler
+        bodies).
+      </p>
+
+      <details class="wiki-spoiler">
+        <summary>Spoiler: dragon statue → treasury chest commands</summary>
+        <ol>
+          <li><code>touch dragons eyes</code> — floor hatch opens and the treasury chest rises.</li>
+          <li><code>unlock chest</code> — uses the Treasury Chest Key (the key can stick in the keyhole until unlocked).</li>
+          <li><code>open chest</code></li>
+          <li>
+            Loot is not a normal container: <code>get all from chest</code> may fail. After opening, use
+            <code>look in chest</code> (the room text may say to <code>take</code> the item), then
+            <code>take item</code> (or <code>take &lt;name&gt;</code> for whatever the chest holds).
+          </li>
+        </ol>
+        <p class="wiki-callout wiki-callout-warn">
+          Rough handling can burn the chest to dust; loot may end up on the floor instead. Reboot or repeated mistakes may
+          waste the puzzle.
+        </p>
+        <p>
+          <small>Recorded from mudwithme session logs, 2026-12-07.</small>
+        </p>
+      </details>
+    </main>
+
+    <footer class="wiki-foot">
+      <p><a href="/wiki/">Wiki home</a> · <a href="/wiki/world/areas.html">Areas & towns</a> · <a href="/">Play Powermud</a></p>
+    </footer>
+    <script src="/wiki/wiki.js"></script>
+  </body>
+</html>

@@ -27,6 +27,7 @@ const WIKI_NAV_SECTIONS = [
     title: "World",
     links: [
       ["Areas & towns", "/wiki/world/areas.html"],
+      ["Nogglefish treasury", "/wiki/world/nogglefish-treasury.html"],
       ["Walking directions", "/wiki/world/directions.html"],
       ["Underdark directions", "/wiki/world/underdark.html"],
     ],
@@ -56,19 +57,7 @@ const WIKI_NAV_SECTIONS = [
   },
   {
     title: "Guidebook",
-    links: [
-      ["Stuns & entangles", "/wiki/guidebook/index.html"],
-      ["Black Dragon", "/wiki/guidebook/black-dragon.html"],
-      ["Blue Dragon", "/wiki/guidebook/blue-dragon.html"],
-      ["Brass Dragon", "/wiki/guidebook/brass-dragon.html"],
-      ["Crystal Dragon", "/wiki/guidebook/crystal-dragon.html"],
-      ["Cloaker", "/wiki/guidebook/cloaker.html"],
-      ["Drow priestess", "/wiki/guidebook/drow-priestess.html"],
-      ["Lich", "/wiki/guidebook/lich.html"],
-      ["Red Dragon", "/wiki/guidebook/red-dragon.html"],
-      ["Trip wire trap", "/wiki/guidebook/trip-wire-trap.html"],
-      ["Yellow Dragon", "/wiki/guidebook/yellow-dragon.html"],
-    ],
+    links: [["Stun, entangle & blind", "/wiki/guidebook/index.html"]],
   },
   {
     title: "Quests",
