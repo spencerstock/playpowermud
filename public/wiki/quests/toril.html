@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" class="wiki-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Toril renegade-mage quest — palace key, Gandor's Robes, prince and druid chain. Walkthrough and dialogue (spoilers closed)."
+    />
+    <title>Toril — Renegade Mages — Play Powermud wiki</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/wiki/wiki.css" />
+  </head>
+  <body class="wiki-page">
+    <a class="wiki-skip" href="#wiki-main">Skip to content</a>
+    <header class="wiki-top">
+      <h1><a href="/wiki/">playpowermud wiki</a></h1>
+      <div class="wiki-top-actions">
+        <button type="button" id="wiki-skin">Skin: Dark</button>
+        <a href="/" class="primary">Play</a>
+      </div>
+    </header>
+
+    <div id="wiki-nav-root"></div>
+
+    <main class="wiki-main" id="wiki-main">
+      <h2>Toril — Renegade Mages</h2>
+      <p class="wiki-lede">
+        Multi-step quest in <strong>Toril</strong> (northwest Kalin). Renegade mages cursed the city so locals
+        cannot cast spells; descendants are said to live beneath the town. The king wants the robes of the
+        original curse-caster; the reward chain runs through the bartender, palace, prince, and an elder druid on
+        the approach trail. Rules: <a href="/wiki/quests/index.html">Quest system</a>.
+      </p>
+
+      <h3>Summary</h3>
+      <ul>
+        <li>
+          <strong>Bartender</strong> (city bar) — learn the story; prove yourself with the
+          <strong>Mithril Token</strong> from the <strong>lower mage</strong> under town to earn the
+          <strong>palace key</strong>.
+        </li>
+        <li>
+          <strong>King</strong> — you must <code>ask</code> about the mages <em>before</em> handing in
+          <strong>Gandor's Robes</strong> (head mage / elder descendant). He sends you to his son with a note.
+        </li>
+        <li>
+          <strong>Prince</strong> (palace roof) — note from the king → <strong>Prince's Necklace</strong> → elder
+          <strong>Druid</strong> on the <strong>Mountain Trail</strong> west of the prince → holy cross reward
+          (likely <strong>Cross of Goodness</strong>; confirm in play).
+        </li>
+      </ul>
+
+      <div class="wiki-callout wiki-callout-warn">
+        Do not be hidden or invisible when giving quest items to NPCs — they may not see you and can keep the item.
+        Ask the king about the mages <strong>before</strong> <code>give robes to king</code>, or the quest can stay
+        incomplete.
+      </div>
+
+      <h3>Who to talk to</h3>
+      <table>
+        <thead>
+          <tr><th>NPC</th><th>Where</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bartender</strong></td>
+            <td>Toril city bar</td>
+            <td><code>bribe bartender</code> (lore); later <code>give token to bartender</code></td>
+          </tr>
+          <tr>
+            <td><strong>Wizard</strong> (lower mage)</td>
+            <td>Underground house, below fireplace trapdoor</td>
+            <td>Kill; loot <strong>Mithril Token</strong></td>
+          </tr>
+          <tr>
+            <td><strong>King</strong></td>
+            <td>King's room (palace; key from bartender)</td>
+            <td><code>ask king about mages</code>, then <code>give robes to king</code> (Gandor's Robes)</td>
+          </tr>
+          <tr>
+            <td><strong>Prince</strong></td>
+            <td>Palace roof (trapdoor from 3rd-floor north hall)</td>
+            <td><code>give note to prince</code></td>
+          </tr>
+          <tr>
+            <td><strong>Druid</strong></td>
+            <td>Mountain Trail (<code>e</code> from prince's roof area)</td>
+            <td><code>give necklace to druid</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Recorded dialogue &amp; walkthrough</h3>
+      <p>
+        Transcript from live play (2026-12). Step-by-step text is spoilered — same policy as
+        <a href="/wiki/quests/notes.html">Quest notes</a>.
+      </p>
+
+      <h4 id="toril-bartender">Bartender</h4>
+      <details class="wiki-spoiler">
+        <summary>Spoiler: bribe bartender — lore and token for palace key</summary>
+        <pre><code>>>> bribe bartender
+The Bartender nods at you as he takes your money.
+The bartender pauses for a moment, as if trying to collect his
+thoughts, and then begins to speak.  'Many years ago a group of
+renegade mages came up here to our quiet little city.  This place
+was wonderful then, the people were friendly, and everything was
+kept in good shape, but these mages had different plans for the city.
+They decided to curse the town, and stop all people from casting any
+spells here.  This has hurt our town, and caused us to be attacked
+many times.  There are rumors that some descendants of these mages
+still  live here, underneath the city.  The king has offered a reward
+to anyone who can bring him the cloak of the elder mage.  To get to the
+king, you must have a key to the house.  If you can show me you are
+up to the challenge, I will give you a key.  Bring me the token from
+the lower mage.  Then I will give you the key to the palace.
+
+  (NOTE: Make sure you 'ask' the king about the mages FIRST before giving
+         him the robes, or the quest is incomplete.)
+
+>>> give token to bartender
+You give Mithril Token to Bartender.
+You have proven your worth to me, here is the key.
+The bartender gives the key to you.
+(The Quest is going well...)</code></pre>
+      </details>
+
+      <h4 id="toril-underground">Underground — house and lower mage</h4>
+      <details class="wiki-spoiler">
+        <summary>Spoiler: cave, house, fireplace, wizard, token</summary>
+        <pre><code>>>> w
+Underground Cave (e).
+
+>>> enter house
+You open the door, and move into the house.
+Inside house (w, out).
+
+>>> w
+Inside house (e).   (west bedroom / workroom)
+
+>>> search fireplace
+You see a small trapdoor, which you go through.
+Inside house (n, u).
+
+>>> n
+Inside house (s).
+There is one Wizard.
+
+(Kill Wizard — tough caster; protection from good, lightning, etc.)
+
+>>> get all from corpses
+You get 1 Mithril Token from corpse of Wizard.
+
+Gandor's Robes are worn by the head / elder mage descendant (needed for the king).
+The lower wizard here drops the token only in this run; robes list as Wizard loot elsewhere
+if the elder is a separate fight under the city.</code></pre>
+      </details>
+
+      <h4 id="toril-king">King</h4>
+      <details class="wiki-spoiler">
+        <summary>Spoiler: ask about mages, give Gandor's Robes</summary>
+        <pre><code>(After the bartender's key — you appear in the king's room.)
+
+>>> ask about mages
+There was a group of renegade mages that came to this city many years ago
+and casted a curse on us.  If you can find the head mage, a direct
+descendant of the mage who cast the spell, I will give you an item that
+will help you to protect yourself against the evil forces.  It is said that
+he wears the robes of the original mage who cast this spell, bring these to
+me, and I will give you the item.
+
+>>> give robes to king
+You give Gandor's Robes to King.
+The King gets a great smile on his face when he sees the robes.
+The king takes a moment to write a note down on some paper, then hands the
+note to you.  'I gave the item you deserve to my son some years ago, if you
+can find him, give him this note and he will give you the item.  I think he
+stays on the top of the palace most of the time.'
+The King hands you the note.</code></pre>
+      </details>
+
+      <h4 id="toril-roof">Palace roof — Prince</h4>
+      <details class="wiki-spoiler">
+        <summary>Spoiler: trapdoor to roof, find prince, give note</summary>
+        <pre><code>(From palace hallways — third floor, north end of a hallway.)
+
+>>> search northern wall
+You see a small trapdoor in the wall.
+
+>>> enter the trapdoor
+You enter the trapdoor, move through some rooms, and appear on the
+roof, at the front of the palace.
+Roof (n).
+
+(Navigate the roof — e.g. n, ne, n, n, nw, then south to Prince.)
+
+>>> give note to prince
+You give Note from King to Prince.
+The Prince takes a moment to read the letter.
+The Prince says 'I am sorry, but I have already given the item you desire
+to an elder druid.  If you take this necklace to him, he will give you the
+item.  I think he lives somewhere on along the way to this city.'
+The prince hands you a necklace.</code></pre>
+      </details>
+
+      <h4 id="toril-druid">Mountain Trail — Druid</h4>
+      <details class="wiki-spoiler">
+        <summary>Spoiler: give Prince's Necklace to druid</summary>
+        <pre><code>>>> e
+Mountain Trail (w).
+There is one Druid.
+
+>>> give necklace to druid
+You give Prince's Necklace to Druid.
+The Druid has a puzzled look on his face, which then turns to a smile.
+'I gave this necklace to the Prince when he was first born.  I remember this
+day very well.  He must want me to give to you the cross I have.  I will do
+this, because I know you must be worthy of it'.
+The Druid reaches into his pocket, and takes out a cross, which he then
+gives to you.</code></pre>
+      </details>
+
+      <h3>Object checklist</h3>
+      <ul>
+        <li><strong>Mithril Token</strong> — lower mage (Wizard under the underground house).</li>
+        <li><strong>Palace key</strong> — from bartender after the token.</li>
+        <li><strong>Gandor's Robes</strong> — head / elder mage descendant (cloak of the curse's author).</li>
+        <li><strong>Note from King</strong> — after robes, if you asked about mages first.</li>
+        <li><strong>Prince's Necklace</strong> — from prince on the roof.</li>
+        <li><strong>Cross</strong> — from druid on Mountain Trail (verify exact item name in inventory).</li>
+      </ul>
+    </main>
+
+    <footer class="wiki-foot">
+      <p><a href="/wiki/">Wiki home</a> · <a href="/wiki/quests/index.html">Quests</a> · <a href="/">Play Powermud</a></p>
+    </footer>
+    <script src="/wiki/wiki.js"></script>
+  </body>
+</html>

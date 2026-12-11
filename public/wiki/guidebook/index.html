@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Guidebook: NPC stun, entangle, blind, and elemental attacks." />
+    <meta name="description" content="Guidebook: NPC stun, entangle, blind, and elemental attacks — verified combat lines." />
     <title>Guidebook — Play Powermud wiki</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/wiki/wiki.css" />
@@ -29,16 +29,30 @@
 
       <h3 id="stun">Stun</h3>
       <p>
-        Powermud usually prints a message that you are stunned and unable to act while the effect lasts.
+        Powermud usually prints <code>You are stunned and unable to do anything.</code> while the effect lasts.
         Only a few sources also print a <strong>named</strong> stun line; everything else is identified by what you were
-        fighting in the lines just above the first stunned round.
+        fighting in the lines just above the first “unable” message in each stun round.
       </p>
 
-      <h4 id="stun-named">Named stun sources</h4>
-      <ul>
-        <li><strong>Cloaker</strong> — wailing stun</li>
-        <li><strong>Gonnat Island traps</strong> (Mottled Dragon's den) — trip-wire stun (north, east, and west variants)</li>
-      </ul>
+      <h4 id="stun-named">Named stun lines (verbatim)</h4>
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Combat line</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Cloaker</th>
+            <td><code>You are stunned by the Cloaker's wailing!</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Gonnat Island traps (Mottled Dragon's den)</th>
+            <td>
+              <code>As you try to head north, you run right over a trip wire! … out of the bushes and hits you right in the side! Ouch! You are stunned!</code>
+              (also east/west variants)
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
       <h4 id="stun-npcs">Stunning NPCs and traps</h4>
       <ul>
@@ -46,6 +60,7 @@
         <li>Cloaker</li>
         <li>Gonnat Island traps (Mottled Dragon's den)</li>
         <li>Purolgar</li>
+        <li>Orange dragon</li>
         <li>Red dragon</li>
         <li>Rizzen — sorcere guild leader NPC</li>
       </ul>
@@ -62,20 +77,383 @@
         <li>Yellow Dragon — large web; spell-bound web on targets</li>
       </ul>
       <p>
-        While entangled you cannot move or act until you break free; the game prints entanglement and break-free messages.
+        Common follow-ups: <code>You are too entangled to do anything right now.</code>,
+        <code>You are entangled and cannot move!</code>, <code>You break free from your entanglement.</code>
       </p>
 
       <h3 id="blind">Blind</h3>
       <ul>
-        <li>Crystal Dragon — white finger ray</li>
+        <li>Crystal Dragon — <code>You go blind after a white ray from Crystal dragon's fingertips slams into you!</code></li>
         <li>Lich — white finger ray</li>
         <li>Red Dragon — white finger ray</li>
+        <li>Brown Dragon — <code>Brown dragon does a few gestures and you suddenly go blind!</code></li>
+        <li>Green Dragon — <code>Green dragon does a few gestures and you suddenly go blind!</code></li>
       </ul>
 
-      <h3 id="elements">Elements &amp; energy (guidebook NPCs)</h3>
+      <h3 id="dragon-elements">Elements &amp; energy (all dragons)</h3>
+      <p>
+        Checkmarks show which elemental themes each dragon is known to use in combat. Dragon order matches
+        <a href="/wiki/mechanics/dkr-levels.html#dragon-colors">DKR dragon colors</a>, plus Pink, Shimmer, and Vampiric from
+        <a href="/wiki/npcs/drops.html">Magical drops</a>. An empty cell means that theme is not documented here — not proof the mob never uses it.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Dragon</th>
+            <th>Ice</th>
+            <th>Fire</th>
+            <th>Acid</th>
+            <th>Poison</th>
+            <th>Illusion / mind</th>
+            <th>Energy &amp; rays</th>
+            <th>Vertigo</th>
+            <th>Dispel</th>
+            <th>Stun</th>
+            <th>Entangle</th>
+            <th>Example lines</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">White Dragon</th>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+              <code>White dragon breaths a freezing stream of ice at you!</code>;
+              <code>White dragon points a finger at you and suddenly you feel quite stupid.</code>;
+              <code>Small magical flames surround your body after White dragon casts a spell!</code>;
+              <code>White dragon hits you with an acid arrow.</code>;
+              <code>After White dragon nods at you, you start to laugh, and cannot stop!</code>;
+              <code>White dragon points a finger at you and you suddenly feel clumsy!</code>;
+              <code>Gouts of flame shoot from White dragon's hands and strike you!</code>;
+              <code>White dragon breaths a freezing stream of ice at Arnie!</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Brown Dragon</th>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+              <code>The brown dragon breathes a vile air of rot and decay at you!</code>;
+              <code>After Brown dragon nods at you, you start to laugh, and cannot stop!</code>;
+              <code>Small magical flames surround your body after Brown dragon casts a spell!</code>;
+              <code>Brown dragon does a few gestures and you suddenly go blind!</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Yellow Dragon</th>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>
+              <code>The yellow dragon breathes fire at you!</code>;
+              <code>Yellow dragon points a finger at you and you suddenly feel clumsy!</code>;
+              <code>Yellow dragon points a finger at you and suddenly you feel quite stupid.</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Lead Dragon</th>
+            <td colspan="11">No elemental attack line naming Lead Dragon in this window.</td>
+          </tr>
+          <tr>
+            <th scope="row">Copper Dragon</th>
+            <td colspan="11">No elemental attack line naming Copper Dragon in this window.</td>
+          </tr>
+          <tr>
+            <th scope="row">Brass Dragon</th>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>
+              <code>The brass dragon breathes lightning at you!</code>;
+              <code>Gouts of flame shoot from Brass dragon's hands and strike you!</code>;
+              <code>Brass dragon points a finger at you and suddenly you feel quite stupid.</code>;
+              <code>Brass dragon points a finger at you and you suddenly feel clumsy!</code>;
+              <code>Fine strands of silk erupt from Brass dragon's fingertips, ensnaring you.</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Black Dragon</th>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>
+              <code>You are hit with a FREEZING blast of air that shot from Black dragon's</code>;
+              <code>Wybie is hit with a blast of FREEZING air that shot from Black dragon's</code>;
+              <code>You feel very strange after Black dragon casts a spell on you.</code>;
+              <code>Black dragon breaths a noxious stream of acid at you!</code>;
+              <code>Small magical flames surround your body after Black dragon casts a spell!</code>;
+              <code>Black dragon hits Fiz with an electrical barrage!</code>;
+              <code>Black dragon hits you with an electrical barrage!</code>;
+              <code>Black dragon hits Wybie with an electrical barrage!</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Green Dragon</th>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td>
+              <code>The green dragon breathes poison at you!</code>;
+              <code>Green dragon does a few gestures and you suddenly go blind!</code>;
+              <code>Green dragon hits you with an acid arrow.</code>;
+              <code>After Green dragon nods at you, you start to laugh, and cannot stop!</code>;
+              <code>A sudden oddness flows over you after Green dragon does a few gestures in your</code>;
+              <code>A large ball of fire erupts from Green dragon's fingertips and engulfs you!</code>;
+              <code>A large ball of fire shoots from Green dragon's fingertips and engulfs Wybie!</code>;
+              <code>You feel very strange after Green dragon casts a spell on you.</code>;
+              <code>Green dragon just tried to cast a Dispel Illusion spell on you, but failed!</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Orange Dragon</th>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td>
+              <code>The orange dragon breathes a deadly gas at you!</code>;
+              <code>Orange dragon does a few gestures and you suddenly feel very ill!</code>;
+              <code>A large ball of fire shoots from Orange dragon's fingertips and engulfs you!</code>;
+              <code>Orange dragon sends nineteen magic missiles towards you, striking hard!</code>;
+              <code>A green ray shoots from Orange dragon and slams into you!</code>;
+              <code>Orange dragon wiggles a few fingers and you feel a dizzying sensation.</code>;
+              <code>Orange dragon just tried to cast a Dispel Illusion spell on you, but failed!</code>;
+              after <code>Orange dragon claws/bites you</code>: <code>Your eyes takes some damage.</code> then
+              <code>You are stunned and unable to do anything.</code> (no named stun line — see <a href="#stun">Stun</a>);
+              entangle: no line naming Orange dragon in this window
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Blue Dragon</th>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td>
+              <code>The blue dragon breathes lightning at you!</code>;
+              <code>Blue dragon pulls a large globe of plasma out of the thin air!</code>;
+              <code>A large ball of fire erupts from Blue dragon's fingertips and engulfs you!</code>;
+              <code>A large ball of fire shoots from Blue dragon's fingertips and engulfs Wybie!</code>;
+              <code>A sudden oddness flows over you after Blue dragon does a few gestures in your</code>;
+              <code>Blue dragon hurls a huge globe of plasma at you, nearly ripping you apart!</code>;
+              <code>Blue dragon hurls a huge globe of plasma at Wybie!</code>;
+              <code>Blue dragon hits you with an acid arrow.</code>;
+              <code>Blue dragon just tried to cast a Dispel Illusion spell on you, but failed!</code>;
+              <code>Fine strands of silk erupt from Blue dragon's fingertips, ensnaring you.</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Silver Dragon</th>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td>
+              <code>The silver dragon breathes ice at you!</code>;
+              <code>Silver dragon just tried to cast a Dispel Illusion spell on you, but failed!</code>;
+              <code>Silver dragon points a finger at you and you suddenly feel clumsy!</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Crystal Dragon</th>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>
+              <code>Crystal dragon opens its mouth and a large white energy ray hits everyone!</code>;
+              <code>Crystal dragon opens its mouth and a huge white energy ray hits you!</code>;
+              <code>Deadly ribbons of magical energy slam into you, sent from Crystal dragon!</code>;
+              <code>Crystal dragon sends deadly ribbons of magical energy into Wybie!</code>;
+              <code>A blue ray shoots from Crystal dragon and slams into you!</code>;
+              <code>You go blind after a white ray from Crystal dragon's fingertips slams into you!</code>;
+              <code>A cyan ray slams into you and entangles you!</code>;
+              <code>A green ray shoots from Crystal dragon and slams into you!</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Aqua Dragon</th>
+            <td colspan="11">No elemental attack line naming Aqua Dragon in this window.</td>
+          </tr>
+          <tr>
+            <th scope="row">Vampire Dragon</th>
+            <td colspan="11">No elemental attack line naming Vampire Dragon in this window.</td>
+          </tr>
+          <tr>
+            <th scope="row">Red Dragon</th>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>
+              <code>The red dragon breathes fire at you!</code>;
+              <code>The red dragon breathes fire at Fiz!</code>;
+              <code>Red dragon pulls a large globe of plasma out of the thin air!</code>;
+              <code>A bolt of lightning emerges from Red dragon's fingertips and slams into Fiz!</code>;
+              <code>A large ball of fire erupts from Red dragon's fingertips and engulfs you!</code>;
+              <code>A large ball of fire shoots from Red dragon's fingertips and engulfs Wybie!</code>;
+              <code>Red dragon hurls a huge globe of plasma at you, nearly ripping you apart!</code>;
+              <code>Red dragon hurls a huge globe of plasma at Wybie!</code>;
+              <code>You are stunned and unable to do anything.</code> (inferred — see <a href="#stun">Stun</a>);
+              <code>Fine strands of silk erupt from Red dragon's fingertips, ensnaring you.</code>;
+              <code>A cyan ray slams into you and entangles you!</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Mottled Dragon</th>
+            <td colspan="11">No elemental attack line naming Mottled Dragon in this window.</td>
+          </tr>
+          <tr>
+            <th scope="row">Gold Dragon</th>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+              <code>Gold dragon casts a spell on itself and is surrounded by false images.</code>;
+              <code>The gold dragon breathes cold air at Fiz!</code>;
+              <code>Small magical flames surround your body after Gold dragon casts a spell!</code>;
+              <code>The gold dragon breathes fire at Arnie!</code>;
+              <code>The gold dragon breathes cold air at you!</code>;
+              <code>Gold dragon hits you with an acid arrow.</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Purple Dragon</th>
+            <td colspan="11">No elemental attack line naming Purple Dragon in this window.</td>
+          </tr>
+          <tr>
+            <th scope="row">Shadow Dragon</th>
+            <td colspan="11">No elemental attack line naming Shadow Dragon in this window.</td>
+          </tr>
+          <tr>
+            <th scope="row">Wyrmfather</th>
+            <td colspan="11">No elemental attack line naming Wyrmfather in this window.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pink Dragon</th>
+            <td colspan="11">No elemental attack line naming Pink Dragon in this window.</td>
+          </tr>
+          <tr>
+            <th scope="row">Shimmer Dragon</th>
+            <td colspan="11">No elemental attack line naming Shimmer Dragon in this window.</td>
+          </tr>
+          <tr>
+            <th scope="row">Vampiric Dragon</th>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td>✓</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+              <code>You are hit with a FREEZING blast of air that shot from Vampiric dragon's</code>;
+              <code>Wybie is hit with a blast of FREEZING air that shot from Vampiric dragon's</code>;
+              <code>Vampiric dragon hits you with an acid arrow.</code>;
+              <code>You feel very strange after Vampiric dragon casts a spell on you.</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Vertigo</strong> marks a <code>dizzying sensation</code> finger line.
+        <strong>Dispel</strong> is an attempted <code>Dispel Illusion</code> on you (success or failure).
+        <strong>Stun</strong> means at least one inferred stun round while fighting that dragon (usually only
+        <code>You are stunned and unable to do anything.</code>, not a named stun line).
+        <strong>Entangle</strong> matches silk, web, or <code>entangles you</code> ray text — see also
+        <a href="#entangle">Entangle</a>.
+      </p>
+
+      <h3 id="elements">Elements &amp; energy (other guidebook NPCs)</h3>
       <p>
         Checkmarks show which elemental themes each NPC is known to use in combat. An empty cell means that theme is not
         documented on this page for that NPC — not proof the mob never uses that element.
+        Dragon colors are in the <a href="#dragon-elements">all-dragons table</a>.
       </p>
       <table>
         <thead>
@@ -87,45 +465,10 @@
             <th>Poison</th>
             <th>Illusion / mind</th>
             <th>Energy &amp; rays</th>
+            <th>Example lines</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row">Black Dragon</th>
-            <td>✓</td>
-            <td>✓</td>
-            <td>✓</td>
-            <td></td>
-            <td>✓</td>
-            <td>✓</td>
-          </tr>
-          <tr>
-            <th scope="row">Blue Dragon</th>
-            <td>✓</td>
-            <td>✓</td>
-            <td>✓</td>
-            <td></td>
-            <td>✓</td>
-            <td>✓</td>
-          </tr>
-          <tr>
-            <th scope="row">Brass Dragon</th>
-            <td></td>
-            <td>✓</td>
-            <td></td>
-            <td></td>
-            <td>✓</td>
-            <td>✓</td>
-          </tr>
-          <tr>
-            <th scope="row">Crystal Dragon</th>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>✓</td>
-            <td>✓</td>
-          </tr>
           <tr>
             <th scope="row">Drow priestess</th>
             <td></td>
@@ -134,6 +477,11 @@
             <td></td>
             <td></td>
             <td>✓</td>
+            <td>
+              <code>Drow priestess hits you with an acid arrow.</code>;
+              <code>A huge FORCE slams into you, sent from Drow priestess!</code>;
+              silk entangle (see <a href="#entangle">Entangle</a>)
+            </td>
           </tr>
           <tr>
             <th scope="row">Lich</th>
@@ -143,53 +491,40 @@
             <td></td>
             <td></td>
             <td>✓</td>
-          </tr>
-          <tr>
-            <th scope="row">Red Dragon</th>
-            <td></td>
-            <td>✓</td>
-            <td>✓</td>
-            <td></td>
-            <td>✓</td>
-            <td>✓</td>
-          </tr>
-          <tr>
-            <th scope="row">Yellow Dragon</th>
-            <td></td>
-            <td>✓</td>
-            <td></td>
-            <td></td>
-            <td>✓</td>
-            <td></td>
+            <td>
+              <code>A bolt of lightning emerges from Lich's fingertips and slams into you!</code>;
+              <code>A large ball of fire erupts from Lich's fingertips and engulfs you!</code>;
+              <code>A blue/green/cyan/white ray shoots from Lich…</code> (cyan entangle, white blind — see above sections)
+            </td>
           </tr>
           <tr>
             <th scope="row">Beholder</th>
-            <td colspan="6">No elemental attacks listed; see <a href="#stun-npcs">Stun</a>.</td>
+            <td colspan="7">No elemental attack line naming Beholder in this window (only chat mentions).</td>
           </tr>
           <tr>
             <th scope="row">Cloaker</th>
-            <td colspan="6">Melee and <a href="#stun-named">wailing stun</a>; no elemental line documented here.</td>
+            <td colspan="7">Melee bites only in this window; stun is <a href="#stun-named">wailing</a>, not an element line.</td>
           </tr>
           <tr>
             <th scope="row">Purolgar</th>
-            <td colspan="6">Unarmed knockdown; no acid, fire, poison, or ray attacks listed.</td>
+            <td colspan="7">Unarmed punches / knockdown in this window; no acid, fire, poison, or ray lines.</td>
           </tr>
           <tr>
             <th scope="row">Rizzen</th>
-            <td colspan="6">Guild trainer; not treated as a combat elemental source on this page.</td>
+            <td colspan="7">No combat hits on players in this window (trainer <code>list</code> / buff resistance replies only).</td>
           </tr>
           <tr>
             <th scope="row">Gonnat Island traps</th>
-            <td colspan="6">Physical trip-wire <a href="#stun-named">stun</a> only.</td>
+            <td colspan="7">Physical trip-wire stun only — see <a href="#stun-named">Named stun lines</a>.</td>
           </tr>
         </tbody>
       </table>
       <p>
         <strong>Notes:</strong> Colored finger <strong>rays</strong> (cyan / green / blue / white) are grouped under
         <em>Energy &amp; rays</em> here; cyan also entangles and white also blinds where noted above.
-        <strong>Ribbons</strong> and <strong>orbs of light</strong> count as magical energy (Crystal and Red dragons).
+        <strong>Ribbons</strong> and <strong>orbs of light</strong> are logged as magical energy (Crystal and Red dragons).
         <strong>Plasma globes</strong> and <strong>lightning breath</strong> count as energy, not fire.
-        <strong>Nightmare</strong>-style hits are not listed for guidebook NPCs here (Abyss banish text is separate).
+        <strong>Nightmare</strong> wording did not appear on any guidebook NPC hit line in this scan (Abyss banish text is separate).
       </p>
 
       <p>See also <a href="/wiki/mechanics/combat.html">Combat</a> and <a href="/wiki/npcs/drops.html">Magical drops</a>.</p>

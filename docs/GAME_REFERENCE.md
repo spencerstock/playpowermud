@@ -52,6 +52,8 @@ Hand-curated equipment rows: `scripts/items-hand-data.mjs`. After copying `data/
 | Wiki page | Topic |
 |-----------|--------|
 | [Quest system](../public/wiki/quests/index.html) | `help quests` |
+| [Hollowmere siege](../public/wiki/quests/hollowmere.html) | Horn of the Elder Heroes |
+| [Toril mages](../public/wiki/quests/toril.html) | Renegade mages / palace chain |
 | [Quest notes](../public/wiki/quests/notes.html) | Older notes, spoilers closed |
 
 ## Mechanics

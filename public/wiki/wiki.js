@@ -64,6 +64,7 @@ const WIKI_NAV_SECTIONS = [
     links: [
       ["Quest system", "/wiki/quests/index.html"],
       ["Hollowmere siege", "/wiki/quests/hollowmere.html"],
+      ["Toril mages", "/wiki/quests/toril.html"],
       ["Quest notes", "/wiki/quests/notes.html"],
     ],
   },
