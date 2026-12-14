@@ -243,11 +243,6 @@ function displayNpcName(canon) {
 }
 
 function dragonGuidebookRows() {
-  const esc = (s) =>
-    s
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
   const lines = [];
   for (const npc of DRAGON_NAMES) {
     const data = report[npc];
@@ -259,13 +254,8 @@ function dragonGuidebookRows() {
       continue;
     }
     const cells = ELEMENT_COLS.map((id) => (data.elements[id] ? "<td>✓</td>" : "<td></td>")).join("\n            ");
-    const examples = data.sampleLines
-      .filter(({ text }) => !isNoiseLine(text))
-      .slice(0, 8)
-      .map(({ text }) => `<code>${esc(text)}</code>`)
-      .join(";\n              ");
     lines.push(
-      `          <tr>\n            <th scope="row">${label}</th>\n            ${cells}\n            <td>\n              ${examples}\n            </td>\n          </tr>`,
+      `          <tr>\n            <th scope="row">${label}</th>\n            ${cells}\n          </tr>`,
     );
   }
   return lines.join("\n");
