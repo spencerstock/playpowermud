@@ -231,10 +231,7 @@ export function witnessDroppedBy(witnessMap, key) {
 }
 
 /** @param {string} title @param {string} description */
-function wikiShell(title, description, mainHtml, statsUpdated, footLinks) {
-  const footExtra = statsUpdated
-    ? `\n      <p class="wiki-foot-note">Hub stats merged: ${escapeHtml(statsUpdated)}.</p>`
-    : "";
+function wikiShell(title, description, mainHtml, footLinks) {
   return `<!DOCTYPE html>
 <html lang="en" class="wiki-root">
   <head>
@@ -262,7 +259,7 @@ ${mainHtml}
     </main>
 
     <footer class="wiki-foot">
-      <p><a href="/wiki/">Wiki home</a> · ${footLinks} · <a href="/">Play Powermud</a></p>${footExtra}
+      <p><a href="/wiki/">Wiki home</a> · ${footLinks} · <a href="/">Play Powermud</a></p>
     </footer>
     <script src="/wiki/wiki.js"></script>
   </body>
@@ -557,12 +554,6 @@ export function buildPages(normalHand, magicHand, knowledge, values, witnessDrop
   const withDropColumn = withStats || witnessDrops.size > 0;
   const magicCols = { withStats, withDropColumn };
 
-  let statsUpdated = "";
-  if (knowledge?.updatedAt || values?.updatedAt) {
-    const dates = [knowledge?.updatedAt, values?.updatedAt].filter(Boolean).sort();
-    statsUpdated = dates[dates.length - 1] ?? "";
-  }
-
   const normalHead = withStats
     ? "<thead><tr><th>Item</th><th>Judge</th><th>Where</th><th>Sell</th><th>Dropped by</th></tr></thead>"
     : "<thead><tr><th>Item</th><th>Judge</th><th>Where</th></tr></thead>";
@@ -574,11 +565,7 @@ export function buildPages(normalHand, magicHand, knowledge, values, witnessDrop
       : "<thead><tr><th>Slot</th><th>Name</th><th>Plus</th><th>Effects</th><th>Judge</th></tr></thead>";
 
   let normalBody = `<h2>Normal equipment</h2>
-      <p class="wiki-lede">Mundane weapons and armor, with judge verdicts and where each one was seen. The original list was unfinished. Areas it names: Threshold, Cerene, Kobold Village, Kal-Thax, Sheep Ledge, Dwarven Mines, Lowhill, Cutland's Pass, Mining Tunnel, Orc Camp, Deep Forest, Threshold Swamps, Cannibal Village, Reptiloid Village, Nymph Forest, Bandit Camp, Goblin Tunnels, Dulaj Road, Fire Grotto, Elinost (outside the gate), Zeraf Pit.${
-        withStats
-          ? " Sell and drop-source columns refresh when hub stats are copied into <code>data/stats/</code> and the site is rebuilt."
-          : ""
-      }</p>\n`;
+      <p class="wiki-lede">Mundane weapons and armor with judge verdicts and where to find them. Areas covered include Threshold, Cerene, Kobold Village, Kal-Thax, Sheep Ledge, Dwarven Mines, Lowhill, Cutland's Pass, Mining Tunnel, Orc Camp, Deep Forest, Threshold Swamps, Cannibal Village, Reptiloid Village, Nymph Forest, Bandit Camp, Goblin Tunnels, Dulaj Road, Fire Grotto, Elinost (outside the gate), and Zeraf Pit.</p>\n`;
 
   for (const sec of normalSections) {
     if (!sec.rows.length) continue;
@@ -591,11 +578,7 @@ export function buildPages(normalHand, magicHand, knowledge, values, witnessDrop
 
   const magicCount = magicSections.reduce((n, s) => n + s.rows.length, 0);
   let magicBody = `<h2>Magic items</h2>
-      <p class="wiki-lede">A player catalog of magic items that were in the game when the list was kept. ${magicCount} entries in one table; slot codes are the list's own abbreviations. If an item is missing, that only means it was not on this list. The <strong>Dropped by</strong> column merges hub kill data with witnessed drops from <a href="/wiki/npcs/drops.html">Magical drops</a>.${
-        withStats
-          ? " Judge and sell refresh when hub stats are copied into <code>data/stats/</code> and the site is rebuilt."
-          : ""
-      }</p>
+      <p class="wiki-lede">${magicCount} magic items in one table. Slot codes are the wiki's abbreviations. The <strong>Dropped by</strong> column lists NPCs from <a href="/wiki/npcs/drops.html">Magical drops</a> and item knowledge stats where available.</p>
       <p>Plus is magical power. See <a href="/wiki/items/index.html">how plus adds up</a>.</p>\n\n`;
 
   magicBody += `      <table>\n        ${magicHead}\n        <tbody>\n`;
@@ -608,20 +591,18 @@ export function buildPages(normalHand, magicHand, knowledge, values, witnessDrop
 
   const normalHtml = wikiShell(
     "Normal equipment",
-    "Mundane Powermud gear, quality, and where it was seen.",
+    "Mundane Powermud gear, judge verdicts, and locations.",
     normalBody,
-    withStats ? statsUpdated : "",
     '<a href="/wiki/items/index.html">Items</a>',
   );
   const magicHtml = wikiShell(
     "Magic items",
-    "Player catalog of Powermud magic items with slot, plus, and effects.",
+    "Powermud magic items with slot, plus, and effects.",
     magicBody,
-    withStats ? statsUpdated : "",
     '<a href="/wiki/items/index.html">Items</a>',
   );
 
-  return { normalHtml, magicHtml, withStats, statsUpdated };
+  return { normalHtml, magicHtml, withStats };
 }
 
 /** @param {string | null | undefined} text */
