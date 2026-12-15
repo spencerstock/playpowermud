@@ -249,7 +249,7 @@ function dragonGuidebookRows() {
     const label = displayNpcName(npc);
     if (!data) {
       lines.push(
-        `          <tr>\n            <th scope="row">${label}</th>\n            <td colspan="7">No elemental attack line naming ${label} in this window.</td>\n          </tr>`,
+        `          <tr>\n            <th scope="row">${label}</th>\n            <td></td>\n            <td></td>\n            <td></td>\n            <td></td>\n            <td></td>\n            <td></td>\n            <td></td>\n          </tr>`,
       );
       continue;
     }

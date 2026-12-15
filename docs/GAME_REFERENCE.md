@@ -39,13 +39,13 @@ The public wiki is the reference. Personal character sheets, client config, prox
 | [Magic items](../public/wiki/items/magic-items.html) | Slot, plus, effects, hub judge/sell/drop columns |
 | [Crafting components](../public/wiki/items/components.html) | Component pairs |
 
-Hand-curated equipment rows: `scripts/items-hand-data.mjs`. After copying `data/stats/world-knowledge.json` and `item-values.json` from mudwithme (see repo README), run `yarn build:wiki` to refresh judge, sell, and drop columns.
+Hand-curated equipment rows: `scripts/items-hand-data.mjs`. Vendored `data/stats/world-knowledge.json` and `item-values.json` feed judge, sell, and drop columns when you run `yarn build:wiki`.
 
 ## NPCs and drops
 
 | Wiki page | Topic |
 |-----------|--------|
-| [Magical drops](../public/wiki/npcs/drops.html) | Witnessed magic drops |
+| [Magical drops](../public/wiki/npcs/drops.html) | Magic drops by NPC |
 
 ## Quests
 
