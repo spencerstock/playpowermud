@@ -54,10 +54,39 @@ export class TelnetLineEditor {
     return this.text;
   }
 
-  insertChar(ch: string): void {
-    if (ch.length !== 1 || ch < " ") return;
+  /**
+   * Insert one character. Printable characters always; `\n` when `allowNewline` is true
+   * (multi-line command buffer).
+   */
+  insertChar(ch: string, allowNewline = false): void {
+    if (ch.length !== 1) return;
+    if (ch < " " && !(allowNewline && ch === "\n")) return;
     this.text = this.text.slice(0, this.cursor) + ch + this.text.slice(this.cursor);
     this.cursor += 1;
+  }
+
+  /** Move the caret up/down within a multi-line buffer. Returns false at the edge. */
+  moveCaretLine(delta: -1 | 1): boolean {
+    if (!this.text.includes("\n")) return false;
+    const lines = this.text.split("\n");
+    let offset = 0;
+    let row = 0;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i]!;
+      const end = offset + line.length;
+      if (this.cursor <= end || i === lines.length - 1) {
+        row = i;
+        const col = Math.min(this.cursor - offset, line.length);
+        const nextRow = row + delta;
+        if (nextRow < 0 || nextRow >= lines.length) return false;
+        let nextOffset = 0;
+        for (let j = 0; j < nextRow; j++) nextOffset += lines[j]!.length + 1;
+        this.cursor = nextOffset + Math.min(col, lines[nextRow]!.length);
+        return true;
+      }
+      offset = end + 1;
+    }
+    return false;
   }
 
   backspace(): void {

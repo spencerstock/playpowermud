@@ -9,8 +9,18 @@ export class RelayClient {
   private readonly port: MessagePort;
   private listeners: {
     [K in keyof ConnectionEvents]: Set<ConnectionEvents[K]>;
-  } = { status: new Set(), data: new Set(), echo: new Set(), sent: new Set() };
+  } = {
+    status: new Set(),
+    data: new Set(),
+    echo: new Set(),
+    sent: new Set(),
+    gmcp: new Set(),
+    telnetOffer: new Set(),
+  };
   private _status: RelayStatus = "idle";
+  private _gmcpEnabled = false;
+  private _gmcpWasOffered = false;
+  private _nawsWasOffered = false;
 
   constructor(private readonly url: string) {
     const worker = new SharedWorker(RELAY_SHARED_WORKER_URL, {
@@ -22,6 +32,22 @@ export class RelayClient {
     this.port.onmessage = (ev: MessageEvent<RelayWorkerOut>) => this.onWorkerMessage(ev.data);
     this.port.postMessage({ type: "attach" } satisfies RelayWorkerIn);
     window.addEventListener("pagehide", this.onPageHide);
+  }
+
+  get gmcpEnabled(): boolean {
+    return this._gmcpEnabled;
+  }
+
+  get gmcpWasOffered(): boolean {
+    return this._gmcpWasOffered;
+  }
+
+  get nawsWasOffered(): boolean {
+    return this._nawsWasOffered;
+  }
+
+  setWindowSize(width: number, height: number): void {
+    this.port.postMessage({ type: "naws", width, height } satisfies RelayWorkerIn);
   }
 
   private onPageHide = (): void => {
@@ -65,6 +91,21 @@ export class RelayClient {
         break;
       case "sent":
         this.emit("sent", msg.line);
+        break;
+      case "gmcp":
+        this._gmcpEnabled = true;
+        this._gmcpWasOffered = true;
+        this.emit("gmcp", { package: msg.package, data: msg.data });
+        break;
+      case "telnetOffer":
+        if (msg.gmcp) this._gmcpWasOffered = true;
+        if (msg.naws) this._nawsWasOffered = true;
+        this.emit("telnetOffer", { gmcp: msg.gmcp, naws: msg.naws });
+        break;
+      case "telnetCaps":
+        this._gmcpEnabled = msg.gmcpEnabled;
+        this._gmcpWasOffered = msg.gmcpWasOffered;
+        this._nawsWasOffered = msg.nawsWasOffered;
         break;
       default:
         break;

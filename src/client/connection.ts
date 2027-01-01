@@ -1,9 +1,12 @@
-import { encodeLine, TelnetFilter } from "./telnet.js";
+import { encodeLine, TelnetFilter, type GmcpMessage } from "./telnet.js";
 
 /**
  * Browser side of the MUD socket: one WebSocket = one session. Binary frames carry raw MUD
  * bytes both ways. Our legacy TCP relay (`/api/ws`) also sends text frames of status JSON
  * (`{ type: "status", state, reason? }`). Powermud's own WebSocket does not.
+ *
+ * Telnet negotiation is opportunistic: if the server offers GMCP or NAWS we answer;
+ * otherwise the client stays on text parsing. Replies are never required for PowerMUD.
  */
 
 /** Production Powermud. Port 2000 is prod; port 2001 is their dev instance. */
@@ -19,6 +22,10 @@ export type ConnectionEvents = {
   echo: (serverEchoes: boolean) => void;
   /** A line actually written to the MUD (mapper + prompt accounting). */
   sent: (line: string) => void;
+  /** GMCP package from the server (only if negotiated). */
+  gmcp: (msg: GmcpMessage) => void;
+  /** Telnet option offer observed (for status / diagnostics). */
+  telnetOffer: (offer: { gmcp?: boolean; naws?: boolean }) => void;
 };
 
 type Listeners = { [K in keyof ConnectionEvents]: Set<ConnectionEvents[K]> };
@@ -66,12 +73,38 @@ export function isDirectMudWebSocket(url: string): boolean {
 
 export class MudConnection {
   private ws: WebSocket | null = null;
-  private telnet = new TelnetFilter();
+  private telnet: TelnetFilter;
   private decoder = new TextDecoder("utf-8");
-  private listeners: Listeners = { status: new Set(), data: new Set(), echo: new Set(), sent: new Set() };
+  private listeners: Listeners = {
+    status: new Set(),
+    data: new Set(),
+    echo: new Set(),
+    sent: new Set(),
+    gmcp: new Set(),
+    telnetOffer: new Set(),
+  };
   private _status: RelayStatus = "idle";
+  private pendingNaws: { width: number; height: number } | null = null;
 
-  constructor(private readonly url: string) {}
+  constructor(private readonly url: string) {
+    this.telnet = this.makeTelnet();
+  }
+
+  private makeTelnet(): TelnetFilter {
+    return new TelnetFilter({
+      write: (bytes) => this.sendRaw(bytes),
+      policy: {
+        negotiate: true,
+        gmcp: {
+          client: "playpowermud",
+          version: "0.1.0",
+          supports: ["Core 1", "Char 1", "Room 1", "Char.Vitals 1"],
+        },
+        naws: this.pendingNaws ?? { width: 80, height: 24 },
+        ttype: "PLAYPOWERMUD",
+      },
+    });
+  }
 
   get status(): RelayStatus {
     return this._status;
@@ -79,6 +112,18 @@ export class MudConnection {
 
   get connected(): boolean {
     return this._status === "connected";
+  }
+
+  get gmcpEnabled(): boolean {
+    return this.telnet.gmcpEnabled;
+  }
+
+  get gmcpWasOffered(): boolean {
+    return this.telnet.gmcpWasOffered;
+  }
+
+  get nawsWasOffered(): boolean {
+    return this.telnet.nawsWasOffered;
   }
 
   on<K extends keyof ConnectionEvents>(event: K, fn: ConnectionEvents[K]): () => void {
@@ -96,9 +141,15 @@ export class MudConnection {
     this.emit("status", status, reason);
   }
 
+  /** Keep NAWS in sync with the terminal; sent when the server requests it (or again on resize). */
+  setWindowSize(width: number, height: number): void {
+    this.pendingNaws = { width, height };
+    this.telnet.setNaws(width, height);
+  }
+
   connect(): void {
     this.close();
-    this.telnet.reset();
+    this.telnet = this.makeTelnet();
     this.decoder = new TextDecoder("utf-8");
     this.setStatus("connecting");
     const ws = new WebSocket(this.url);
@@ -117,6 +168,12 @@ export class MudConnection {
       if (this._status === "connecting") this.setStatus("connected");
       const chunk = this.telnet.feed(new Uint8Array(ev.data as ArrayBuffer));
       if (chunk.serverEcho !== undefined) this.emit("echo", chunk.serverEcho);
+      if (chunk.gmcpOffered || chunk.nawsOffered) {
+        this.emit("telnetOffer", { gmcp: chunk.gmcpOffered, naws: chunk.nawsOffered });
+      }
+      if (chunk.gmcp) {
+        for (const msg of chunk.gmcp) this.emit("gmcp", msg);
+      }
       const text = this.decoder.decode(chunk.data, { stream: true });
       if (text) this.emit("data", text);
     });
@@ -129,6 +186,12 @@ export class MudConnection {
     ws.addEventListener("error", () => {
       // `close` follows with the details.
     });
+  }
+
+  private sendRaw(bytes: Uint8Array): void {
+    const ws = this.ws;
+    if (!ws || ws.readyState !== WebSocket.OPEN) return;
+    ws.send(bytes);
   }
 
   private onControl(raw: string): void {

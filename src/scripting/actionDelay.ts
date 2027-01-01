@@ -47,6 +47,8 @@ export type ActionDelayIo = {
   sleep?: (ms: number) => Promise<void>;
   /** When this returns false after a wait, the rest of the action is dropped. */
   connected?: () => boolean;
+  /** When this returns false (e.g. `/stop` bumped a generation), drop the rest. */
+  shouldContinue?: () => boolean;
   onError?: (err: unknown) => void;
   /**
    * Local command (`/to`, `/wp`, `/alias`, …). True consumes it: queued MUD lines flush first,
@@ -55,6 +57,12 @@ export type ActionDelayIo = {
   takes?: (command: string) => boolean;
   run?: (command: string) => Promise<void> | void;
 };
+
+function stillRunning(io: ActionDelayIo): boolean {
+  if (io.shouldContinue && !io.shouldContinue()) return false;
+  if (io.connected && !io.connected()) return false;
+  return true;
+}
 
 /**
  * Send `commands` in order. `@delay N` pauses N seconds and is not written to the MUD.
@@ -76,7 +84,7 @@ export async function runActionSteps(commands: string[], io: ActionDelayIo): Pro
 
   const flush = (): boolean => {
     if (!batch.length) return true;
-    if (io.connected && !io.connected()) {
+    if (!stillRunning(io)) {
       batch = [];
       return false;
     }
@@ -88,16 +96,20 @@ export async function runActionSteps(commands: string[], io: ActionDelayIo): Pro
 
   try {
     for (const part of flat) {
+      if (!stillRunning(io)) {
+        batch = [];
+        return;
+      }
       const delay = parseDelayCommand(part);
       if (delay) {
         if (!flush()) return;
         if (delay.ms > 0) await sleep(delay.ms);
-        if (io.connected && !io.connected()) return;
+        if (!stillRunning(io)) return;
         continue;
       }
       if (io.takes?.(part)) {
         if (!flush()) return;
-        if (io.connected && !io.connected()) return;
+        if (!stillRunning(io)) return;
         await io.run?.(part);
         continue;
       }

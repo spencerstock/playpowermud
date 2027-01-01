@@ -26,6 +26,8 @@ test("mergeAutocompleteNames prefers slash commands on bare /", () => {
     "/aliases",
     "/hotkey",
     "/repeat",
+    "/stop",
+    "/timer",
     "/to",
     "/unalias",
     "/unhotkey",

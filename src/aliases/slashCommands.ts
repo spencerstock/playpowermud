@@ -10,6 +10,8 @@ export const CLIENT_SLASH_COMMANDS = [
   "/wp",
   "/to",
   "/repeat",
+  "/stop",
+  "/timer",
 ] as const;
 
 export type ClientSlashCommand = (typeof CLIENT_SLASH_COMMANDS)[number];
@@ -38,7 +40,7 @@ export function filterSlashCommands(
  */
 export function isSlashCommandArgsEntry(text: string): boolean {
   const t = text.trimStart();
-  return /^\/(?:alias|unalias|aliases|hotkey|unhotkey|when|unwhen|wp|to|repeat)\s/i.test(t);
+  return /^\/(?:alias|unalias|aliases|hotkey|unhotkey|when|unwhen|wp|to|repeat|timer)\s/i.test(t);
 }
 
 /** `/aliases` (optionally with a filter word) lists the alias table. */

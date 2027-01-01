@@ -1,8 +1,19 @@
 import { parseSlashAliasesLine } from "../aliases/slashCommands.js";
+import { isSlashStopLine } from "../aliases/slashStop.js";
 import { runActionSteps } from "../scripting/actionDelay.js";
 import { AliasStore } from "../client/aliases.js";
 import { HotkeyRulesStore } from "../client/hotkeyRules.js";
 import { WhenRulesStore } from "../client/whenRules.js";
+import {
+  createReconnectController,
+  clearReconnectTimer,
+  nextReconnectDelayMs,
+  resetReconnectBackoff,
+  shouldPauseReconnectAfterCommands,
+} from "../client/reconnectPolicy.js";
+import { isSlashTimerManageLine } from "../client/customTimers.js";
+import { commandBufferLines } from "./commandBuffer.js";
+import { mountHudInputQol } from "./hudInputQol.js";
 import {
   buildClientConfig,
   buildMapFile,
@@ -94,7 +105,7 @@ const mapExportBtn = byId<HTMLButtonElement>("map-export");
 const mapImportBtn = byId<HTMLButtonElement>("map-import-btn");
 const mapImportInput = byId<HTMLInputElement>("map-import");
 const form = byId<HTMLFormElement>("form");
-const input = byId<HTMLInputElement>("input");
+const input = byId<HTMLTextAreaElement>("input");
 const aliasAcEl = byId("alias-ac");
 const wireHintEl = byId("wire-hint");
 const mapPanelMount = byId("map-panel-mount");
@@ -105,12 +116,30 @@ const aliasMenuOpenBtn = byId<HTMLButtonElement>("alias-menu-open");
 const whenMenuOpenBtn = byId<HTMLButtonElement>("when-menu-open");
 const hotkeyMenuOpenBtn = byId<HTMLButtonElement>("hotkey-menu-open");
 const resendOnEnterChk = byId<HTMLInputElement>("resend-on-enter");
+const whenEnabledChk = byId<HTMLInputElement>("when-enabled");
+const autoReconnectChk = byId<HTMLInputElement>("auto-reconnect");
+const wakeLockChk = byId<HTMLInputElement>("wake-lock");
+const fontSizeRange = byId<HTMLInputElement>("font-size");
+const mobileFontFitChk = byId<HTMLInputElement>("mobile-font-fit");
+const minFontSizeRange = byId<HTMLInputElement>("min-font-size");
+const highContrastChk = byId<HTMLInputElement>("high-contrast");
+const screenReaderChk = byId<HTMLInputElement>("screen-reader");
+const stopBtn = byId<HTMLButtonElement>("stop-btn");
+const srLiveEl = document.getElementById("sr-live");
+const combatHudMobileEl = document.getElementById("combat-hud-mobile");
+const timersEl = document.getElementById("custom-timers");
+const exitPadMount = document.getElementById("mobile-exit-pad");
 
 const mudTerm = createMudTerminal(logEl, 10_000);
 const aliases = new AliasStore();
 const whenRules = new WhenRulesStore();
 const hotkeyRules = new HotkeyRulesStore();
 const connection = createMudConnection(defaultMudWebSocketUrl(location, __MUD_WS_URL__));
+const reconnect = createReconnectController();
+/** Bumped by `/stop` / Stop button to cancel in-flight `@delay` chains and queued sends. */
+let actionGeneration = 0;
+let mobileMultilineMode = false;
+let qol: ReturnType<typeof mountHudInputQol> | null = null;
 
 const META_ANSI = "\x1b[90m";
 const ECHO_ANSI = "\x1b[33m";
@@ -134,7 +163,7 @@ function applySkin(skin: string, persist = true): void {
   const next: AnsiSkin = skin === "light" ? "light" : "dark";
   document.documentElement.dataset.skin = next;
   setAnsiSkin(next);
-  mudTerm.applyTheme(next);
+  mudTerm.applyTheme(next, qol?.settings.highContrast === true);
   if (persist) localStorage.setItem(SKIN_LS, next);
   skinCycleBtn.textContent = next === "dark" ? "Skin: Dark" : "Skin: Light";
 }
@@ -160,6 +189,70 @@ function applyResendOnEnter(on: boolean, announce = false): void {
 syncResendOnEnterUi();
 resendOnEnterChk.addEventListener("change", () => {
   applyResendOnEnter(resendOnEnterChk.checked, true);
+});
+
+function syncWhenEnabledUi(): void {
+  whenEnabledChk.checked = whenRules.isEnabled();
+}
+
+whenEnabledChk.addEventListener("change", () => {
+  whenRules.setEnabled(whenEnabledChk.checked);
+  meta(`/when rules: ${whenEnabledChk.checked ? "on" : "off"}`);
+});
+syncWhenEnabledUi();
+
+function stopPendingActions(announce = true): void {
+  actionGeneration += 1;
+  stopBtn.hidden = true;
+  if (announce) meta("Stopped delayed aliases and queued sends.");
+}
+
+stopBtn.addEventListener("click", () => stopPendingActions(true));
+document.getElementById("mobile-stop")?.addEventListener("click", () => stopPendingActions(true));
+
+function syncDisplaySettingsUi(): void {
+  if (!qol) return;
+  const s = qol.settings;
+  fontSizeRange.value = String(s.fontSize);
+  minFontSizeRange.value = String(s.minFontSize);
+  mobileFontFitChk.checked = s.fontMode === "mobile-fit";
+  highContrastChk.checked = s.highContrast;
+  screenReaderChk.checked = s.screenReader;
+  wakeLockChk.checked = s.wakeLock;
+  autoReconnectChk.checked = s.autoReconnect;
+  reconnect.enabled = s.autoReconnect;
+}
+
+fontSizeRange.addEventListener("input", () => {
+  qol?.applyDisplaySettings({ fontSize: Number(fontSizeRange.value), fontMode: "manual" }, false);
+  syncDisplaySettingsUi();
+});
+minFontSizeRange.addEventListener("input", () => {
+  qol?.applyDisplaySettings({ minFontSize: Number(minFontSizeRange.value) }, false);
+  qol?.syncMobileFontFit();
+});
+mobileFontFitChk.addEventListener("change", () => {
+  qol?.applyDisplaySettings({ fontMode: mobileFontFitChk.checked ? "mobile-fit" : "manual" }, true);
+  syncDisplaySettingsUi();
+});
+highContrastChk.addEventListener("change", () => {
+  qol?.applyDisplaySettings({ highContrast: highContrastChk.checked }, true);
+});
+screenReaderChk.addEventListener("change", () => {
+  qol?.applyDisplaySettings({ screenReader: screenReaderChk.checked }, true);
+});
+wakeLockChk.addEventListener("change", () => {
+  qol?.applyDisplaySettings({ wakeLock: wakeLockChk.checked }, true);
+});
+autoReconnectChk.addEventListener("change", () => {
+  qol?.applyDisplaySettings({ autoReconnect: autoReconnectChk.checked }, true);
+  reconnect.enabled = autoReconnectChk.checked;
+  if (!autoReconnectChk.checked) clearReconnectTimer(reconnect);
+  meta(
+    autoReconnectChk.checked
+      ? "Auto-reconnect on. After a drop you still log in yourself — a second login may conflict."
+      : "Auto-reconnect off.",
+  );
 });
 
 // ---- sessions, config, and map files ----------------------------------------------------
@@ -442,23 +535,61 @@ function sendQuiet(line: string): void {
   }
 }
 
+function scheduleAutoReconnect(reason?: string): void {
+  clearReconnectTimer(reconnect);
+  if (!reconnect.enabled || reconnect.manualClose || reconnect.pausedAfterQuit) return;
+  reconnect.delayMs = nextReconnectDelayMs(reconnect.delayMs);
+  reconnect.attempts += 1;
+  reconnect.lastReason = reason ?? reconnect.lastReason;
+  const wait = reconnect.delayMs;
+  meta(
+    `Reconnecting in ${Math.round(wait / 1000)}s` +
+      (reason ? ` (${reason})` : "") +
+      ". You must log in again — a second login may conflict.",
+  );
+  reconnect.timer = setTimeout(() => {
+    reconnect.timer = null;
+    if (!reconnect.enabled || reconnect.manualClose || connection.connected || connection.status === "connecting") {
+      return;
+    }
+    connect();
+  }, wait);
+}
+
 connection.on("status", (status, reason) => {
-  if (status === "connected") mudSessionEstablished = true;
+  if (status === "connected") {
+    mudSessionEstablished = true;
+    resetReconnectBackoff(reconnect);
+    reconnect.manualClose = false;
+  }
   renderStatus(status);
   if (status === "connected") {
     meta("Connected to Powermud.");
     runtime?.onConnected();
+    qol?.onConnected();
+    const caps = connection as {
+      gmcpWasOffered?: boolean;
+      gmcpEnabled?: boolean;
+      nawsWasOffered?: boolean;
+      setWindowSize?: (w: number, h: number) => void;
+    };
+    const d = mudTerm.getDims();
+    caps.setWindowSize?.(d.cols, d.rows);
   } else if (status === "closed") {
     serverEcho = false;
     syncPasswordMode();
     esetSync.leaveGame();
-    meta(`Disconnected${reason ? ` (${reason})` : ""}. Press Enter or Reconnect to reconnect.`);
+    const detail = reason?.trim() || "connection closed";
+    meta(`Disconnected (${detail}). Press Enter or Reconnect to reconnect.`);
     runtime?.onDisconnected();
+    qol?.onDisconnected();
+    if (!reconnect.manualClose) scheduleAutoReconnect(detail);
   }
 });
 connection.on("data", (text) => {
   if (!runtime) {
     mudTerm.write(text);
+    qol?.noteMudOutput(text);
     return;
   }
   const phaseBefore = runtime.state.phase;
@@ -466,6 +597,14 @@ connection.on("data", (text) => {
   if (visible) {
     mudTerm.write(visible);
     runtime.onMudData(visible);
+    qol?.noteMudOutput(visible);
+    qol?.noteGameSnapshot({
+      character: runtime.state.character,
+      status: runtime.state.status,
+      vitals: runtime.state.vitals,
+      inCombat: runtime.state.inCombat,
+      phase: runtime.state.phase,
+    });
   }
   if (phaseBefore !== "in-game" && runtime.state.phase === "in-game") {
     const query = esetSync.onEnteredGame();
@@ -482,16 +621,47 @@ connection.on("echo", (on) => {
   serverEcho = on;
   syncPasswordMode();
 });
-connection.on("sent", (line) => runtime?.onCommandSent(line));
+connection.on("sent", (line) => {
+  runtime?.onCommandSent(line);
+  if (shouldPauseReconnectAfterCommands([line])) {
+    reconnect.pausedAfterQuit = true;
+    clearReconnectTimer(reconnect);
+  }
+});
+connection.on("telnetOffer", (offer) => {
+  if (offer.gmcp) {
+    meta("Server offered GMCP — negotiating structured vitals/room data when available.");
+  }
+  if (offer.naws) {
+    const d = mudTerm.getDims();
+    (connection as { setWindowSize?: (w: number, h: number) => void }).setWindowSize?.(d.cols, d.rows);
+  }
+});
+connection.on("gmcp", (msg) => {
+  // PowerMUD may not send useful packages; keep a quiet hook for structured data.
+  if (msg.package.toLowerCase().includes("vitals") || msg.package.toLowerCase().startsWith("char.")) {
+    qol?.noteMudOutput("");
+  }
+});
 
 function connect(): void {
   if (connection.connected || connection.status === "connecting") return;
+  reconnect.manualClose = false;
+  if (!reconnect.pausedAfterQuit) clearReconnectTimer(reconnect);
   meta("Connecting…");
   connection.connect();
 }
 
-connectBtn.addEventListener("click", () => connect());
-disconnectBtn.addEventListener("click", () => connection.close());
+connectBtn.addEventListener("click", () => {
+  reconnect.pausedAfterQuit = false;
+  reconnect.manualClose = false;
+  connect();
+});
+disconnectBtn.addEventListener("click", () => {
+  reconnect.manualClose = true;
+  clearReconnectTimer(reconnect);
+  connection.close("closed by you");
+});
 
 // ---- input line ---------------------------------------------------------------------------
 
@@ -527,14 +697,28 @@ function clearHistoryBrowse(): void {
 /** Mask the field while the MUD asks for a password; resync when the type flips. */
 function syncPasswordMode(): void {
   const want = passwordMode();
-  const was = input.type === "password";
+  const was = input.classList.contains("is-password");
   if (was === want) return;
-  input.type = want ? "password" : "text";
+  input.classList.toggle("is-password", want);
+  input.setAttribute("aria-label", want ? "Password" : "Command");
   if (was && !want) {
     lineEditor.reset();
     clearHistoryBrowse();
   }
   syncInputFromEditor();
+}
+
+function fitCommandField(): void {
+  input.style.height = "auto";
+  const max = Math.min(window.innerHeight * 0.28, 160);
+  const next = Math.min(max, Math.max(input.scrollHeight, mobileMultilineMode ? 64 : 0));
+  if (lineEditor.text.includes("\n") || mobileMultilineMode) {
+    input.style.height = `${Math.max(44, next)}px`;
+    input.classList.toggle("command-overflow", input.scrollHeight > max + 2);
+  } else {
+    input.style.height = "";
+    input.classList.remove("command-overflow");
+  }
 }
 
 function browseCommandHistory(up: boolean): boolean {
@@ -664,12 +848,18 @@ function commandHistoryArrowDown(): void {
 function syncInputFromEditor(): void {
   input.value = lineEditor.text;
   input.setSelectionRange(lineEditor.cursor, lineEditor.cursor);
+  fitCommandField();
   updateWireHint();
   refreshAliasAutocompleteUi();
 }
 
 /** Human-readable preview of cursor-move bytes that will be sent (Option+Shift+arrows). */
 function updateWireHint(): void {
+  const lines = commandBufferLines(lineEditor.text);
+  if (lineEditor.text.includes("\n")) {
+    wireHintEl.textContent = `${lines.length} line${lines.length === 1 ? "" : "s"} · Enter sends each`;
+    return;
+  }
   const wire = lineEditor.getWireText();
   const readable = wire
     .replace(/\x1b\[A/g, "↑")
@@ -734,8 +924,11 @@ input.addEventListener("paste", (e) => {
   e.preventDefault();
   ensureEditorFromInput();
   clearHistoryBrowse();
-  const text = e.clipboardData?.getData("text") ?? "";
-  for (const ch of text) if (ch >= " ") applyTelnetKeyAction(lineEditor, { type: "char", ch });
+  const text = (e.clipboardData?.getData("text") ?? "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  for (const ch of text) {
+    if (ch === "\n") lineEditor.insertChar("\n", true);
+    else if (ch >= " ") applyTelnetKeyAction(lineEditor, { type: "char", ch });
+  }
   syncInputFromEditor();
 });
 
@@ -746,12 +939,36 @@ function isWireArrowKeydown(e: KeyboardEvent): boolean {
 function handleCommandLineKeydown(e: KeyboardEvent): void {
   const selectionSpan = getCommandInputSelectionSpan();
   ensureEditorFromInput();
-  if (e.key === "Enter") return;
-
-  if (e.key === "Tab" && autocompleteIsOpen()) {
+  if (e.key === "Enter") {
+    // Shift+Enter (desktop) or mobile multiline mode: insert a newline instead of submit.
+    if (e.shiftKey || (mobileMultilineMode && document.body.classList.contains("layout-mobile"))) {
+      e.preventDefault();
+      clearHistoryBrowse();
+      if (selectionSpan) lineEditor.deleteRange(selectionSpan.from, selectionSpan.to);
+      lineEditor.insertChar("\n", true);
+      syncInputFromEditor();
+      return;
+    }
     e.preventDefault();
-    autocompleteAcceptSelected();
-    syncInputFromEditor();
+    form.requestSubmit();
+    return;
+  }
+
+  if (e.key === "Tab") {
+    e.preventDefault();
+    if (autocompleteIsOpen()) {
+      autocompleteAcceptSelected();
+      syncInputFromEditor();
+      return;
+    }
+    if (!passwordMode() && qol) {
+      const hit = qol.tabComplete(lineEditor.text, lineEditor.cursor);
+      if (hit) {
+        lineEditor.text = hit.text;
+        lineEditor.cursor = hit.cursor;
+        syncInputFromEditor();
+      }
+    }
     return;
   }
   if (e.key === "Escape" && autocompleteIsOpen()) {
@@ -771,10 +988,14 @@ function handleCommandLineKeydown(e: KeyboardEvent): void {
     else lineEditor.cursorRight();
   } else if (e.key === "ArrowUp") {
     if (isWireArrowKeydown(e)) lineEditor.insertWireCursorUp();
-    else commandHistoryArrowUp();
+    else if (lineEditor.text.includes("\n") && lineEditor.moveCaretLine(-1)) {
+      /* moved within buffer */
+    } else commandHistoryArrowUp();
   } else if (e.key === "ArrowDown") {
     if (isWireArrowKeydown(e)) lineEditor.insertWireCursorDown();
-    else commandHistoryArrowDown();
+    else if (lineEditor.text.includes("\n") && lineEditor.moveCaretLine(1)) {
+      /* moved within buffer */
+    } else commandHistoryArrowDown();
   } else if (e.key === "Backspace") {
     clearHistoryBrowse();
     if (selectionSpan) lineEditor.deleteRange(selectionSpan.from, selectionSpan.to);
@@ -813,7 +1034,7 @@ document.addEventListener(
 
 // ---- submit -------------------------------------------------------------------------------
 
-/** `/wp`, `/to`, `/alias`, `/when`, `/hotkey`, and their list/remove forms. Not a MUD command. */
+/** `/wp`, `/to`, `/alias`, `/when`, `/hotkey`, `/stop`, `/timer`, and their list/remove forms. */
 function isClientSlashAction(line: string): boolean {
   const text = line.trim();
   if (!text.startsWith("/")) return false;
@@ -824,7 +1045,10 @@ function isClientSlashAction(line: string): boolean {
     isSlashAliasUndefinePrefix(text) ||
     parseSlashAliasesLine(text) ||
     isSlashHotkeyManageLine(text) ||
-    isSlashWhenManageLine(text)
+    isSlashWhenManageLine(text) ||
+    isSlashStopLine(text) ||
+    isSlashTimerManageLine(text) ||
+    isSlashRepeatManageLine(text)
   );
 }
 
@@ -877,14 +1101,41 @@ async function runClientSlashAction(line: string): Promise<void> {
 
 /** Send resolved lines, pausing on `@delay N` before the commands that follow it. */
 function sendResolvedCommands(commands: string[], opts?: { expandClient?: boolean }): void {
+  const gen = actionGeneration;
+  stopBtn.hidden = false;
   void runActionSteps(commands.length ? commands : [""], {
     send: (lines) => connection.sendLines(lines),
     connected: () => connection.connected,
+    shouldContinue: () => gen === actionGeneration,
     onError: (err) => errorLine(err instanceof Error ? err.message : String(err)),
     ...(opts?.expandClient
       ? { takes: (command: string) => isClientSlashAction(command), run: (command: string) => runClientSlashAction(command) }
       : {}),
-  }).then(() => mudTerm.scrollToBottom());
+  }).then(() => {
+    if (gen === actionGeneration) stopBtn.hidden = true;
+    mudTerm.scrollToBottom();
+  });
+}
+
+/** Submit one or more buffer lines in order (multi-line paste / Shift+Enter compose). */
+function submitCommandLines(lines: string[], opts?: { expandClient?: boolean }): void {
+  for (const raw of lines) {
+    const display = raw.trimEnd();
+    const client = isClientSlashAction(display);
+    if (client) {
+      if (isSlashStopLine(display)) {
+        stopPendingActions(true);
+        continue;
+      }
+      if (qol?.handleTimerSlash(display)) continue;
+      handleSlashCommand(display);
+      continue;
+    }
+    const wire = display.startsWith("/") && !client ? display.slice(1) : display;
+    const shown = passwordMode() ? "" : wire;
+    if (!passwordMode()) qol?.noteCommandText(shown || display);
+    submitLine(wire, shown || display, opts);
+  }
 }
 
 /** Alias-expanded send without echo (for `/when` auto-replies). */
@@ -933,6 +1184,11 @@ function submitLine(wire: string, display: string, opts?: { expandClient?: boole
 
 /** Client slash commands (`/alias`, `/when`, …); true when the line was handled locally. */
 function handleSlashCommand(line: string): boolean {
+  if (isSlashStopLine(line)) {
+    stopPendingActions(true);
+    return true;
+  }
+  if (qol?.handleTimerSlash(line)) return true;
   const unhotkey = parseSlashUnhotkeyLine(line);
   if (unhotkey) {
     if (!unhotkey.ok) errorLine(unhotkey.reason);
@@ -1022,12 +1278,26 @@ form.addEventListener("submit", (e) => {
   // Empty Enter: reconnect when offline; otherwise repeat last command or send a blank line.
   if (lineEditor.isEmpty()) {
     if (!connection.connected) {
+      reconnect.pausedAfterQuit = false;
       if (connection.status !== "connecting") connect();
     } else if (resendOnEnterEnabled() && lastSubmit && !passwordMode()) {
       submitLine(lastSubmit.wire, lastSubmit.display, { expandClient: lastSubmit.expandClient === true });
     } else submitLine("", "");
     return;
   }
+
+  // Multi-line buffer: send each non-empty line as its own command, in order.
+  if (lineEditor.text.includes("\n") && !passwordMode()) {
+    const lines = commandBufferLines(lineEditor.text);
+    const historyDisplay = lines.join(" · ");
+    pushCommandHistory({ wire: historyDisplay, display: historyDisplay });
+    clearHistoryBrowse();
+    lastSubmit = { wire: lines[lines.length - 1] ?? "", display: historyDisplay };
+    submitCommandLines(lines);
+    resetInputLine();
+    return;
+  }
+
   const slashWp = parseSlashWpLine(lineEditor.text.trim());
   if (slashWp && !passwordMode()) {
     const slashWpLine = lineEditor.text.trim();
@@ -1074,7 +1344,9 @@ form.addEventListener("submit", (e) => {
       parseSlashAliasesLine(display) ||
       isSlashHotkeyManageLine(display) ||
       isSlashWhenManageLine(display) ||
-      isSlashRepeatManageLine(display))
+      isSlashRepeatManageLine(display) ||
+      isSlashStopLine(display) ||
+      isSlashTimerManageLine(display))
   ) {
     pushCommandHistory({ wire: display, display });
     clearHistoryBrowse();
@@ -1089,6 +1361,7 @@ form.addEventListener("submit", (e) => {
   if (!passwordMode()) {
     lastSubmit = { wire, display: shown };
     pushCommandHistory(lastSubmit);
+    qol?.noteCommandText(shown);
   }
   clearHistoryBrowse();
   submitLine(wire, shown);
@@ -1125,9 +1398,13 @@ function syncMobileLayout(): void {
   document.body.classList.toggle("layout-mobile", on);
   if (mobileActionsEl) mobileActionsEl.hidden = !on;
   if (mobileCommandsEl) mobileCommandsEl.hidden = !on;
+  if (combatHudMobileEl) combatHudMobileEl.hidden = !on || !combatHudMobileEl.textContent;
+  if (exitPadMount) exitPadMount.hidden = !on;
   input.placeholder = on ? "Command" : DESKTOP_COMMAND_PLACEHOLDER;
   syncVisualViewport();
   syncMobileChromeHeight();
+  qol?.syncMobileFontFit();
+  qol?.refreshExitPad();
 }
 
 syncMobileLayout();
@@ -1135,11 +1412,25 @@ MOBILE_LAYOUT_MQL.addEventListener("change", syncMobileLayout);
 window.visualViewport?.addEventListener("resize", () => {
   syncVisualViewport();
   syncMobileChromeHeight();
+  qol?.syncMobileFontFit();
 });
 window.visualViewport?.addEventListener("scroll", syncVisualViewport);
-for (const node of [mobileCommandsEl, mobileActionsEl, form, wireHintEl]) {
+window.addEventListener("resize", () => qol?.syncMobileFontFit());
+window.addEventListener("orientationchange", () => {
+  requestAnimationFrame(() => qol?.syncMobileFontFit());
+});
+for (const node of [mobileCommandsEl, mobileActionsEl, form, wireHintEl, exitPadMount, combatHudMobileEl]) {
   if (node) new ResizeObserver(() => syncMobileChromeHeight()).observe(node);
 }
+
+document.getElementById("mobile-multiline")?.addEventListener("click", () => {
+  mobileMultilineMode = !mobileMultilineMode;
+  const btn = document.getElementById("mobile-multiline");
+  btn?.setAttribute("aria-pressed", mobileMultilineMode ? "true" : "false");
+  btn?.classList.toggle("is-on", mobileMultilineMode);
+  meta(mobileMultilineMode ? "Multi-line input on — Enter adds a line; Send submits all." : "Multi-line input off.");
+  fitCommandField();
+});
 
 function runMobileButton(command: string): void {
   const display = command.trim();
@@ -1187,7 +1478,19 @@ async function boot(): Promise<void> {
     console.warn("[playpowermud] map storage:", err),
   );
   runtime = new ClientRuntime(store);
-  runtime.on((msg) => worldPanel?.onMessage(msg));
+  runtime.on((msg) => {
+    worldPanel?.onMessage(msg);
+    if (msg.type === "game" || msg.type === "map") {
+      qol?.noteGameSnapshot({
+        character: runtime?.state.character,
+        status: runtime?.state.status,
+        vitals: runtime?.state.vitals,
+        inCombat: runtime?.state.inCombat,
+        phase: runtime?.state.phase,
+      });
+      qol?.refreshExitPad();
+    }
+  });
   runtime.onComms((entry, all, updated) => {
     if (updated && entry) sidePanel.updateCommsEntry(entry);
     else if (entry) sidePanel.appendCommsEntry(entry);
@@ -1197,12 +1500,40 @@ async function boot(): Promise<void> {
   sidePanel.syncComms(runtime.commsSnapshot());
   mapApiFn = createMapApi(runtime);
   worldPanel = createWorldPanel({ mount: mapPanelMount, api: mapApiFn });
+  qol = mountHudInputQol({
+    meta,
+    errorLine,
+    isMobile: () => document.body.classList.contains("layout-mobile"),
+    mudTerm,
+    getSkin: () => (document.documentElement.dataset.skin === "light" ? "light" : "dark"),
+    setWindowSize: (cols, rows) => {
+      (connection as { setWindowSize?: (w: number, h: number) => void }).setWindowSize?.(cols, rows);
+    },
+    worldPanel,
+    onRunExit: (cmd) => runMobileButton(cmd),
+    srLiveEl,
+    combatHudMobileEl,
+    timersEl,
+    exitPadMount,
+  });
+  syncDisplaySettingsUi();
+  syncWhenEnabledUi();
   const rooms = store.map.roomCount();
   const name = activeSessionName();
   meta(
     `Session “${name}”: ${rooms === 0 || source === "empty" ? "empty map until you explore" : `${rooms} rooms`}. ` +
       `Aliases: ${aliases.names().length}. Type /alias NAME EXPANSION to add one.`,
   );
+  // Report GMCP availability once after a short settle (server negotiates on connect).
+  window.setTimeout(() => {
+    const caps = connection as { gmcpWasOffered?: boolean; gmcpEnabled?: boolean; nawsWasOffered?: boolean };
+    if (caps.gmcpWasOffered) {
+      meta(`GMCP: offered${caps.gmcpEnabled ? " and enabled" : " (negotiating)"}.`);
+    } else if (connection.connected) {
+      meta("GMCP: not offered by this server — using text parsing for vitals/room info.");
+    }
+    if (caps.nawsWasOffered) meta("NAWS: server requested window size — keeping it in sync with the terminal.");
+  }, 2500);
   window.addEventListener("pagehide", () => void store.flush());
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") void store.flush();
@@ -1211,6 +1542,7 @@ async function boot(): Promise<void> {
     mudSessionEstablished = true;
     renderStatus("connected");
     runtime.onConnected();
+    qol.onConnected();
   } else {
     connect();
   }

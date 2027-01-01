@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { encodeLine, TelnetFilter } from "./telnet.js";
+import { encodeLine, IAC, TELOPT, TelnetFilter } from "./telnet.js";
 
 const bytes = (...xs: (number | string)[]) =>
   Uint8Array.from(xs.flatMap((x) => (typeof x === "string" ? [...new TextEncoder().encode(x)] : [x])));
@@ -32,4 +32,34 @@ test("handles sequences split across chunks and subnegotiation", () => {
 
 test("encodeLine appends CRLF as UTF-8", () => {
   assert.deepEqual([...encodeLine("hi")], [0x68, 0x69, 0x0d, 0x0a]);
+});
+
+test("negotiates GMCP and NAWS when enabled", () => {
+  const replies: number[][] = [];
+  const f = new TelnetFilter({
+    write: (u) => replies.push([...u]),
+    policy: {
+      negotiate: true,
+      gmcp: { client: "playpowermud", version: "0.1.0", supports: ["Char 1", "Room 1"] },
+      naws: { width: 80, height: 24 },
+      ttype: "PLAYPOWERMUD",
+    },
+  });
+  const chunk = f.feed(bytes(IAC, 0xfb, TELOPT.GMCP, IAC, 0xfd, TELOPT.NAWS));
+  assert.equal(chunk.gmcpOffered, true);
+  assert.equal(chunk.nawsOffered, true);
+  assert.equal(f.gmcpWasOffered, true);
+  assert.equal(f.nawsWasOffered, true);
+  assert.ok(replies.some((r) => r[0] === IAC && r[1] === 0xfd && r[2] === TELOPT.GMCP));
+  assert.ok(replies.some((r) => r[0] === IAC && r[1] === 0xfb && r[2] === TELOPT.NAWS));
+  assert.ok(f.gmcpEnabled);
+  assert.ok(f.nawsEnabled);
+});
+
+test("passive mode still strips WILL GMCP without replying", () => {
+  const replies: number[][] = [];
+  const f = new TelnetFilter({ write: (u) => replies.push([...u]) });
+  f.feed(bytes(IAC, 0xfb, TELOPT.GMCP));
+  assert.equal(replies.length, 0);
+  assert.equal(f.gmcpWasOffered, true);
 });
