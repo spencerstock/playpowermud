@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="description" content="Play Powermud in your browser: terminal, aliases, comms and a world map." />
+    <meta name="theme-color" content="#0f1115" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="playpowermud" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <title>Play Powermud</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/build/xterm.css" />
@@ -79,6 +85,40 @@
               <input type="checkbox" id="resend-on-enter" data-keep-app-menu checked />
               Resend last command on Enter
             </label>
+            <label class="app-menu-check" data-keep-app-menu>
+              <input type="checkbox" id="when-enabled" data-keep-app-menu checked />
+              Enable /when rules
+            </label>
+            <label class="app-menu-check" data-keep-app-menu>
+              <input type="checkbox" id="auto-reconnect" data-keep-app-menu />
+              Auto-reconnect after network drops
+            </label>
+            <label class="app-menu-check" data-keep-app-menu>
+              <input type="checkbox" id="wake-lock" data-keep-app-menu />
+              Keep screen awake while connected
+            </label>
+            <div class="app-menu-sep" role="separator"></div>
+            <p class="app-menu-section-label" data-keep-app-menu>Display</p>
+            <label class="app-menu-field" data-keep-app-menu>
+              Font size
+              <input type="range" id="font-size" min="10" max="24" step="1" value="14" data-keep-app-menu aria-label="Font size" />
+            </label>
+            <label class="app-menu-check" data-keep-app-menu>
+              <input type="checkbox" id="mobile-font-fit" data-keep-app-menu checked />
+              Fit font to screen width (mobile)
+            </label>
+            <label class="app-menu-field" data-keep-app-menu>
+              Mobile min font
+              <input type="range" id="min-font-size" min="10" max="18" step="1" value="11" data-keep-app-menu aria-label="Minimum mobile font size" />
+            </label>
+            <label class="app-menu-check" data-keep-app-menu>
+              <input type="checkbox" id="high-contrast" data-keep-app-menu />
+              High-contrast ANSI palette
+            </label>
+            <label class="app-menu-check" data-keep-app-menu>
+              <input type="checkbox" id="screen-reader" data-keep-app-menu />
+              Screen-reader-friendly output
+            </label>
             <div class="app-menu-sep" role="separator"></div>
             <button type="button" id="alias-menu-open" class="app-menu-action" role="menuitem" data-keep-app-menu>
               Aliases…
@@ -100,36 +140,45 @@
       </div>
       <div id="map-panel-mount" aria-label="World map panel"></div>
     </div>
+    <div id="combat-hud-mobile" class="combat-hud-mobile" aria-live="polite" hidden></div>
+    <div id="mobile-exit-pad" class="mobile-exit-pad" aria-label="Room exits" hidden></div>
     <div id="mobile-commands" class="mobile-commands" aria-label="Game commands" hidden>
       <button type="button" class="mobile-command" data-quick-cmd="look">look</button>
       <button type="button" class="mobile-command" data-quick-cmd="who">who</button>
       <button type="button" class="mobile-command" data-quick-cmd="score">score</button>
     </div>
     <nav id="mobile-actions" class="mobile-actions" aria-label="Quick actions" hidden>
+      <button type="button" class="mobile-action mobile-action-stop" id="mobile-stop" title="Stop delayed aliases and queued sends (/stop)">Stop</button>
       <button type="button" class="mobile-action" id="mobile-map" title="World map (Option+M)">Map</button>
       <button type="button" class="mobile-action" id="mobile-comms" title="Comms (Option+C)">Comms</button>
+      <button type="button" class="mobile-action" id="mobile-multiline" title="Toggle multi-line input" aria-pressed="false">Lines</button>
       <button type="button" class="mobile-action mobile-action-add" id="mobile-add" title="Add a command button" aria-label="Add command button">+</button>
     </nav>
+    <div id="custom-timers" class="custom-timers" aria-live="polite" hidden></div>
     <form id="form">
       <div class="command-wrap">
-        <input
+        <textarea
           id="input"
-          type="text"
+          rows="1"
           autocomplete="off"
           autocorrect="off"
           autocapitalize="none"
           spellcheck="false"
           enterkeyhint="send"
-          placeholder="Command  ·  /alias NAME EXPANSION  ·  /aliases  ·  /unalias NAME"
+          placeholder="Command  ·  /alias NAME EXPANSION  ·  Shift+Enter for a new line"
           aria-autocomplete="list"
           aria-controls="alias-ac"
           aria-expanded="false"
-        />
+          aria-multiline="true"
+          title="Enter sends. Shift+Enter adds a line. Pasted lines send one command each."
+        ></textarea>
         <ul id="alias-ac" class="alias-ac" role="listbox" hidden></ul>
       </div>
+      <button type="button" id="stop-btn" class="stop-btn" title="Cancel delayed aliases and queued sends (/stop)" hidden>Stop</button>
       <button type="submit">Send</button>
     </form>
     <div id="wire-hint" class="wire-hint" aria-live="polite"></div>
+    <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="false"></div>
     <script type="module" src="/build/app.js"></script>
   </body>
 </html>

@@ -43,6 +43,8 @@ function wireSession(conn: MudConnection): void {
   conn.on("data", (text) => broadcast({ type: "data", text }));
   conn.on("echo", (on) => broadcast({ type: "echo", on }));
   conn.on("sent", (line) => broadcast({ type: "sent", line }));
+  conn.on("gmcp", (msg) => broadcast({ type: "gmcp", package: msg.package, data: msg.data }));
+  conn.on("telnetOffer", (offer) => broadcast({ type: "telnetOffer", ...offer }));
 }
 
 function ensureSession(url: string): MudConnection {
@@ -81,6 +83,17 @@ function onMessage(port: MessagePort, raw: RelayWorkerIn): void {
       return;
     case "send":
       session?.sendLines(raw.lines);
+      return;
+    case "naws":
+      session?.setWindowSize(raw.width, raw.height);
+      if (session) {
+        port.postMessage({
+          type: "telnetCaps",
+          gmcpEnabled: session.gmcpEnabled,
+          gmcpWasOffered: session.gmcpWasOffered,
+          nawsWasOffered: session.nawsWasOffered,
+        } satisfies RelayWorkerOut);
+      }
       return;
     default:
       return;

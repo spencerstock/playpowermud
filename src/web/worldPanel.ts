@@ -64,10 +64,26 @@ type GameState = {
   phase: string;
   character: string | null;
   profile: string | null;
-  vitals: { hp?: number; hpMax?: number; sp?: number; spMax?: number; pp?: number; ppMax?: number } | null;
+  vitals: {
+    hp?: number;
+    hpMax?: number;
+    sp?: number;
+    spMax?: number;
+    pp?: number;
+    ppMax?: number;
+    attacker?: string;
+  } | null;
   status: { exp?: number; guild?: string; home?: string; hpMax?: number; spMax?: number } | null;
   room: RoomBrief | null;
   inCombat: boolean;
+};
+
+type HudCooldown = { short: string; label: string; seconds: number };
+
+type CombatHudExtras = {
+  cooldowns?: HudCooldown[];
+  sessionXp?: number | null;
+  sessionXpPerHour?: number | null;
 };
 
 /** In-process stand-in for the old hub's `/api/map/*` + `/api/state` routes (see client/mapApi.ts). */
@@ -170,6 +186,31 @@ function pct(cur?: number, max?: number): number | null {
   return cur !== undefined && max ? Math.max(0, Math.min(100, (cur / max) * 100)) : null;
 }
 
+/** Color band for foe condition chip (weaker foe → greener for the player). */
+function foeToneClass(attacker: string): string {
+  const t = attacker.trim().toLowerCase().replace(/\s+/g, " ");
+  const order = [
+    "almost nonexistent",
+    "extremely poor",
+    "very poor",
+    "poor",
+    "ok",
+    "fair",
+    "good",
+    "very good",
+    "extremely good",
+    "excellent",
+    "perfect",
+  ];
+  const rank = order.indexOf(t);
+  if (rank < 0) return "foe-unknown";
+  if (rank <= 2) return "foe-great";
+  if (rank <= 4) return "foe-good";
+  if (rank <= 6) return "foe-mid";
+  if (rank <= 8) return "foe-bad";
+  return "foe-critical";
+}
+
 /** Split a comma/space-separated exit list into canonical tokens. */
 export function parseExitTokens(raw: string): string[] {
   return [
@@ -198,6 +239,7 @@ export function createWorldPanel(opts: WorldPanelOptions) {
     "Map ▾",
   );
   bar.append(summary, vit, toggle);
+  let hudExtras: CombatHudExtras = {};
 
   const body = el("div", { class: "map-panel-body world-panel-body" });
   const mapCol = el("div", { class: "world-map-col" });
@@ -389,14 +431,39 @@ export function createWorldPanel(opts: WorldPanelOptions) {
       b.append(fill, el("span", { class: "vbar-text" }, `${label} ${cur}`));
       vit.append(b);
     }
+    const attacker = g.inCombat ? v.attacker?.trim() : "";
+    if (attacker) {
+      vit.append(
+        el(
+          "span",
+          {
+            class: `foe-chip ${foeToneClass(attacker)}`,
+            title: `Enemy condition: ${attacker}`,
+          },
+          `Foe: ${attacker}`,
+        ),
+      );
+    }
   }
 
   function renderSummary(): void {
     const g = state.game;
+    summary.replaceChildren();
     const room = g?.room?.title ?? (g?.phase === "in-game" ? "unknown room" : g?.phase ?? "…");
     const who = g?.character ? `${g.character}` : "";
-    const extra = g?.status?.exp !== undefined ? ` · ${g.status.exp} exp` : "";
-    summary.textContent = `${who ? `${who} · ` : ""}${room}${extra}${g?.inCombat ? " · ⚔ combat" : ""}`;
+    let text = `${who ? `${who} · ` : ""}${room}`;
+    if (g?.status?.exp !== undefined) text += ` · ${g.status.exp} exp`;
+    if (hudExtras.sessionXp != null && hudExtras.sessionXp > 0) {
+      text += ` · +${hudExtras.sessionXp}`;
+      if (hudExtras.sessionXpPerHour != null) text += ` (${hudExtras.sessionXpPerHour}/hr)`;
+    }
+    if (g?.inCombat) text += " · ⚔ combat";
+    summary.append(document.createTextNode(text));
+    for (const cd of hudExtras.cooldowns ?? []) {
+      summary.append(
+        el("span", { class: "skill-cd", title: cd.label }, `${cd.short} ${cd.seconds}s`),
+      );
+    }
   }
 
   function roomAtPos(rooms: ViewRoom[], x: number, y: number): ViewRoom | undefined {
@@ -1479,6 +1546,15 @@ export function createWorldPanel(opts: WorldPanelOptions) {
         renderSummary();
         if (state.follow) scheduleRefresh();
       }
+    },
+    /** Skill cooldowns and session XP chip (additive HUD; safe alongside other agents). */
+    setCombatHud(extras: CombatHudExtras): void {
+      hudExtras = extras;
+      scheduleGameUiRender();
+    },
+    /** Current room exits for the mobile exit pad. */
+    getCurrentExits(): string[] {
+      return state.game?.room?.exits?.slice() ?? [];
     },
     refresh,
     toggleExpanded() {

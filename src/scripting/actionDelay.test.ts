@@ -41,6 +41,19 @@ test("runActionSteps stops after a delay when the connection is gone", async () 
   assert.deepEqual(sent, [["look"]]);
 });
 
+test("runActionSteps stops when shouldContinue becomes false", async () => {
+  const sent: string[][] = [];
+  let go = true;
+  await runActionSteps(["look", "@delay 1", "inventory"], {
+    send: (lines) => sent.push(lines),
+    sleep: async () => {
+      go = false;
+    },
+    shouldContinue: () => go,
+  });
+  assert.deepEqual(sent, [["look"]]);
+});
+
 test("runActionSteps flushes before a taken command and skips sending it", async () => {
   const sent: string[][] = [];
   const taken: string[] = [];

@@ -25,18 +25,80 @@ const LIGHT_THEME = {
   scrollbarSliderActiveBackground: "#1a1f2e66",
 };
 
+/** Near-black / near-white ANSI palette for high-contrast mode. */
+const HIGH_CONTRAST_DARK = {
+  background: "#000000",
+  foreground: "#ffffff",
+  cursor: "#ffffff",
+  selectionBackground: "#ffffff66",
+  black: "#000000",
+  red: "#ff6b6b",
+  green: "#5cff8d",
+  yellow: "#ffe66d",
+  blue: "#74c0ff",
+  magenta: "#f783ac",
+  cyan: "#66d9e8",
+  white: "#ffffff",
+  brightBlack: "#adb5bd",
+  brightRed: "#ff8787",
+  brightGreen: "#8ce99a",
+  brightYellow: "#ffec99",
+  brightBlue: "#91d0ff",
+  brightMagenta: "#faa2c1",
+  brightCyan: "#99e9f2",
+  brightWhite: "#ffffff",
+  scrollbarSliderBackground: "#ffffff44",
+  scrollbarSliderHoverBackground: "#ffffff66",
+  scrollbarSliderActiveBackground: "#ffffff88",
+};
+
+const HIGH_CONTRAST_LIGHT = {
+  background: "#ffffff",
+  foreground: "#000000",
+  cursor: "#000000",
+  selectionBackground: "#00000044",
+  black: "#000000",
+  red: "#c92a2a",
+  green: "#2b8a3e",
+  yellow: "#e67700",
+  blue: "#1864ab",
+  magenta: "#9c36b5",
+  cyan: "#0b7285",
+  white: "#212529",
+  brightBlack: "#495057",
+  brightRed: "#f03e3e",
+  brightGreen: "#37b24d",
+  brightYellow: "#f59f00",
+  brightBlue: "#1c7ed6",
+  brightMagenta: "#ae3ec9",
+  brightCyan: "#1098ad",
+  brightWhite: "#000000",
+  scrollbarSliderBackground: "#00000033",
+  scrollbarSliderHoverBackground: "#00000055",
+  scrollbarSliderActiveBackground: "#00000066",
+};
+
 export type MudTerminal = {
   write: (text: string) => void;
   reset: () => void;
   scrollToBottom: () => void;
   isPinnedToBottom: () => boolean;
-  applyTheme: (skin: MudTerminalSkin) => void;
+  applyTheme: (skin: MudTerminalSkin, highContrast?: boolean) => void;
+  setFontSize: (px: number) => void;
+  getFontSize: () => number;
+  getDims: () => { cols: number; rows: number; widthPx: number };
+  fit: () => void;
+  onResize: (fn: (dims: { cols: number; rows: number; widthPx: number }) => void) => () => void;
   dispose: () => void;
 };
 
 export function createMudTerminal(mount: HTMLElement, scrollbackLines: number): MudTerminal {
   mount.classList.add("mud-xterm-host");
   mount.innerHTML = "";
+
+  let skin: MudTerminalSkin = "dark";
+  let highContrast = false;
+  const resizeListeners = new Set<(dims: { cols: number; rows: number; widthPx: number }) => void>();
 
   const term = new Terminal({
     scrollback: scrollbackLines,
@@ -60,9 +122,30 @@ export function createMudTerminal(mount: HTMLElement, scrollbackLines: number): 
   const fitAddon = new FitAddon();
   term.loadAddon(fitAddon);
 
+  function themeFor(nextSkin: MudTerminalSkin, contrast: boolean) {
+    if (contrast) return nextSkin === "light" ? HIGH_CONTRAST_LIGHT : HIGH_CONTRAST_DARK;
+    return nextSkin === "light" ? LIGHT_THEME : DARK_THEME;
+  }
+
+  function dims() {
+    return { cols: term.cols, rows: term.rows, widthPx: mount.clientWidth || 0 };
+  }
+
+  function notifyResize(): void {
+    const d = dims();
+    for (const fn of resizeListeners) {
+      try {
+        fn(d);
+      } catch {
+        /* listener errors must not break fit */
+      }
+    }
+  }
+
   function fitTerminal(): void {
     try {
       fitAddon.fit();
+      notifyResize();
     } catch {
       /* mount may have zero size before layout */
     }
@@ -164,8 +247,33 @@ export function createMudTerminal(mount: HTMLElement, scrollbackLines: number): 
     },
     scrollToBottom,
     isPinnedToBottom,
-    applyTheme(skin: MudTerminalSkin) {
-      term.options.theme = skin === "light" ? LIGHT_THEME : DARK_THEME;
+    applyTheme(nextSkin: MudTerminalSkin, contrast = highContrast) {
+      skin = nextSkin;
+      highContrast = contrast;
+      term.options.theme = themeFor(skin, highContrast);
+    },
+    setFontSize(px: number) {
+      const size = Math.max(8, Math.min(32, Math.round(px)));
+      if (term.options.fontSize === size) {
+        // Fit quietly — do not notify resize listeners (avoids mobile font-fit loops).
+        try {
+          fitAddon.fit();
+        } catch {
+          /* mount may have zero size */
+        }
+        return;
+      }
+      term.options.fontSize = size;
+      fitTerminal();
+    },
+    getFontSize() {
+      return typeof term.options.fontSize === "number" ? term.options.fontSize : 14;
+    },
+    getDims: dims,
+    fit: fitTerminal,
+    onResize(fn) {
+      resizeListeners.add(fn);
+      return () => resizeListeners.delete(fn);
     },
     dispose() {
       document.removeEventListener("keydown", onCopyShortcut, true);
@@ -174,6 +282,7 @@ export function createMudTerminal(mount: HTMLElement, scrollbackLines: number): 
       detachTouch();
       latestBtn.remove();
       resizeObserver.disconnect();
+      resizeListeners.clear();
       term.dispose();
     },
   };

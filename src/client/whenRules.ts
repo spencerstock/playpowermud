@@ -2,6 +2,7 @@ import { WhenEngine } from "../when/engine.js";
 import type { WhenRule } from "../when/types.js";
 
 const WHEN_LS = "playpowermud-when";
+const WHEN_ENABLED_LS = "playpowermud-when-enabled";
 const MAX_MATCH_LEN = 500;
 const MAX_COMMAND_LEN = 2000;
 
@@ -10,15 +11,32 @@ export type WhenStorage = Pick<Storage, "getItem" | "setItem">;
 /** Client `/when` rules in localStorage; list order is `/unwhen NUMBER`. */
 export class WhenRulesStore {
   private rules: WhenRule[] = [];
+  private enabled = true;
   private readonly engine = new WhenEngine([]);
 
   constructor(private readonly storage: WhenStorage | null = safeLocalStorage()) {
     this.load();
   }
 
+  isEnabled(): boolean {
+    return this.enabled;
+  }
+
+  setEnabled(on: boolean): void {
+    this.enabled = on;
+    try {
+      this.storage?.setItem(WHEN_ENABLED_LS, on ? "1" : "0");
+    } catch {
+      /* in-memory still works */
+    }
+  }
+
   private load(): void {
     this.rules = [];
     try {
+      const en = this.storage?.getItem(WHEN_ENABLED_LS);
+      if (en === "0") this.enabled = false;
+      else if (en === "1") this.enabled = true;
       const raw = this.storage?.getItem(WHEN_LS);
       const list = raw ? (JSON.parse(raw) as unknown) : [];
       if (Array.isArray(list)) {
@@ -73,6 +91,7 @@ export class WhenRulesStore {
   }
 
   commandsForOutput(chunk: string, opts?: { now?: number }): string[] {
+    if (!this.enabled) return [];
     return this.engine.commandsForOutput(chunk, opts);
   }
 }
