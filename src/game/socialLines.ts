@@ -15,14 +15,29 @@ export type ParsedSocialLine = {
 };
 
 export type ParsedChatLine = {
-  kind: "say" | "tell" | "shout";
+  kind: "say" | "tell" | "shout" | "channel" | "emote";
   /** Speaker label (`You` for outgoing). */
   speaker: string;
   /** Tell target when outgoing (`You tell Bob`). */
   target?: string;
+  /** Channel label when kind is `channel` (e.g. `group`, `Melee-Magthere`). */
+  channel?: string;
+  /** Emote verb when kind is `emote`. */
+  verb?: string;
   message: string;
   raw: string;
 };
+
+/** Dev / immortal chatter — keep out of the Comms panel by default. */
+const DEV_CHANNEL = /^(?:dev|devs|developers?|imm|immortals?|wiz|wizard|god)$/i;
+
+export function isDevChannelName(channel: string | undefined | null): boolean {
+  return Boolean(channel && DEV_CHANNEL.test(channel.trim()));
+}
+
+export function isGroupChannelName(channel: string | undefined | null): boolean {
+  return Boolean(channel && /^(?:groups?|groupchat|gt)$/i.test(channel.trim()));
+}
 
 const CHANNEL_LINE = /^\[([^\]]+)\]\s+(\S+)\s*:\s*(.*)$/s;
 const ARRIVES = /^(\S+)\s+arrives from\b/i;
@@ -191,12 +206,24 @@ export function parsePowermudSideChatLine(line: string): ParsedChatLine | null {
   return parsed?.kind === "say" ? parsed : null;
 }
 
-/** Room say / tell / shout lines for the Web UI chat panel (includes your outgoing lines). */
-export function parsePowermudChatLine(line: string): ParsedChatLine | null {
-  const t = line.trim();
+/** Room say / tell / shout / channel / emote lines for the Web UI chat panel. */
+export function parsePowermudChatLine(line: string, self?: string | null): ParsedChatLine | null {
+  // `eset tell beep` puts a BEL in front of the speaker.
+  const t = line.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim();
   if (!t) return null;
 
   let m: RegExpMatchArray | null;
+  const ch = t.match(CHANNEL_LINE);
+  if (ch) {
+    if (/^mudwithme$/i.test(ch[1]!.trim())) return null;
+    return {
+      kind: "channel",
+      speaker: ch[2]!,
+      channel: ch[1]!.trim(),
+      message: ch[3]!.trim(),
+      raw: t,
+    };
+  }
   if ((m = t.match(TELLS_YOU))) {
     const name = m[1]!;
     if (MOVEMENT_STOP.has(normName(name))) return null;
@@ -251,6 +278,18 @@ export function parsePowermudChatLine(line: string): ParsedChatLine | null {
       speaker: "You",
       message: extractChatMessage("shout", t),
       raw: t,
+    };
+  }
+  if ((m = t.match(EMOTE))) {
+    const name = m[1]!;
+    if (MOVEMENT_STOP.has(normName(name)) || NON_EMOTE_VERBS.has(m[2]!) || COMBAT_EMOTE.test(t)) return null;
+    return {
+      kind: "emote",
+      speaker: name,
+      verb: m[2]!,
+      message: t,
+      raw: t,
+      ...(self && mentions(m[3]!, self) ? { target: "you" } : {}),
     };
   }
   return null;

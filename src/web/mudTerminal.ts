@@ -1,4 +1,5 @@
 import { FitAddon } from "@xterm/addon-fit";
+import { SearchAddon } from "@xterm/addon-search";
 import { Terminal } from "@xterm/xterm";
 
 export type MudTerminalSkin = "dark" | "light";
@@ -31,6 +32,11 @@ export type MudTerminal = {
   scrollToBottom: () => void;
   isPinnedToBottom: () => boolean;
   applyTheme: (skin: MudTerminalSkin) => void;
+  findNext: (query: string) => boolean;
+  findPrevious: (query: string) => boolean;
+  clearFind: () => void;
+  setFindBarOpen: (on: boolean) => void;
+  isFindBarOpen: () => boolean;
   dispose: () => void;
 };
 
@@ -59,6 +65,8 @@ export function createMudTerminal(mount: HTMLElement, scrollbackLines: number): 
 
   const fitAddon = new FitAddon();
   term.loadAddon(fitAddon);
+  const searchAddon = new SearchAddon();
+  term.loadAddon(searchAddon);
 
   function fitTerminal(): void {
     try {
@@ -110,6 +118,66 @@ export function createMudTerminal(mount: HTMLElement, scrollbackLines: number): 
   latestBtn.title = "Jump to the newest text";
   latestBtn.hidden = true;
   mount.append(latestBtn);
+
+  const findBar = document.createElement("div");
+  findBar.className = "term-find-bar";
+  findBar.hidden = true;
+  const findInput = document.createElement("input");
+  findInput.type = "search";
+  findInput.className = "term-find-input";
+  findInput.placeholder = "Find in scrollback";
+  findInput.setAttribute("aria-label", "Find in scrollback");
+  const findPrev = document.createElement("button");
+  findPrev.type = "button";
+  findPrev.className = "term-find-btn";
+  findPrev.textContent = "↑";
+  findPrev.title = "Previous match";
+  const findNextBtn = document.createElement("button");
+  findNextBtn.type = "button";
+  findNextBtn.className = "term-find-btn";
+  findNextBtn.textContent = "↓";
+  findNextBtn.title = "Next match";
+  const findClose = document.createElement("button");
+  findClose.type = "button";
+  findClose.className = "term-find-btn";
+  findClose.textContent = "✕";
+  findClose.title = "Close find";
+  findBar.append(findInput, findPrev, findNextBtn, findClose);
+  mount.append(findBar);
+
+  let findOpen = false;
+
+  function setFindBarOpen(on: boolean): void {
+    findOpen = on;
+    findBar.hidden = !on;
+    if (on) {
+      findInput.focus();
+      findInput.select();
+    } else {
+      searchAddon.clearDecorations();
+    }
+  }
+
+  function runFind(forward: boolean): boolean {
+    const q = findInput.value;
+    if (!q) return false;
+    return forward
+      ? searchAddon.findNext(q, { caseSensitive: false, incremental: false })
+      : searchAddon.findPrevious(q, { caseSensitive: false, incremental: false });
+  }
+
+  findNextBtn.addEventListener("click", () => runFind(true));
+  findPrev.addEventListener("click", () => runFind(false));
+  findClose.addEventListener("click", () => setFindBarOpen(false));
+  findInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      runFind(!e.shiftKey);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      setFindBarOpen(false);
+    }
+  });
 
   function setFollowTail(next: boolean): void {
     if (followTail === next) return;
@@ -167,12 +235,26 @@ export function createMudTerminal(mount: HTMLElement, scrollbackLines: number): 
     applyTheme(skin: MudTerminalSkin) {
       term.options.theme = skin === "light" ? LIGHT_THEME : DARK_THEME;
     },
+    findNext: (query: string) => {
+      findInput.value = query;
+      return searchAddon.findNext(query, { caseSensitive: false });
+    },
+    findPrevious: (query: string) => {
+      findInput.value = query;
+      return searchAddon.findPrevious(query, { caseSensitive: false });
+    },
+    clearFind() {
+      searchAddon.clearDecorations();
+    },
+    setFindBarOpen,
+    isFindBarOpen: () => findOpen,
     dispose() {
       document.removeEventListener("keydown", onCopyShortcut, true);
       term.textarea?.removeEventListener("focus", onTextareaFocus);
       scrollSub.dispose();
       detachTouch();
       latestBtn.remove();
+      findBar.remove();
       resizeObserver.disconnect();
       term.dispose();
     },
@@ -223,7 +305,7 @@ function attachTouchScroll(
       return;
     }
     const touch = e.touches[0];
-    if (!touch || (e.target instanceof Element && e.target.closest(".scrollbar, .log-latest"))) {
+    if (!touch || (e.target instanceof Element && e.target.closest(".scrollbar, .log-latest, .term-find-bar"))) {
       tracking = false;
       return;
     }

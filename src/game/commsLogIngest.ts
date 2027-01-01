@@ -1,4 +1,5 @@
 import {
+  isDevChannelName,
   isPowermudAnnounceLine,
   parsePowermudChatLine,
   sideChatLogBlockEnd,
@@ -7,10 +8,17 @@ import {
 } from "./socialLines.js";
 
 const HUB_ECHO_LINE = /^>>>\s*\[([^\]]+)\]\s*(.*)$/;
-const BOT_SOCIAL_VERBS = new Set(["say", "tell", "shout", "gt", "reply", "whisper"]);
+const BOT_SOCIAL_VERBS = new Set(["say", "tell", "shout", "gt", "reply", "whisper", "emote"]);
 const BOT_META_LINE = /^\[mudwithme\]\s*\[bot\]\s*(.+)$/i;
 /** Wrapped tell/say/shout text arrives as indented lines right after the first. */
 export const COMMS_CONTINUATION_MS = 1500;
+
+export type CommsIngestOptions = {
+  /** Include `[dev]` / immortal channels (default false). */
+  includeDevChannels?: () => boolean;
+  /** Character name for emote targeting (`targetsYou`). */
+  getSelf?: () => string | null | undefined;
+};
 
 /** Hub input attribution for progression bots (`bot`, `bot:…`). */
 export function isBotWho(who: string): boolean {
@@ -36,6 +44,8 @@ export type CommsEntry = {
   kind: ParsedChatLine["kind"];
   speaker: string;
   target?: string;
+  channel?: string;
+  verb?: string;
   message: string;
 };
 
@@ -78,7 +88,10 @@ export type CommsLogIngest = {
   reset: () => void;
 };
 
-export function createCommsLogIngest(getKnownPlayers: () => ReadonlySet<string>): CommsLogIngest {
+export function createCommsLogIngest(
+  getKnownPlayers: () => ReadonlySet<string>,
+  opts: CommsIngestOptions = {},
+): CommsLogIngest {
   let skippingReplayLog = false;
   let suppressYouSocialFromBot = 0;
   let pending: { entry: CommsEntry; at: number; emitted: boolean } | null = null;
@@ -97,7 +110,7 @@ export function createCommsLogIngest(getKnownPlayers: () => ReadonlySet<string>)
   }
 
   function chatEntryAllowed(entry: CommsEntry): boolean {
-    if (entry.kind === "tell" || entry.kind === "shout") return true;
+    if (entry.kind === "tell" || entry.kind === "shout" || entry.kind === "channel") return true;
     if (entry.speaker === "You") return true;
     return getKnownPlayers().has(normChatName(entry.speaker));
   }
@@ -129,14 +142,20 @@ export function createCommsLogIngest(getKnownPlayers: () => ReadonlySet<string>)
     if (isPowermudAnnounceLine(plain)) return;
     if (parseBotMetaLine(plain) || /^\[mudwithme\]/i.test(plain)) return;
 
-    const parsed = parsePowermudChatLine(plain);
+    const self = opts.getSelf?.() ?? null;
+    const parsed = parsePowermudChatLine(plain, self);
     if (!parsed) return;
+    if (parsed.kind === "channel" && isDevChannelName(parsed.channel) && !opts.includeDevChannels?.()) {
+      return;
+    }
     tryPushEntry(
       {
         at,
         kind: parsed.kind,
         speaker: parsed.speaker,
         target: parsed.target,
+        channel: parsed.channel,
+        verb: parsed.verb,
         message: parsed.message || parsed.raw,
       },
       out,

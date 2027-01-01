@@ -1,6 +1,8 @@
 import { parseSlashAliasesLine } from "../aliases/slashCommands.js";
 import { runActionSteps } from "../scripting/actionDelay.js";
 import { AliasStore } from "../client/aliases.js";
+import { fireAlert, loadAlerts } from "../client/alerts.js";
+import { lastTellSender } from "../client/commsFilters.js";
 import { HotkeyRulesStore } from "../client/hotkeyRules.js";
 import { WhenRulesStore } from "../client/whenRules.js";
 import {
@@ -12,6 +14,14 @@ import {
   parseClientConfig,
   parseMapImport,
 } from "../client/clientConfig.js";
+import {
+  applyTimestamps,
+  highlightPlayerNamesEnabled,
+  highlightsEnabled,
+  loadHighlightRules,
+  timestampsEnabled,
+} from "../client/highlightsStore.js";
+import { createOutputFilter, loadOutputFilters } from "../client/outputFilters.js";
 import {
   activateSession,
   createSession,
@@ -26,9 +36,12 @@ import { createMudConnection } from "../client/relayClient.js";
 import { createMapApi } from "../client/mapApi.js";
 import { BrowserMapStore } from "../client/mapStore.js";
 import { resendOnEnterEnabled, setResendOnEnter } from "../client/resendOnEnter.js";
+import { startSessionLogger, type SessionLogger } from "../client/sessionLog.js";
 import { isSlashRepeatManageLine, parseSlashRepeatLine } from "../client/slashRepeat.js";
 import { ClientRuntime } from "../client/runtime.js";
 import { EsetLoginSync } from "../game/esetSync.js";
+import { applyHighlights, compileHighlights } from "../highlights/engine.js";
+import { playerNameHighlightRules, toHighlightRuleInputs } from "../highlights/starter.js";
 import { setAnsiSkin, type AnsiSkin } from "./ansiHtml.js";
 import {
   createAliasAutocomplete,
@@ -51,6 +64,7 @@ import {
   parseSlashWhenLine,
 } from "../when/slashWhen.js";
 import { createMudTerminal } from "./mudTerminal.js";
+import { createQolSettingsMenu } from "./qolSettingsMenu.js";
 import { createSidePanel } from "./sidePanel.js";
 import { applyTelnetKeyAction, TelnetLineEditor } from "./telnetLineEditor.js";
 import {
@@ -105,12 +119,71 @@ const aliasMenuOpenBtn = byId<HTMLButtonElement>("alias-menu-open");
 const whenMenuOpenBtn = byId<HTMLButtonElement>("when-menu-open");
 const hotkeyMenuOpenBtn = byId<HTMLButtonElement>("hotkey-menu-open");
 const resendOnEnterChk = byId<HTMLInputElement>("resend-on-enter");
+const qolSettingsOpenBtn = document.getElementById("qol-settings-open") as HTMLButtonElement | null;
+const findScrollbackBtn = document.getElementById("find-scrollback") as HTMLButtonElement | null;
 
 const mudTerm = createMudTerminal(logEl, 10_000);
 const aliases = new AliasStore();
 const whenRules = new WhenRulesStore();
 const hotkeyRules = new HotkeyRulesStore();
 const connection = createMudConnection(defaultMudWebSocketUrl(location, __MUD_WS_URL__));
+const outputFilter = createOutputFilter(() => loadOutputFilters());
+let sessionLogger: SessionLogger | null = null;
+let lastLowHealthAlertAt = 0;
+
+function rebuildHighlightCompiled() {
+  const rules = loadHighlightRules();
+  const inputs = toHighlightRuleInputs(rules);
+  if (highlightPlayerNamesEnabled() && runtime) {
+    inputs.push(
+      ...toHighlightRuleInputs(playerNameHighlightRules(runtime.discoveredPlayers().slice(0, 80))),
+    );
+  }
+  return compileHighlights(inputs);
+}
+
+function writeMudOutput(text: string, opts?: { secret?: boolean }): void {
+  if (!text) return;
+  sessionLogger?.append(text, { secret: opts?.secret === true });
+  if (opts?.secret) {
+    mudTerm.write(text);
+    return;
+  }
+  let visible = outputFilter.filterChunk(text);
+  if (highlightsEnabled()) {
+    visible = applyHighlights(visible, rebuildHighlightCompiled());
+  }
+  visible = applyTimestamps(visible, timestampsEnabled());
+  mudTerm.write(visible);
+}
+
+function startTellTo(name: string): void {
+  const target = name.trim();
+  if (!target || passwordMode()) return;
+  loadDisplayIntoEditor(`tell ${target} `);
+  syncInputFromEditor();
+  sidePanel.setExpanded(true);
+  sidePanel.clearUnread();
+  input.focus();
+}
+
+function syncMobileCommsBadge(count: number): void {
+  const btn = document.getElementById("mobile-comms");
+  if (!btn) return;
+  let badge = btn.querySelector(".mobile-unread-badge") as HTMLElement | null;
+  if (count <= 0) {
+    badge?.remove();
+    btn.classList.remove("mobile-action-unread");
+    return;
+  }
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "mobile-unread-badge";
+    btn.append(badge);
+  }
+  badge.textContent = count > 99 ? "99+" : String(count);
+  btn.classList.add("mobile-action-unread");
+}
 
 const META_ANSI = "\x1b[90m";
 const ECHO_ANSI = "\x1b[33m";
@@ -118,11 +191,11 @@ const ERROR_ANSI = "\x1b[31m";
 const RESET = "\x1b[0m";
 
 function meta(text: string): void {
-  mudTerm.write(`\n${META_ANSI}[playpowermud] ${text}${RESET}\n`);
+  writeMudOutput(`\n${META_ANSI}[playpowermud] ${text}${RESET}\n`);
 }
 
 function errorLine(text: string): void {
-  mudTerm.write(`\n${ERROR_ANSI}[playpowermud] ${text}${RESET}\n`);
+  writeMudOutput(`\n${ERROR_ANSI}[playpowermud] ${text}${RESET}\n`);
 }
 
 // ---- skin -----------------------------------------------------------------------------
@@ -328,6 +401,8 @@ let runtime: ClientRuntime | null = null;
 const sidePanel = createSidePanel({
   mount: sidePanelMount,
   onCommsClear: () => runtime?.clearComms(),
+  onReplyTo: (name) => startTellTo(name),
+  onUnreadChange: (count) => syncMobileCommsBadge(count),
 });
 
 let worldPanel: ReturnType<typeof createWorldPanel> | null = null;
@@ -342,8 +417,14 @@ const appMenu = createAppMenu(appMenuBtn, appMenuPanel);
 const aliasMenu = createAliasMenu(aliases, { onClose: clientDialogOnClose });
 const whenMenu = createWhenMenu(whenRules, { onClose: clientDialogOnClose });
 const hotkeyMenu = createHotkeyMenu(hotkeyRules, { onClose: clientDialogOnClose });
+const qolMenu = createQolSettingsMenu({
+  onClose: clientDialogOnClose,
+  onChange: () => {
+    outputFilter.reset();
+  },
+});
 function clientDialogOpen(): boolean {
-  return aliasMenu.isOpen() || whenMenu.isOpen() || hotkeyMenu.isOpen();
+  return aliasMenu.isOpen() || whenMenu.isOpen() || hotkeyMenu.isOpen() || qolMenu.isOpen();
 }
 
 aliasMenuOpenBtn.addEventListener("click", () => {
@@ -358,13 +439,32 @@ hotkeyMenuOpenBtn.addEventListener("click", () => {
   appMenu.setOpen(false);
   hotkeyMenu.open();
 });
+qolSettingsOpenBtn?.addEventListener("click", () => {
+  appMenu.setOpen(false);
+  qolMenu.open();
+});
+findScrollbackBtn?.addEventListener("click", () => {
+  appMenu.setOpen(false);
+  mudTerm.setFindBarOpen(true);
+});
 
 document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "f" || e.key === "F")) {
+    e.preventDefault();
+    mudTerm.setFindBarOpen(true);
+    return;
+  }
+  if (e.key === "Escape" && mudTerm.isFindBarOpen()) {
+    e.preventDefault();
+    mudTerm.setFindBarOpen(false);
+    return;
+  }
   if (e.key === "Escape" && clientDialogOpen()) {
     e.preventDefault();
     if (aliasMenu.isOpen()) aliasMenu.close();
     else if (whenMenu.isOpen()) whenMenu.close();
-    else hotkeyMenu.close();
+    else if (hotkeyMenu.isOpen()) hotkeyMenu.close();
+    else qolMenu.close();
     return;
   }
   if (e.key === "Escape" && appMenu.isOpen()) {
@@ -447,29 +547,44 @@ connection.on("status", (status, reason) => {
   renderStatus(status);
   if (status === "connected") {
     meta("Connected to Powermud.");
+    outputFilter.reset();
     runtime?.onConnected();
+    void (async () => {
+      await sessionLogger?.end();
+      sessionLogger = await startSessionLogger({ character: runtime?.state.character ?? null });
+    })();
   } else if (status === "closed") {
     serverEcho = false;
     syncPasswordMode();
     esetSync.leaveGame();
     meta(`Disconnected${reason ? ` (${reason})` : ""}. Press Enter or Reconnect to reconnect.`);
     runtime?.onDisconnected();
+    fireAlert(
+      "disconnect",
+      { title: "playpowermud", body: reason ? `Disconnected (${reason})` : "Disconnected", force: true },
+      { settings: loadAlerts() },
+    );
+    void sessionLogger?.end().then(() => {
+      sessionLogger = null;
+    });
   }
 });
 connection.on("data", (text) => {
   if (!runtime) {
-    mudTerm.write(text);
+    writeMudOutput(text);
     return;
   }
   const phaseBefore = runtime.state.phase;
   const { visible, send } = esetSync.consume(text);
   if (visible) {
-    mudTerm.write(visible);
+    writeMudOutput(visible, { secret: passwordMode() });
     runtime.onMudData(visible);
+    maybeFireVitalsAlerts();
   }
   if (phaseBefore !== "in-game" && runtime.state.phase === "in-game") {
     const query = esetSync.onEnteredGame();
     if (query) sendQuiet(query);
+    if (sessionLogger) sessionLogger.setCharacter(runtime.state.character);
   } else if (runtime.state.phase !== "in-game") {
     esetSync.leaveGame();
   }
@@ -478,6 +593,26 @@ connection.on("data", (text) => {
     for (const wire of whenRules.commandsForOutput(visible)) sendAutomationLine(wire);
   }
 });
+
+function maybeFireVitalsAlerts(): void {
+  if (!runtime) return;
+  const settings = loadAlerts();
+  const v = runtime.state.vitals;
+  if (v?.hp != null && v.hpMax && v.hpMax > 0) {
+    const pct = (100 * v.hp) / v.hpMax;
+    if (pct <= settings.lowHealthPct) {
+      const now = Date.now();
+      if (now - lastLowHealthAlertAt > 15_000) {
+        lastLowHealthAlertAt = now;
+        fireAlert(
+          "lowHealth",
+          { title: "Low health", body: `HP ${v.hp}/${v.hpMax} (${Math.round(pct)}%)` },
+          { settings },
+        );
+      }
+    }
+  }
+}
 connection.on("echo", (on) => {
   serverEcho = on;
   syncPasswordMode();
@@ -824,7 +959,9 @@ function isClientSlashAction(line: string): boolean {
     isSlashAliasUndefinePrefix(text) ||
     parseSlashAliasesLine(text) ||
     isSlashHotkeyManageLine(text) ||
-    isSlashWhenManageLine(text)
+    isSlashWhenManageLine(text) ||
+    isSlashRepeatManageLine(text) ||
+    /^\/r(?:eply)?(?:\s|$)/i.test(text)
   );
 }
 
@@ -910,8 +1047,8 @@ function submitLine(wire: string, display: string, opts?: { expandClient?: boole
     return;
   }
   const secret = passwordMode();
-  if (!secret) mudTerm.write(`${ECHO_ANSI}${display}${RESET}\n`);
-  else mudTerm.write("\n");
+  if (!secret) writeMudOutput(`${ECHO_ANSI}${display}${RESET}\n`);
+  else writeMudOutput("\n", { secret: true });
   try {
     if (secret) {
       connection.sendLine(wire);
@@ -931,8 +1068,20 @@ function submitLine(wire: string, display: string, opts?: { expandClient?: boole
   mudTerm.scrollToBottom();
 }
 
-/** Client slash commands (`/alias`, `/when`, …); true when the line was handled locally. */
+/** Client slash commands (`/alias`, `/when`, `/r`, …); true when the line was handled locally. */
 function handleSlashCommand(line: string): boolean {
+  const reply = line.trim().match(/^\/r(?:eply)?(?:\s+(.*))?$/i);
+  if (reply) {
+    const rest = (reply[1] ?? "").trim();
+    const who = lastTellSender(runtime?.commsSnapshot() ?? []);
+    if (!who) {
+      errorLine("No recent tell to reply to.");
+      return true;
+    }
+    if (rest) submitLine(`tell ${who} ${rest}`, `tell ${who} ${rest}`);
+    else startTellTo(who);
+    return true;
+  }
   const unhotkey = parseSlashUnhotkeyLine(line);
   if (unhotkey) {
     if (!unhotkey.ok) errorLine(unhotkey.reason);
@@ -1074,7 +1223,8 @@ form.addEventListener("submit", (e) => {
       parseSlashAliasesLine(display) ||
       isSlashHotkeyManageLine(display) ||
       isSlashWhenManageLine(display) ||
-      isSlashRepeatManageLine(display))
+      isSlashRepeatManageLine(display) ||
+      /^\/r(?:eply)?(?:\s|$)/i.test(display))
   ) {
     pushCommandHistory({ wire: display, display });
     clearHistoryBrowse();
@@ -1190,10 +1340,24 @@ async function boot(): Promise<void> {
   runtime.on((msg) => worldPanel?.onMessage(msg));
   runtime.onComms((entry, all, updated) => {
     if (updated && entry) sidePanel.updateCommsEntry(entry);
-    else if (entry) sidePanel.appendCommsEntry(entry);
-    else sidePanel.syncComms(all);
+    else if (entry) {
+      sidePanel.appendCommsEntry(entry);
+      if (entry.kind === "tell" && entry.speaker !== "You") {
+        fireAlert(
+          "tell",
+          { title: `Tell from ${entry.speaker}`, body: entry.message.slice(0, 140) },
+          { settings: loadAlerts() },
+        );
+      }
+    } else sidePanel.syncComms(all);
   });
-  runtime.state.on(() => syncPasswordMode());
+  runtime.state.on((ev) => {
+    syncPasswordMode();
+    if (ev.type === "death") {
+      fireAlert("death", { title: "You died", body: ev.text?.slice(0, 140) || "Death", force: true }, { settings: loadAlerts() });
+    }
+    if (sessionLogger && runtime?.state.character) sessionLogger.setCharacter(runtime.state.character);
+  });
   sidePanel.syncComms(runtime.commsSnapshot());
   mapApiFn = createMapApi(runtime);
   worldPanel = createWorldPanel({ mount: mapPanelMount, api: mapApiFn });
@@ -1201,9 +1365,12 @@ async function boot(): Promise<void> {
   const name = activeSessionName();
   meta(
     `Session “${name}”: ${rooms === 0 || source === "empty" ? "empty map until you explore" : `${rooms} rooms`}. ` +
-      `Aliases: ${aliases.names().length}. Type /alias NAME EXPANSION to add one.`,
+      `Aliases: ${aliases.names().length}. Type /alias NAME EXPANSION to add one. /r replies to the last tell.`,
   );
-  window.addEventListener("pagehide", () => void store.flush());
+  window.addEventListener("pagehide", () => {
+    void store.flush();
+    void sessionLogger?.end();
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") void store.flush();
   });
@@ -1211,6 +1378,7 @@ async function boot(): Promise<void> {
     mudSessionEstablished = true;
     renderStatus("connected");
     runtime.onConnected();
+    sessionLogger = await startSessionLogger({ character: runtime.state.character });
   } else {
     connect();
   }

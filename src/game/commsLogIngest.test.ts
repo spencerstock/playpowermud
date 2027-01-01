@@ -41,6 +41,34 @@ test("ingest allows tell always; say only for You or known players", () => {
   assert.equal(knownSay.added.length, 1);
 });
 
+test("ingest captures guild/group channels and skips [dev] by default", () => {
+  const ingest = createCommsLogIngest(() => new Set());
+  const guild = ingest.ingestLogText("[Assassin] Weaver : hello guild\n");
+  assert.equal(guild.added.length, 1);
+  assert.equal(guild.added[0]!.kind, "channel");
+  assert.equal(guild.added[0]!.channel, "Assassin");
+
+  const group = ingest.ingestLogText("[group] Bob : need heal\n");
+  assert.equal(group.added.length, 1);
+  assert.equal(group.added[0]!.channel, "group");
+
+  const dev = ingest.ingestLogText("[dev] Imm : secret\n");
+  assert.equal(dev.added.length, 0);
+
+  const withDev = createCommsLogIngest(() => new Set(), { includeDevChannels: () => true });
+  assert.equal(withDev.ingestLogText("[dev] Imm : secret\n").added.length, 1);
+});
+
+test("ingest captures known-player emotes", () => {
+  const known = new Set(["lorax"]);
+  const ingest = createCommsLogIngest(() => known, { getSelf: () => "Wybie" });
+  const hit = ingest.ingestLogText("Lorax pokes you in the ribs.\n");
+  assert.equal(hit.added.length, 1);
+  assert.equal(hit.added[0]!.kind, "emote");
+  const miss = ingest.ingestLogText("Stranger smiles happily.\n");
+  assert.equal(miss.added.length, 0);
+});
+
 test("ingest skips tell/shout/announce replay log blocks", () => {
   const ingest = createCommsLogIngest(() => new Set());
   const block = [

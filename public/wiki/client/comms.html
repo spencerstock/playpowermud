@@ -22,12 +22,12 @@
 
     <main class="wiki-main" id="wiki-main">
       <h2>Comms panel</h2>
-      <p class="wiki-lede">Tells, room says, and shouts in a side panel — guild chat and announce lines stay in the main log.</p>
+      <p class="wiki-lede">Tells, room says, shouts, guild/group channels, and emotes in a side panel — with quick reply and filters.</p>
 
       <h3>Open the panel</h3>
       <ul>
         <li><kbd>Alt</kbd>+<kbd>C</kbd> (<strong>Option+C</strong> on macOS) toggles expand/collapse.</li>
-        <li>On mobile, tap <strong>Comms</strong> in the bottom bar.</li>
+        <li>On mobile, tap <strong>Comms</strong> in the bottom bar. An unread badge appears while the panel is collapsed.</li>
       </ul>
 
       <h3>What gets captured</h3>
@@ -35,13 +35,21 @@
         <li><strong>Tells</strong> — incoming and your outgoing tells</li>
         <li><strong>Says</strong> — room speech (yours always; others only if they are in the client’s known-player list)</li>
         <li><strong>Shouts</strong> — always shown</li>
+        <li><strong>Guild channels</strong> — lines like <code>[Assassin] Name : …</code></li>
+        <li><strong>Group chat</strong> — <code>[group] Name : …</code></li>
+        <li><strong>Emotes</strong> — player soul commands (known players only)</li>
       </ul>
-      <p>Each line has a timestamp. The panel keeps up to <strong>400</strong> recent entries.</p>
       <p>
-        Powermud channels (<code>[guild]</code>, group chat, fields, etc.) are <em>not</em> copied into
-        this panel — read them in the main terminal (use <code>eset</code> colors from
-        <a href="/wiki/client/terminal.html">Terminal &amp; colors</a>).
+        Dev / immortal channels (<code>[dev]</code>, <code>[imm]</code>, …) are <em>not</em> copied into the panel
+        unless you enable them under <strong>Menu → Comms &amp; terminal</strong>.
       </p>
+      <p>Each line has a timestamp. The panel keeps up to <strong>400</strong> recent entries. Use the filter chips to hide kinds.</p>
+
+      <h3>Quick reply</h3>
+      <ul>
+        <li>Tap or click a speaker name to start <code>tell Name </code> in the command line.</li>
+        <li><code>/r</code> or <code>/reply</code> replies to the last player who told you. <code>/r hello</code> sends immediately.</li>
+      </ul>
 
       <h3>Per character</h3>
       <p>
@@ -51,7 +59,8 @@
 
       <div class="wiki-callout">
         If a tell or say is missing here, check the main log — parsing waits for a full line, and some
-        lines are filtered (e.g. replay blocks, announce spam).
+        lines are filtered (e.g. replay blocks, announce spam). More display options live under
+        <strong>Menu → Comms &amp; terminal</strong> (highlights, alerts, output filters, session logs).
       </div>
     </main>
 
