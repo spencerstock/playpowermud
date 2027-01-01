@@ -863,6 +863,10 @@ input[type="text"] {
   vertical-align: middle;
 }
 
+.side-panel-unread[hidden] {
+  display: none !important;
+}
+
 .side-panel-tab-unread {
   font-weight: 700;
 }
