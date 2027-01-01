@@ -10,6 +10,7 @@ import { Mapper, type MapperEvent } from "../mapper/Mapper.js";
 import { roomDisplayTitle } from "../mapper/roomTitle.js";
 import type { MapArea, MapRoom } from "../mapper/types.js";
 import { stripAnsi } from "../session/scrollback.js";
+import { loadCommsFilters } from "./commsFilters.js";
 import type { BrowserMapStore } from "./mapStore.js";
 
 /** Trailing room lines (e.g. "There is one …") often follow the [HP:] prompt by a few ms. */
@@ -78,7 +79,10 @@ export class ClientRuntime {
 
   /** Names that count as players for says in the comms tab (tells/shouts always count). */
   private readonly players = new Set<string>([...knownPlayerRegistry().keys()]);
-  private readonly comms = createCommsLogIngest(() => this.players);
+  private readonly comms = createCommsLogIngest(() => this.players, {
+    getSelf: () => this.state.character,
+    includeDevChannels: () => loadCommsFilters().includeDev,
+  });
   private commsKey: string | null = null;
   private commsEntries: CommsEntry[] = [];
   private commsListeners = new Set<(entry: CommsEntry | null, all: CommsEntry[], updated?: boolean) => void>();
@@ -227,6 +231,11 @@ export class ClientRuntime {
 
   commsSnapshot(): CommsEntry[] {
     return this.commsEntries.slice();
+  }
+
+  /** Confirmed player names (for display highlights). */
+  discoveredPlayers(): string[] {
+    return [...this.players];
   }
 
   clearComms(): void {
