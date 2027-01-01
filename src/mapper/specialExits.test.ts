@@ -155,7 +155,8 @@ test("view layout: stacked rooms get their own cells and aside rooms sit beside 
 test("view layout: vessel center still appears without expanding off-map links", () => {
   const map = WorldMap.empty("test");
   const plane = map.newPlane("aside", undefined, "vessel");
-  const deck = map.createRoom({ plane: plane.id, x: 3, y: 4, z: 0, tags: ["vessel"] });
+  const deck = map.createRoom({ plane: plane.id, x: 3, y: 4, z: 0 });
+  deck.tags.push("vessel");
   const lay = layoutAround(map, deck.id, { radius: 5 });
   assert.equal(lay.cells.size, 1);
   assert.deepEqual(lay.cells.get(deck.id), { x: 3, y: 4, z: 0 });

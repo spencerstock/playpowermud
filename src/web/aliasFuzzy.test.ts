@@ -26,11 +26,13 @@ test("mergeAutocompleteNames prefers slash commands on bare /", () => {
     "/aliases",
     "/hotkey",
     "/repeat",
+    "/stop",
     "/to",
     "/unalias",
     "/unhotkey",
     "/unwhen",
     "/when",
+    "/wiki",
     "/wp",
   ]);
 });

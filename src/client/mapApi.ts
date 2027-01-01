@@ -21,10 +21,16 @@ function need<T>(v: T | undefined | null, msg: string): T {
   return v;
 }
 
+/** Default `/to` avoids player-tagged dangerous/PK rooms (soft avoid unless strictAvoid). */
+const DEFAULT_SAFE_AVOID = ["pk", "dangerous", "danger", "no-walk"];
+
 function pathOpts(body: Record<string, unknown>): PathOptions {
+  const avoidIn = Array.isArray(body.avoid) ? body.avoid.map(String) : [];
+  const safe = body.safe !== false;
+  const avoid = safe ? [...new Set([...DEFAULT_SAFE_AVOID, ...avoidIn])] : avoidIn.length ? avoidIn : undefined;
   return resolvePathOptions({
-    maxDanger: typeof body.maxDanger === "number" ? body.maxDanger : undefined,
-    avoid: Array.isArray(body.avoid) ? body.avoid.map(String) : undefined,
+    maxDanger: typeof body.maxDanger === "number" ? body.maxDanger : safe ? 2 : undefined,
+    avoid,
     strictAvoid: body.strictAvoid === true ? true : undefined,
     preferAvoid: Array.isArray(body.preferAvoid) ? body.preferAvoid.map(String) : undefined,
     allowSpecial: body.allowSpecial === false ? false : undefined,
@@ -42,9 +48,18 @@ function roomDescriptionSnippet(room: MapRoom, max = 360): string | null {
 export function createMapApi(game: ClientRuntime) {
   const store = game.mapStore;
   const map = store.map;
+  const fallbackRoom = (): MapRoom | undefined => {
+    const rooms = map.rooms();
+    if (!rooms.length) return undefined;
+    // Prefer a room with the most confirmed links (arena hub), else first id.
+    return [...rooms].sort((a, b) => Object.keys(b.links).length - Object.keys(a.links).length || a.id.localeCompare(b.id))[0];
+  };
   const room = (ref: unknown): MapRoom => {
-    const r = typeof ref === "string" && ref ? map.resolve(ref) : game.mapper.current();
-    return need(r, typeof ref === "string" && ref ? `No room matches "${ref}"` : "Position unknown");
+    const r =
+      typeof ref === "string" && ref
+        ? map.resolve(ref)
+        : game.mapper.current() ?? fallbackRoom();
+    return need(r, typeof ref === "string" && ref ? `No room matches "${ref}"` : "No mapped rooms yet");
   };
   const brief = (r: MapRoom | undefined) => game.briefRoom(r);
 
@@ -183,6 +198,29 @@ export function createMapApi(game: ClientRuntime) {
         r.title = b.title;
       }
       if (typeof b.note === "string" && b.note) r.notes.push(b.note);
+      if (Array.isArray(b.notes)) {
+        r.notes = (b.notes as unknown[]).map(String).map((s) => s.trim()).filter(Boolean);
+      }
+      if (typeof b.clearNotes === "boolean" && b.clearNotes) r.notes = [];
+      if (Array.isArray(b.addTags)) {
+        for (const raw of b.addTags as unknown[]) {
+          const tag = String(raw).trim().toLowerCase();
+          if (tag && !r.tags.includes(tag)) r.tags.push(tag);
+        }
+      }
+      if (Array.isArray(b.removeTags)) {
+        const drop = new Set((b.removeTags as unknown[]).map((t) => String(t).trim().toLowerCase()));
+        r.tags = r.tags.filter((t) => !drop.has(t));
+      }
+      if (Array.isArray(b.tags)) {
+        r.tags = [
+          ...new Set((b.tags as unknown[]).map(String).map((s) => s.trim().toLowerCase()).filter(Boolean)),
+        ];
+      }
+      if (b.danger === null) delete r.danger;
+      else if (typeof b.danger === "number" && Number.isFinite(b.danger)) {
+        r.danger = Math.max(0, Math.min(5, Math.round(b.danger)));
+      }
       if (Array.isArray(b.exits)) {
         r.exits = [
           ...new Set(
@@ -197,6 +235,22 @@ export function createMapApi(game: ClientRuntime) {
       map.touch();
       store.schedule();
       return { room: describeRoom(map, r) };
+    }
+    if (p === "/api/map/here" && m === "POST") {
+      const r = room(need(b.room, "room required"));
+      game.mapper.setPosition(r.id);
+      store.schedule();
+      return { room: brief(r), here: true };
+    }
+    if (p === "/api/map/merge" && m === "POST") {
+      const keep = room(need(b.keep, "keep required"));
+      const drop = room(need(b.drop, "drop required"));
+      if (keep.id === drop.id) throw new ApiError("Cannot merge a room with itself");
+      const ok = map.mergeRooms(keep.id, drop.id);
+      if (!ok) throw new ApiError("Merge failed");
+      if (game.mapper.position === drop.id) game.mapper.setPosition(keep.id);
+      store.schedule();
+      return { room: describeRoom(map, map.room(keep.id)!), merged: drop.id };
     }
     if (p === "/api/map/link" && m === "POST") {
       const from = room(b.from);

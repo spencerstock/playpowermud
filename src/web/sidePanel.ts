@@ -1,15 +1,20 @@
 import type { CommsEntry } from "../game/commsLogIngest.js";
 import { createChatPanel } from "./chatPanel.js";
 
+export type SidePanelTab = "comms" | "wiki" | "party" | "notes" | "skills";
+
 export type SidePanel = {
   syncComms: (entries: CommsEntry[]) => void;
   appendCommsEntry: (entry: CommsEntry, notify?: boolean) => void;
   updateCommsEntry: (entry: CommsEntry) => void;
   setExpanded: (on: boolean) => void;
   toggleExpanded: () => void;
+  setTab: (tab: SidePanelTab) => void;
+  mounts: Record<SidePanelTab, HTMLElement>;
 };
 
 const EXPANDED_LS = "playpowermud-side-panel-expanded";
+const TAB_LS = "playpowermud-side-panel-tab";
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -28,7 +33,21 @@ function readExpanded(): boolean {
   return false;
 }
 
-/** Comms side panel: tells, says, and shouts parsed from the MUD stream. */
+function readTab(): SidePanelTab {
+  const v = localStorage.getItem(TAB_LS);
+  if (v === "wiki" || v === "party" || v === "notes" || v === "skills" || v === "comms") return v;
+  return "comms";
+}
+
+const TAB_LABELS: { id: SidePanelTab; label: string }[] = [
+  { id: "comms", label: "Comms" },
+  { id: "wiki", label: "Wiki" },
+  { id: "party", label: "Party" },
+  { id: "notes", label: "Notes" },
+  { id: "skills", label: "Skills" },
+];
+
+/** Side panel: comms plus wiki / party / notes / skills tabs. */
 export function createSidePanel(opts: { mount: HTMLElement; onCommsClear?: () => void }): SidePanel {
   const root = opts.mount;
   root.classList.add("side-panel-root");
@@ -36,19 +55,27 @@ export function createSidePanel(opts: { mount: HTMLElement; onCommsClear?: () =>
 
   const bar = el("div", { class: "side-panel-bar" });
   const tabs = el("div", { class: "side-panel-tabs", role: "tablist" });
-  const tabComms = el("button", {
-    type: "button",
-    class: "side-panel-tab side-panel-tab-active",
-    role: "tab",
-    "aria-selected": "true",
-    "data-tab": "comms",
-  }, "Comms");
-  tabs.append(tabComms);
+  const tabButtons = new Map<SidePanelTab, HTMLButtonElement>();
+  for (const t of TAB_LABELS) {
+    const btn = el(
+      "button",
+      {
+        type: "button",
+        class: "side-panel-tab",
+        role: "tab",
+        "aria-selected": "false",
+        "data-tab": t.id,
+      },
+      t.label,
+    );
+    tabButtons.set(t.id, btn);
+    tabs.append(btn);
+  }
 
   const collapseBtn = el("button", {
     type: "button",
     class: "side-panel-collapse",
-    title: "Collapse comms panel (Option+C)",
+    title: "Collapse side panel (Option+C)",
   }, "◂");
 
   const clearBtn = el("button", {
@@ -59,11 +86,28 @@ export function createSidePanel(opts: { mount: HTMLElement; onCommsClear?: () =>
   bar.append(collapseBtn, tabs, clearBtn);
 
   const body = el("div", { class: "side-panel-body" });
-  const commsMount = el("div", { class: "side-panel-pane", "data-pane": "comms" });
-  body.append(commsMount);
+  const mounts = {} as Record<SidePanelTab, HTMLElement>;
+  for (const t of TAB_LABELS) {
+    const pane = el("div", { class: "side-panel-pane", "data-pane": t.id, hidden: "" });
+    mounts[t.id] = pane;
+    body.append(pane);
+  }
   root.append(bar, body);
 
   let expanded = readExpanded();
+  let activeTab: SidePanelTab = readTab();
+
+  function setTab(tab: SidePanelTab): void {
+    activeTab = tab;
+    localStorage.setItem(TAB_LS, tab);
+    for (const [id, btn] of tabButtons) {
+      const on = id === tab;
+      btn.classList.toggle("side-panel-tab-active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      mounts[id].hidden = !on;
+    }
+    clearBtn.hidden = tab !== "comms";
+  }
 
   function setExpanded(on: boolean): void {
     expanded = on;
@@ -71,24 +115,29 @@ export function createSidePanel(opts: { mount: HTMLElement; onCommsClear?: () =>
     root.setAttribute("aria-expanded", on ? "true" : "false");
     body.hidden = !on;
     collapseBtn.textContent = on ? "◂" : "▸";
-    collapseBtn.title = on ? "Collapse comms panel (Option+C)" : "Expand comms panel (Option+C)";
+    collapseBtn.title = on ? "Collapse side panel (Option+C)" : "Expand side panel (Option+C)";
     localStorage.setItem(EXPANDED_LS, on ? "1" : "0");
   }
 
   const chat = createChatPanel({
-    mount: commsMount,
+    mount: mounts.comms,
     embedded: true,
     onNewEntry: () => {
       if (!expanded) setExpanded(true);
+      setTab("comms");
     },
   });
 
-  tabComms.addEventListener("click", () => {
-    if (!expanded) setExpanded(true);
-  });
+  for (const [id, btn] of tabButtons) {
+    btn.addEventListener("click", () => {
+      setTab(id);
+      if (!expanded) setExpanded(true);
+    });
+  }
   collapseBtn.addEventListener("click", () => setExpanded(!expanded));
   clearBtn.addEventListener("click", () => opts.onCommsClear?.());
 
+  setTab(activeTab);
   setExpanded(expanded);
 
   return {
@@ -105,5 +154,7 @@ export function createSidePanel(opts: { mount: HTMLElement; onCommsClear?: () =>
     toggleExpanded() {
       setExpanded(!expanded);
     },
+    setTab,
+    mounts,
   };
 }

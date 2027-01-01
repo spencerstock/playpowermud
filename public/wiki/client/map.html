@@ -46,17 +46,23 @@
       <p>
         <strong>Waypoints:</strong> <code>/wp NAME</code> saves your current room; search and
         <code>/to NAME</code> resolve waypoint names (same as room ids and titles). <code>/to</code>
-        shows a path as MUD commands — it does not auto-walk yet (no speedwalk or click-to-walk).
+        prints a path as MUD commands. With <strong>Allow auto-walk</strong> enabled in Menu, the room
+        inspector <strong>Walk</strong> control (and <code>/to</code>) steps that path one command at a
+        time and stops on combat, low HP, an unexpected room, or <code>/stop</code>. Paths avoid rooms
+        tagged PK/dangerous or rated danger&nbsp;&gt;&nbsp;2 when another route exists.
+      </p>
+      <p>
+        Room inspector extras: notes, danger rating, PK tag, <strong>I'm here</strong> (fix position),
+        merge duplicate rooms, death marker (<code>/to death</code>), and a Wiki link for known areas.
       </p>
 
       <h3 id="your-map">Your map</h3>
       <p>
-        Each session starts with an empty map. Nothing is preloaded from a shared world file.
-        Rooms and exits are added only as you walk them.
-        That graph belongs to the session and is saved in <strong>IndexedDB</strong> on this browser.
-        The game does not include a world map. <strong>Export map</strong> / <strong>Import map</strong>
-        in the menu move a map on its own. <strong>Export config</strong> / <strong>Import config</strong>
-        save or add a whole session, including its map.
+        Each session starts with an empty map. Rooms and exits are added as you walk them.
+        Optionally, Menu → <strong>Load starter map…</strong> loads a sanitized Newbie Arena graph
+        (no secret exits) into this session. That graph belongs to the session and is saved in
+        <strong>IndexedDB</strong> on this browser.
+        <strong>Export map</strong> / <strong>Import map</strong> in the menu move a map on its own.
         Written walks: <a href="/wiki/world/directions.html">Walking directions</a> and
         <a href="/wiki/world/underdark.html">Underdark directions</a>.
       </p>

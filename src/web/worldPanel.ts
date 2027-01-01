@@ -76,6 +76,14 @@ export type WorldPanelApi = <T>(path: string, body?: unknown) => Promise<T>;
 export type WorldPanelOptions = {
   mount: HTMLElement;
   api: WorldPanelApi;
+  /** Opt-in auto-walk for the selected /to route (only when the host enables the setting). */
+  onWalkTo?: (roomId: string, label: string) => void;
+  /** Open wiki for an area or room title. */
+  onWikiLookup?: (term: string) => void;
+  /** Current death marker room id, if any. */
+  getDeathRoomId?: () => string | null;
+  /** Whether auto-walk is currently allowed by settings. */
+  canAutoWalk?: () => boolean;
 };
 
 const CELL = 30;
@@ -221,10 +229,72 @@ export function createWorldPanel(opts: WorldPanelOptions) {
   const roomInspectTitle = el("div", { class: "world-room-inspect-title" }, "Room");
   const roomInspectActions = el("div", { class: "world-room-inspect-actions" });
   const roomInspectRefresh = el("button", { type: "button", class: "bot-hud-btn", title: "Reload room from map" }, "↻");
-  roomInspectActions.append(roomInspectRefresh);
+  const roomInspectHere = el("button", {
+    type: "button",
+    class: "bot-hud-btn bot-hud-btn-ghost",
+    title: "Set your map position to this room (I'm here)",
+  }, "I'm here");
+  const roomInspectWalk = el("button", {
+    type: "button",
+    class: "bot-hud-btn",
+    title: "Auto-walk here one step at a time (requires Menu → Allow auto-walk)",
+    hidden: "",
+  }, "Walk");
+  const roomInspectWiki = el("button", {
+    type: "button",
+    class: "bot-hud-btn bot-hud-btn-ghost",
+    title: "Look up this area in the wiki",
+    hidden: "",
+  }, "Wiki");
+  roomInspectActions.append(roomInspectRefresh, roomInspectHere, roomInspectWalk, roomInspectWiki);
   roomInspectHead.append(roomInspectTitle, roomInspectActions);
   const roomInspectMeta = el("div", { class: "world-room-inspect-meta" });
   const roomInspectDesc = el("div", { class: "world-room-inspect-desc" });
+  const roomInspectNotesSection = el("section", { class: "world-room-inspect-section" });
+  const roomInspectNotesHead = el("div", { class: "world-room-inspect-section-head" });
+  roomInspectNotesHead.append(el("span", { class: "world-room-inspect-section-title" }, "Notes & safety"));
+  const roomInspectNotesSave = el("button", { type: "button", class: "bot-hud-btn bot-hud-btn-ghost" }, "Save");
+  roomInspectNotesHead.append(roomInspectNotesSave);
+  const roomInspectNotesInput = el("textarea", {
+    class: "world-room-inspect-notes",
+    rows: "3",
+    spellcheck: "true",
+    "aria-label": "Room notes",
+    placeholder: "Private notes for this room…",
+  }) as HTMLTextAreaElement;
+  const roomInspectSafetyRow = el("div", { class: "world-room-inspect-safety" });
+  const roomInspectDanger = el("select", {
+    class: "world-room-inspect-danger",
+    "aria-label": "Danger rating",
+    title: "0 safe … 5 deadly; /to avoids rooms above 2 by default",
+  }) as HTMLSelectElement;
+  roomInspectDanger.append(el("option", { value: "" }, "Danger: —"));
+  for (let i = 0; i <= 5; i++) roomInspectDanger.append(el("option", { value: String(i) }, `Danger ${i}`));
+  const roomInspectPk = el("input", {
+    type: "checkbox",
+    id: "world-room-pk",
+    class: "world-room-inspect-pk",
+  }) as HTMLInputElement;
+  const roomInspectPkLabel = el("label", { class: "world-link-flag", for: "world-room-pk" }, "PK / dangerous");
+  const roomInspectTagsInput = el("input", {
+    type: "text",
+    class: "world-room-inspect-tags",
+    spellcheck: "false",
+    placeholder: "Tags (comma-separated)",
+    "aria-label": "Room tags",
+  }) as HTMLInputElement;
+  roomInspectSafetyRow.append(roomInspectDanger, roomInspectPk, roomInspectPkLabel, roomInspectTagsInput);
+  const roomInspectMergeRow = el("div", { class: "world-room-inspect-merge" });
+  const roomInspectMergeInput = el("input", {
+    type: "text",
+    class: "world-room-inspect-merge-input",
+    placeholder: "Merge duplicate into this room (id/title)",
+    spellcheck: "false",
+    "aria-label": "Merge duplicate room",
+  }) as HTMLInputElement;
+  const roomInspectMergeBtn = el("button", { type: "button", class: "bot-hud-btn bot-hud-btn-ghost" }, "Merge");
+  roomInspectMergeRow.append(roomInspectMergeInput, roomInspectMergeBtn);
+  roomInspectNotesSection.append(roomInspectNotesHead, roomInspectNotesInput, roomInspectSafetyRow, roomInspectMergeRow);
   const roomInspectExitsSection = el("section", { class: "world-room-inspect-section world-room-inspect-exits-section" });
   const roomInspectExitsHead = el("div", { class: "world-room-inspect-section-head" });
   const roomInspectExitsTitle = el("span", { class: "world-room-inspect-section-title" }, "Listed exits");
@@ -304,6 +374,7 @@ export function createWorldPanel(opts: WorldPanelOptions) {
     roomInspectHead,
     roomInspectMeta,
     roomInspectDesc,
+    roomInspectNotesSection,
     roomInspectExitsSection,
     roomInspectSpecialsWrap,
     roomInspectLinksSection,
@@ -560,7 +631,13 @@ export function createWorldPanel(opts: WorldPanelOptions) {
     canvas.classList.toggle("is-map-keyboard", state.mapKeyboard);
     canvas.innerHTML = "";
     if (!v) {
-      canvas.append(el("div", { class: "map-detail-meta" }, "No map position yet — move or `look`."));
+      canvas.append(
+        el(
+          "div",
+          { class: "map-detail-meta" },
+          "No map position yet — move, `look`, search a room, or use I'm here after loading a starter map.",
+        ),
+      );
       return;
     }
     const z = state.z ?? v.z;
@@ -642,7 +719,19 @@ export function createWorldPanel(opts: WorldPanelOptions) {
       if (r.dark) cls.push("wr-dark");
       if ((r.danger ?? 0) >= 3) cls.push("wr-danger");
       if ((r.tags ?? []).length) cls.push("wr-tagged");
+      const deathId = opts.getDeathRoomId?.() ?? null;
+      if (deathId && r.id === deathId) cls.push("wr-death");
       g.append(svg("rect", { x: cx(r.pos.x) - BOX / 2, y: cy(r.pos.y) - BOX / 2, width: BOX, height: BOX, rx: 3, class: cls.join(" ") }));
+      if (deathId && r.id === deathId) {
+        const mark = svg("text", {
+          x: cx(r.pos.x),
+          y: cy(r.pos.y) + 4,
+          class: "wr-death-mark",
+          "text-anchor": "middle",
+        });
+        mark.textContent = "†";
+        g.append(mark);
+      }
       const aside = Object.values(links).some((l) => l.kind === "named" || l.kind === "special");
       if (aside) g.append(svg("circle", { cx: cx(r.pos.x) + BOX / 2, cy: cy(r.pos.y) - BOX / 2, r: 3, class: "wr-aside" }));
       const exits = r.exits ?? [];
@@ -974,6 +1063,14 @@ export function createWorldPanel(opts: WorldPanelOptions) {
     renderInspectMeta(r, id);
     roomInspectDesc.textContent = r.description ?? "";
     roomInspectDesc.hidden = !r.description;
+    roomInspectNotesInput.value = (r.notes ?? []).join("\n");
+    roomInspectDanger.value = r.danger == null ? "" : String(r.danger);
+    const tags = r.tags ?? [];
+    roomInspectPk.checked = tags.includes("pk") || tags.includes("dangerous");
+    roomInspectTagsInput.value = tags.filter((t) => t !== "pk" && t !== "dangerous").join(", ");
+    const canWalk = opts.canAutoWalk?.() === true && !state.inspectHere;
+    roomInspectWalk.hidden = !canWalk;
+    roomInspectWiki.hidden = !(opts.onWikiLookup && (r.area || r.title));
     roomInspectExitsInput.value = (r.exits ?? []).join(", ");
     renderSpecialExitEditors(r);
     roomInspectLinks.replaceChildren();
@@ -1082,6 +1179,72 @@ export function createWorldPanel(opts: WorldPanelOptions) {
       const r = await api<{ room: DescribedRoom }>("/api/map/annotate", { room: id, exits });
       state.inspectRoom = r.room;
       setInspectStatus("Exits saved.");
+      scheduleRefresh(100);
+      renderRoomInspect();
+    } catch (err) {
+      setInspectStatus(String(err instanceof Error ? err.message : err), true);
+    }
+  }
+
+  async function saveRoomNotesSafety(): Promise<void> {
+    const id = state.selected;
+    if (!id) return;
+    const notes = roomInspectNotesInput.value
+      .split(/\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const tags = parseExitTokens(roomInspectTagsInput.value);
+    if (roomInspectPk.checked) {
+      if (!tags.includes("pk")) tags.push("pk");
+      if (!tags.includes("dangerous")) tags.push("dangerous");
+    }
+    const dangerRaw = roomInspectDanger.value;
+    const danger = dangerRaw === "" ? null : Number(dangerRaw);
+    try {
+      const r = await api<{ room: DescribedRoom }>("/api/map/annotate", {
+        room: id,
+        notes,
+        tags,
+        danger,
+      });
+      state.inspectRoom = r.room;
+      setInspectStatus("Notes & safety saved.");
+      scheduleRefresh(100);
+      renderRoomInspect();
+    } catch (err) {
+      setInspectStatus(String(err instanceof Error ? err.message : err), true);
+    }
+  }
+
+  async function setHereFromInspect(): Promise<void> {
+    const id = state.selected;
+    if (!id) return;
+    try {
+      await api("/api/map/here", { room: id });
+      state.inspectHere = true;
+      state.follow = true;
+      follow.classList.add("is-on");
+      setInspectStatus(`Position set to ${id}.`);
+      scheduleRefresh(50);
+      renderRoomInspect();
+    } catch (err) {
+      setInspectStatus(String(err instanceof Error ? err.message : err), true);
+    }
+  }
+
+  async function mergeDuplicateIntoSelected(): Promise<void> {
+    const keep = state.selected;
+    const dropRef = roomInspectMergeInput.value.trim();
+    if (!keep || !dropRef) {
+      setInspectStatus("Enter a duplicate room id or title to merge.", true);
+      return;
+    }
+    if (!confirm(`Merge "${dropRef}" into ${keep}? Links and notes are kept on ${keep}.`)) return;
+    try {
+      const r = await api<{ room: DescribedRoom; merged: string }>("/api/map/merge", { keep, drop: dropRef });
+      state.inspectRoom = r.room;
+      roomInspectMergeInput.value = "";
+      setInspectStatus(`Merged ${r.merged} → ${keep}.`);
       scheduleRefresh(100);
       renderRoomInspect();
     } catch (err) {
@@ -1289,6 +1452,19 @@ export function createWorldPanel(opts: WorldPanelOptions) {
   roomInspectRefresh.addEventListener("click", () => {
     if (state.selected) void loadRoomInspect(state.selected);
   });
+  roomInspectHere.addEventListener("click", () => void setHereFromInspect());
+  roomInspectWalk.addEventListener("click", () => {
+    const r = state.inspectRoom;
+    if (!r || !opts.onWalkTo) return;
+    opts.onWalkTo(r.id, r.title ?? r.id);
+  });
+  roomInspectWiki.addEventListener("click", () => {
+    const r = state.inspectRoom;
+    if (!r || !opts.onWikiLookup) return;
+    opts.onWikiLookup(r.area || r.title || r.id);
+  });
+  roomInspectNotesSave.addEventListener("click", () => void saveRoomNotesSafety());
+  roomInspectMergeBtn.addEventListener("click", () => void mergeDuplicateIntoSelected());
   roomInspectExitsSave.addEventListener("click", () => void saveRoomExits());
   linkFormSave.addEventListener("click", () => void saveRoomLink());
 
