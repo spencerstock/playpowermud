@@ -79,6 +79,25 @@
               <input type="checkbox" id="resend-on-enter" data-keep-app-menu checked />
               Resend last command on Enter
             </label>
+            <label
+              class="app-menu-check"
+              data-keep-app-menu
+              title="Opt-in. Sends one mapped step at a time from Walk on a /to route. Follow PowerMUD rules on automation."
+            >
+              <input type="checkbox" id="auto-walk" data-keep-app-menu />
+              Allow auto-walk (opt-in; follow PowerMUD rules)
+            </label>
+            <div class="app-menu-sep" role="separator"></div>
+            <button
+              type="button"
+              id="starter-map-load"
+              class="app-menu-action"
+              role="menuitem"
+              data-keep-app-menu
+              title="Replace this session’s empty (or current) map with a sanitized Newbie Arena starter"
+            >
+              Load starter map…
+            </button>
             <div class="app-menu-sep" role="separator"></div>
             <button type="button" id="alias-menu-open" class="app-menu-action" role="menuitem" data-keep-app-menu>
               Aliases…

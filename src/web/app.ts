@@ -26,9 +26,18 @@ import { createMudConnection } from "../client/relayClient.js";
 import { createMapApi } from "../client/mapApi.js";
 import { BrowserMapStore } from "../client/mapStore.js";
 import { resendOnEnterEnabled, setResendOnEnter } from "../client/resendOnEnter.js";
+import { autoWalkEnabled, setAutoWalkEnabled } from "../client/autoWalkSetting.js";
+import { loadDeathMarker, saveDeathMarker } from "../client/deathMarkerStore.js";
+import { LootSeenStore } from "../client/lootSeenStore.js";
+import { fetchStarterMap, STARTER_MAP_LABEL } from "../client/starterMap.js";
+import { StepWalker } from "../client/stepWalk.js";
 import { isSlashRepeatManageLine, parseSlashRepeatLine } from "../client/slashRepeat.js";
 import { ClientRuntime } from "../client/runtime.js";
 import { EsetLoginSync } from "../game/esetSync.js";
+import { enrichMudDisplay, mudDisplayOutputNeedsDebounce } from "../game/mudDisplayEnrich.js";
+import { parseLootItemNames } from "../game/lootLines.js";
+import { SkillTrainCostStore } from "../game/skillTrainCostStore.js";
+import { stripAnsi } from "../session/scrollback.js";
 import { setAnsiSkin, type AnsiSkin } from "./ansiHtml.js";
 import {
   createAliasAutocomplete,
@@ -66,6 +75,10 @@ import { createAliasMenu } from "./aliasMenu.js";
 import { createAppMenu } from "./appMenu.js";
 import { createHotkeyMenu } from "./hotkeyMenu.js";
 import { createWhenMenu } from "./whenMenu.js";
+import { createWikiSidePanel } from "./wikiSidePanel.js";
+import { createPartyHealthPanel } from "./partyHealthPanel.js";
+import { createNotebookPanel } from "./notebookPanel.js";
+import { createSkillsLootPanel } from "./skillsLootPanel.js";
 import { DEFAULT_WIKI_PATH, openWikiInNewTab } from "./wikiOpen.js";
 import { mountMobileCommandButtons } from "./mobileButtons.js";
 
@@ -105,6 +118,8 @@ const aliasMenuOpenBtn = byId<HTMLButtonElement>("alias-menu-open");
 const whenMenuOpenBtn = byId<HTMLButtonElement>("when-menu-open");
 const hotkeyMenuOpenBtn = byId<HTMLButtonElement>("hotkey-menu-open");
 const resendOnEnterChk = byId<HTMLInputElement>("resend-on-enter");
+const autoWalkChk = byId<HTMLInputElement>("auto-walk");
+const starterMapLoadBtn = byId<HTMLButtonElement>("starter-map-load");
 
 const mudTerm = createMudTerminal(logEl, 10_000);
 const aliases = new AliasStore();
@@ -160,6 +175,47 @@ function applyResendOnEnter(on: boolean, announce = false): void {
 syncResendOnEnterUi();
 resendOnEnterChk.addEventListener("change", () => {
   applyResendOnEnter(resendOnEnterChk.checked, true);
+});
+
+function syncAutoWalkUi(): void {
+  autoWalkChk.checked = autoWalkEnabled();
+}
+
+function applyAutoWalk(on: boolean, announce = false): void {
+  setAutoWalkEnabled(on);
+  syncAutoWalkUi();
+  if (announce) {
+    meta(
+      on
+        ? "Auto-walk allowed: use Walk on a mapped room (or /to from a button). Follow PowerMUD rules on automation. /stop cancels."
+        : "Auto-walk off — /to prints the path only.",
+    );
+  }
+}
+
+syncAutoWalkUi();
+autoWalkChk.addEventListener("change", () => {
+  applyAutoWalk(autoWalkChk.checked, true);
+});
+
+starterMapLoadBtn.addEventListener("click", () => {
+  appMenu.setOpen(false);
+  if (!sessions) return;
+  const ok = window.confirm(
+    `Load ${STARTER_MAP_LABEL} into “${activeSessionName()}”? This replaces the current session map with a sanitized beginner-area graph (no secret exits).`,
+  );
+  if (!ok) return;
+  void (async () => {
+    try {
+      const doc = await fetchStarterMap();
+      const rooms = Object.keys(doc.rooms).length;
+      await reloadAfter(`Loaded starter map (${rooms} rooms) — reloading…`, () =>
+        BrowserMapStore.importSaved(sessions!.activeId, { baseUpdatedAt: "", doc }),
+      );
+    } catch (err) {
+      errorLine(`Starter map failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  })();
 });
 
 // ---- sessions, config, and map files ----------------------------------------------------
@@ -324,14 +380,141 @@ sessionDeleteBtn.addEventListener("click", () => {
 // ---- panels -----------------------------------------------------------------------------
 
 let runtime: ClientRuntime | null = null;
+let stepWalker: StepWalker | null = null;
+
+const skillCostStore = new SkillTrainCostStore({
+  getCharacter: () => runtime?.snapshot().character ?? null,
+});
+const lootSeenStore = new LootSeenStore({
+  getCharacter: () => runtime?.snapshot().character ?? null,
+});
 
 const sidePanel = createSidePanel({
   mount: sidePanelMount,
   onCommsClear: () => runtime?.clearComms(),
 });
+const partyPanel = createPartyHealthPanel({ mount: sidePanel.mounts.party });
+const notebookPanel = createNotebookPanel({
+  mount: sidePanel.mounts.notes,
+  getCharacter: () => runtime?.snapshot().character ?? null,
+});
+const wikiPanel = createWikiSidePanel({
+  mount: sidePanel.mounts.wiki,
+  onInsertQuest: (quest) => {
+    notebookPanel.insertQuestFromWiki(quest);
+    sidePanel.setTab("notes");
+    meta(`Added quest checklist “${quest.title}” (${quest.steps.length} steps) to Notes.`);
+  },
+});
+const skillsLootPanel = createSkillsLootPanel({
+  mount: sidePanel.mounts.skills,
+  lootStore: lootSeenStore,
+});
 
 let worldPanel: ReturnType<typeof createWorldPanel> | null = null;
 let mapApiFn: ReturnType<typeof createMapApi> | null = null;
+let displayHold = "";
+let displayHoldTimer: ReturnType<typeof setTimeout> | null = null;
+
+function currentDeathRoomId(): string | null {
+  return loadDeathMarker(runtime?.snapshot().character ?? null)?.roomId ?? null;
+}
+
+function stopAutoWalk(announce = true): void {
+  if (!stepWalker?.active) {
+    if (announce) meta("Nothing to stop.");
+    return;
+  }
+  stepWalker.stop("stopped");
+  if (announce) meta("Auto-walk stopped.");
+}
+
+async function startAutoWalkTo(roomId: string, label: string): Promise<void> {
+  if (!runtime || !mapApiFn) throw new Error("Map not ready");
+  if (!autoWalkEnabled()) throw new Error("Auto-walk is off. Enable it in Menu (follow PowerMUD automation rules).");
+  if (!connection.connected) throw new Error("Not connected.");
+  if (stepWalker?.active) stepWalker.stop("stopped");
+  const path = await mapApiFn<{
+    found: boolean;
+    commands: string[];
+    to?: { title?: string | null; id?: string };
+  }>("/api/map/path", { to: roomId });
+  if (!path.found || path.commands.length === 0) throw new Error("No known path from here to that room.");
+  const dest = path.to?.title ?? label ?? path.to?.id ?? roomId;
+  meta(`Auto-walking to ${dest} (${path.commands.length} steps). /stop to cancel.`);
+  stepWalker = new StepWalker(runtime);
+  await stepWalker.start({
+    commands: path.commands,
+    destinationId: roomId,
+    destinationLabel: dest,
+    sendLine: (line) => connection.sendLines([line]),
+    onStatus: (msg) => meta(msg),
+  });
+}
+
+function flushDisplayHold(): void {
+  if (displayHoldTimer) {
+    clearTimeout(displayHoldTimer);
+    displayHoldTimer = null;
+  }
+  if (!displayHold) return;
+  const chunk = displayHold;
+  displayHold = "";
+  writeMudOutput(chunk);
+}
+
+function writeMudOutput(text: string): void {
+  skillCostStore.onCharacterMaybeChanged();
+  lootSeenStore.onCharacterMaybeChanged();
+  const plain = stripAnsi(text);
+  partyPanel.updateFromText(plain);
+  const loot = parseLootItemNames(plain);
+  if (loot.length) {
+    lootSeenStore.markLooted(loot);
+    skillsLootPanel.refreshLoot();
+  }
+  if (/Skill\s+Proficiency|Cost to Train|Current Exp\.?\s*Points/i.test(plain)) {
+    const painted = enrichMudDisplay(text, skillCostStore);
+    mudTerm.write(painted);
+    skillsLootPanel.setSkillsHtml(stripAnsi(painted));
+    sidePanel.setTab("skills");
+  } else {
+    mudTerm.write(text);
+  }
+  // Death marker when the player dies.
+  const snap = runtime?.snapshot();
+  if (snap?.lastDeath && runtime?.mapper.position) {
+    const atIso = new Date(snap.lastDeath.at).toISOString();
+    const marker = loadDeathMarker(snap.character);
+    if (!marker || marker.at !== atIso) {
+      saveDeathMarker(snap.character, {
+        roomId: runtime.mapper.position,
+        title: runtime.mapper.current()?.title ?? null,
+        at: atIso,
+        cause: snap.lastDeath.killer ?? snap.lastDeath.who ?? null,
+      });
+      meta(
+        `Death marked on the map (${runtime.mapper.position}). /to death when you return.`,
+      );
+      worldPanel?.refresh?.();
+    }
+  }
+}
+
+function feedMudDisplay(text: string): void {
+  if (mudDisplayOutputNeedsDebounce(text)) {
+    displayHold += text;
+    if (displayHoldTimer) clearTimeout(displayHoldTimer);
+    displayHoldTimer = setTimeout(() => flushDisplayHold(), 80);
+    return;
+  }
+  if (displayHold) {
+    displayHold += text;
+    flushDisplayHold();
+    return;
+  }
+  writeMudOutput(text);
+}
 
 const clientDialogOnClose = () => {
   mudTerm.scrollToBottom();
@@ -384,7 +567,14 @@ document.addEventListener("keydown", (e) => {
   if (!(e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey)) return;
   if (e.code === "KeyW") {
     e.preventDefault();
-    openWikiInNewTab(DEFAULT_WIKI_PATH);
+    const sel = window.getSelection()?.toString().trim();
+    if (sel && sel.length < 80) {
+      sidePanel.setExpanded(true);
+      sidePanel.setTab("wiki");
+      wikiPanel.lookup(sel);
+    } else {
+      openWikiInNewTab(DEFAULT_WIKI_PATH);
+    }
   } else if (e.code === "KeyM" && worldPanel) {
     e.preventDefault();
     worldPanel.toggleExpanded();
@@ -464,12 +654,15 @@ connection.on("data", (text) => {
   const phaseBefore = runtime.state.phase;
   const { visible, send } = esetSync.consume(text);
   if (visible) {
-    mudTerm.write(visible);
+    feedMudDisplay(visible);
     runtime.onMudData(visible);
   }
   if (phaseBefore !== "in-game" && runtime.state.phase === "in-game") {
     const query = esetSync.onEnteredGame();
     if (query) sendQuiet(query);
+    notebookPanel.reload();
+    skillCostStore.onCharacterMaybeChanged();
+    lootSeenStore.onCharacterMaybeChanged();
   } else if (runtime.state.phase !== "in-game") {
     esetSync.leaveGame();
   }
@@ -813,13 +1006,24 @@ document.addEventListener(
 
 // ---- submit -------------------------------------------------------------------------------
 
-/** `/wp`, `/to`, `/alias`, `/when`, `/hotkey`, and their list/remove forms. Not a MUD command. */
+function parseSlashWikiLine(text: string): { query: string } | null {
+  const m = /^\/wiki(?:\s+(.*))?$/i.exec(text.trim());
+  return m ? { query: (m[1] ?? "").trim() } : null;
+}
+
+function parseSlashStopLine(text: string): boolean {
+  return /^\/stop\s*$/i.test(text.trim());
+}
+
+/** `/wp`, `/to`, `/wiki`, `/stop`, `/alias`, `/when`, `/hotkey`, and their list/remove forms. Not a MUD command. */
 function isClientSlashAction(line: string): boolean {
   const text = line.trim();
   if (!text.startsWith("/")) return false;
   return !!(
     parseSlashWpLine(text) ||
     parseSlashToLine(text) ||
+    parseSlashWikiLine(text) ||
+    parseSlashStopLine(text) ||
     isSlashAliasDefinePrefix(text) ||
     isSlashAliasUndefinePrefix(text) ||
     parseSlashAliasesLine(text) ||
@@ -840,10 +1044,25 @@ async function saveWaypoint(name: string): Promise<void> {
   worldPanel?.refresh?.();
 }
 
-/** `/to` from the command line prints the path. From a button (and anything that button expands) it walks. */
+/** Resolve `/to death` to the saved death marker room when present. */
+async function resolveSlashToRoomIdWithDeath(line: string): Promise<string | null> {
+  const parsed = parseSlashToLine(line);
+  const q = parsed?.query.trim().toLowerCase() ?? "";
+  if (q === "death" || q === "corpse" || q === "body") {
+    const marker = loadDeathMarker(runtime?.snapshot().character ?? null);
+    if (marker?.roomId) return marker.roomId;
+  }
+  return resolveSlashToRoomId(line);
+}
+
+/**
+ * `/to` from the command line prints the path (safe route by default).
+ * With auto-walk enabled, command-line `/to` starts step-walk; buttons always try step-walk when allowed,
+ * otherwise fall back to printing the path (never fire-and-forget the whole route).
+ */
 async function followSlashTo(line: string, walk: boolean): Promise<void> {
   if (!mapApiFn) throw new Error("Map not ready");
-  const roomId = await resolveSlashToRoomId(line);
+  const roomId = await resolveSlashToRoomIdWithDeath(line);
   if (!roomId) throw new Error("No mapped room matches that /to query.");
   const path = await mapApiFn<{
     found: boolean;
@@ -852,14 +1071,15 @@ async function followSlashTo(line: string, walk: boolean): Promise<void> {
   }>("/api/map/path", { to: roomId });
   if (!path.found || path.commands.length === 0) throw new Error("No known path from here to that room.");
   const dest = path.to?.title ?? path.to?.id ?? roomId;
-  if (!walk) {
-    meta(`Path to ${dest} (${path.commands.length} steps): ${path.commands.join("; ")}`);
+  const wantWalk = walk || autoWalkEnabled();
+  if (wantWalk && autoWalkEnabled()) {
+    await startAutoWalkTo(roomId, dest);
     return;
   }
-  if (!connection.connected) throw new Error("Not connected.");
-  meta(`Walking to ${dest} (${path.commands.length} steps).`);
-  connection.sendLines(path.commands);
-  mudTerm.scrollToBottom();
+  meta(`Path to ${dest} (${path.commands.length} steps): ${path.commands.join("; ")}`);
+  if (wantWalk && !autoWalkEnabled()) {
+    meta("Auto-walk is off (Menu → Allow auto-walk). Path printed only.");
+  }
 }
 
 async function runClientSlashAction(line: string): Promise<void> {
@@ -933,6 +1153,18 @@ function submitLine(wire: string, display: string, opts?: { expandClient?: boole
 
 /** Client slash commands (`/alias`, `/when`, …); true when the line was handled locally. */
 function handleSlashCommand(line: string): boolean {
+  if (parseSlashStopLine(line)) {
+    stopAutoWalk(true);
+    return true;
+  }
+  const wiki = parseSlashWikiLine(line);
+  if (wiki) {
+    sidePanel.setExpanded(true);
+    sidePanel.setTab("wiki");
+    wikiPanel.open(wiki.query || DEFAULT_WIKI_PATH);
+    meta(wiki.query ? `Wiki: ${wiki.query}` : "Wiki panel opened.");
+    return true;
+  }
   const unhotkey = parseSlashUnhotkeyLine(line);
   if (unhotkey) {
     if (!unhotkey.ok) errorLine(unhotkey.reason);
@@ -1074,7 +1306,9 @@ form.addEventListener("submit", (e) => {
       parseSlashAliasesLine(display) ||
       isSlashHotkeyManageLine(display) ||
       isSlashWhenManageLine(display) ||
-      isSlashRepeatManageLine(display))
+      isSlashRepeatManageLine(display) ||
+      parseSlashWikiLine(display) ||
+      parseSlashStopLine(display))
   ) {
     pushCommandHistory({ wire: display, display });
     clearHistoryBrowse();
@@ -1196,11 +1430,39 @@ async function boot(): Promise<void> {
   runtime.state.on(() => syncPasswordMode());
   sidePanel.syncComms(runtime.commsSnapshot());
   mapApiFn = createMapApi(runtime);
-  worldPanel = createWorldPanel({ mount: mapPanelMount, api: mapApiFn });
+  worldPanel = createWorldPanel({
+    mount: mapPanelMount,
+    api: mapApiFn,
+    canAutoWalk: () => autoWalkEnabled(),
+    getDeathRoomId: () => currentDeathRoomId(),
+    onWalkTo: (roomId, label) => {
+      void startAutoWalkTo(roomId, label).catch((err) =>
+        errorLine(err instanceof Error ? err.message : String(err)),
+      );
+    },
+    onWikiLookup: (term) => {
+      sidePanel.setExpanded(true);
+      sidePanel.setTab("wiki");
+      wikiPanel.lookup(term);
+    },
+  });
+  void fetch("/data/stats/item-values.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((doc) => {
+      const items =
+        doc && typeof doc === "object" && doc.items && typeof doc.items === "object"
+          ? Object.values(doc.items as Record<string, { name: string; price?: number; maxPrice?: number; worthless?: boolean; magic?: boolean }>)
+          : Array.isArray(doc)
+            ? doc
+            : [];
+      if (items.length) lootSeenStore.setWikiValues(items);
+      skillsLootPanel.refreshLoot();
+    })
+    .catch(() => {});
   const rooms = store.map.roomCount();
   const name = activeSessionName();
   meta(
-    `Session “${name}”: ${rooms === 0 || source === "empty" ? "empty map until you explore" : `${rooms} rooms`}. ` +
+    `Session “${name}”: ${rooms === 0 || source === "empty" ? "empty map until you explore (Menu → Load starter map…)" : `${rooms} rooms`}. ` +
       `Aliases: ${aliases.names().length}. Type /alias NAME EXPANSION to add one.`,
   );
   window.addEventListener("pagehide", () => void store.flush());

@@ -71,10 +71,9 @@
 
       <h3>Wiki while you play</h3>
       <p>
-        Click <strong>Wiki</strong> in the header (or press <kbd>Alt</kbd>+<kbd>W</kbd>) to open help and game
-        reference in an overlay on top of the client. Your MUD connection stays open underneath — close the wiki
-        or press <kbd>Escape</kbd> to return to the terminal (new output appears when you close; text you missed
-        while reading is not replayed).
+        Use the side panel <strong>Wiki</strong> tab, type <code>/wiki &lt;term&gt;</code>, or select a word and press
+        <kbd>Alt</kbd>+<kbd>W</kbd> to look up a matching page in-panel. The header <strong>Wiki</strong> link still
+        opens the full wiki in a new tab. Your MUD connection stays open either way.
       </p>
 
       <h3>Run locally</h3>
@@ -101,9 +100,11 @@ yarn dev    # http://localhost:3000 — client still uses wss://powermud.com:200
 
       <h3>What is not in this client</h3>
       <p>
-        Play Powermud is intentionally simple: no auto-walking, speedwalk, click-to-walk on the map,
-        trigger scripts, imported “smart” alias packs, or saved login profiles. You send each command
-        yourself from the command line.
+        Play Powermud stays client-side and deliberately limited: no trigger scripts, imported “smart”
+        alias packs, or saved login profiles. Optional <strong>auto-walk</strong> (Menu → Allow auto-walk)
+        can follow a mapped <code>/to</code> route one step at a time and stops on combat, low health, or
+        <code>/stop</code> — enable it only if that fits PowerMUD’s rules on automation. There is still no
+        click-to-walk on the map and no fire-and-forget speedwalk dump of a whole route.
       </p>
 
       <div class="wiki-see-also">
